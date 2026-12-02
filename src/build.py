@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -750,6 +751,50 @@ def write(path: Path, doc: str) -> None:
     path.write_text(external_new_tab(doc), encoding="utf-8")
 
 
+def _plain(t: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+
+
+def llms_txt() -> str:
+    """llms.txt (llmstxt.org): a plain-markdown summary for AI assistants, generated from CONTENT."""
+    c, n = CONTENT["en"], CONTENT["nl"]
+    ie, inl = IDS["en"], IDS["nl"]
+    L = [f"# Nieuw-Mathenesse", "", f"> {_plain(c['hero_lead'])}", "",
+         "Independent, non-commercial information site about the new neighbourhood in Nieuw-Mathenesse: "
+         "the Glasbuurt in Schiedam and Merwehaven (M4H) in Rotterdam. Available in Dutch (default) and English. "
+         f"Last updated {UPDATED_ISO}. Official plans and decisions are published by the municipalities; "
+         "this site summarises them and links to the sources.", "",
+         "## Key facts", ""]
+    L += [f"- {v}: {_plain(k)}" for v, k in ((s[0], s[1]) for s in c["stats"])]
+    L += [f"- {_plain(x[1])}: {_plain(x[2])}" for x in c["legend"]]
+    L += ["", "## Area", ""] + [_plain(x) for x in c["area_p"]]
+    L += ["", "## Timeline", ""] + [f"- {d}: {_plain(t)}" for d, t, *_ in c["timeline"]]
+    L += ["", "## For residents", ""] + [f"- {_plain(x[1])}: {_plain(x[-1])}" for x in c["res_cards"]]
+    L += ["", "Price ranges (Rotterdam definitions, 2026):", ""]
+    L += [f"- {r[0]}: rent {r[1]}, purchase {r[2]}" for r in c["price_rows"]]
+    L += ["", _plain(c["price_examples"]), "", "## For businesses", ""]
+    L += [f"- {_plain(x[1])}: {_plain(x[-1])}" for x in c["biz_cards"]]
+    L += ["", "## Pages", "",
+          f"- [Nieuw-Mathenesse (Nederlands)]({DOMAIN}/): main page in Dutch",
+          f"- [Nieuw-Mathenesse (English)]({DOMAIN}/en/): main page in English",
+          f"- [Area and interactive map]({DOMAIN}/en/#{ie['area']}): Glasbuurt, Merwehaven, points of interest, transit",
+          f"- [Timeline]({DOMAIN}/en/#{ie['plan']}): construction and planning milestones",
+          f"- [Residents]({DOMAIN}/en/#{ie['res']}): housing, prices, parking, transit, waste, green space",
+          f"- [Business]({DOMAIN}/en/#{ie['biz']}): commercial space and opportunities",
+          f"- [Updates sign-up]({DOMAIN}/en/#{ie['signup']}): email updates (double opt-in)",
+          f"- [Privacy]({DOMAIN}{c['privacy_path']}): privacy statement",
+          "", "## Official sources", ""]
+    L += [f"- [{_plain(t)}]({u}): {_plain(d)}" for u, t, d in c["gov_links"]]
+    L += ["", "## Domain for sale", "", _plain(c["sale_p"]), "",
+          "Of interest to:", ""] + [f"- {_plain(x)}" for x in c["sale_list"]]
+    L += ["", _plain(c["sale_extra"]), "", "## Contact", "", f"- Email: {EMAIL}",
+          f"- [Contact section]({DOMAIN}/en/#{ie['contact']})", "",
+          "## Optional", "",
+          f"- [Map data (JS)]({DOMAIN}/assets/map-data.js): area outlines and points of interest with bilingual descriptions",
+          f"- [Sitemap]({DOMAIN}/sitemap.xml)", ""]
+    return "\n".join(L)
+
+
 def main() -> None:
     write(PUBLIC / "index.html", page(CONTENT["nl"]))
     (PUBLIC / "en").mkdir(exist_ok=True)
@@ -768,6 +813,7 @@ def main() -> None:
         "background_color": "#f4f0e7", "theme_color": "#12202a",
         "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
     }, indent=1), encoding="utf-8")
+    (PUBLIC / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     (PUBLIC / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
     alts = (f'<xhtml:link rel="alternate" hreflang="nl" href="{DOMAIN}/"/>'
             f'<xhtml:link rel="alternate" hreflang="en" href="{DOMAIN}/en/"/>')
