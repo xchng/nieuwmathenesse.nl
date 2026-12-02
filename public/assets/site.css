@@ -134,6 +134,17 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .card li { margin-bottom: .35rem; }
 .icon { width: 2.25rem; height: 2.25rem; margin-bottom: .9rem; color: var(--brick); }
 
+/* price table */
+.prices { margin-top: 3rem; max-width: 52rem; }
+.prices h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.9rem); text-transform: uppercase; font-stretch: 75%; font-weight: 800; }
+.table-wrap { overflow-x: auto; margin: 1.25rem 0 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: #faf7f1; }
+.prices table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.prices th, .prices td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.prices thead th { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); }
+.prices tbody tr:last-child > * { border-bottom: 0; }
+.prices tbody th { font-weight: 700; color: var(--bottle); }
+@media (max-width: 560px) { .prices th, .prices td { padding: .6rem .5rem; font-size: .85rem; } .prices thead th { font-size: .65rem; letter-spacing: .05em; } }
+
 /* map */
 .map-figure { margin: 0; }
 @media (min-width: 900px) { .map-figure { position: sticky; top: 5rem; } }

@@ -192,6 +192,12 @@ CONTENT = {
             ("park", "Groen en water", "Glaspark & Dakpark", "In de Glasbuurt komt het Glaspark met wandelroutes naar het centrum en het water. Aan de Rotterdamse kant liggen het Dakpark, de Voedseltuin aan de Keilewerf en de Floating Farm in de Merwehaven."),
             ("people", "Voorzieningen", "Wat er komt", "In de Merwehaven zijn een school, huisarts, park en buurtsupermarkt gepland. In de Glasbuurt komt ruimte voor horeca, cultuur en diensten, en wordt een hotel bij de silo's onderzocht. Het centrum van Schiedam ligt op loopafstand."),
         ],
+        "price_h3": "Prijsklassen: wat is sociaal, midden of duur?",
+        "price_lead": "Nieuwbouw wordt vaak aangeboden per prijsklasse. Dit zijn de grenzen die Rotterdam in 2026 hanteert op woneninrotterdam.nl. Ze worden jaarlijks aangepast.",
+        "price_cols": ("Prijsklasse", "Huur per maand", "Koopprijs"),
+        "price_rows": [("Sociaal", "tot €923,93", "tot €236.000"), ("Midden", "€923,93 tot €1.228,07", "€236.000 tot €420.000"), ("Hoog", "€1.228,07 tot €1.600", "€420.000 tot €645.000"), ("Top", "vanaf €1.600", "vanaf €645.000")],
+        "price_examples": "Ter vergelijking, vraagprijzen in De Glasfabriek (2026): appartementen in KAFT vanaf circa €330.000 (midden), een maisonnette rond €550.000 en Loodshuizen rond €700.000 (hoog tot top), penthouses in ENTREE tot circa €885.000. In de Glasbuurt is minimaal 30% sociale huur.",
+        "price_caption": "Prijsklassen nieuwbouw 2026",
         "biz_eyebrow": "Voor ondernemers", "biz_h2": "Werken in Nieuw-Mathenesse",
         "biz_lead": "Nieuw-Mathenesse blijft een werkgebied. Aan de Schiedamse kant zitten zeven distilleerderijen, die het gebied willen versterken met rondleidingen, workshops en proeverijen. Aan de Rotterdamse kant werken makers als Studio Roosegaarde (Droomfabriek), Lightship Cider en Atelier Van Lieshout.",
         "biz_cards": [
@@ -292,6 +298,12 @@ CONTENT = {
             ("park", "Green and water", "Glaspark & Dakpark", "The Glasbuurt gets the Glaspark city park with walking routes to the centre and the water. On the Rotterdam side there is the Dakpark, the Voedseltuin food garden at Keilewerf and the Floating Farm in Merwehaven."),
             ("people", "Amenities", "What's coming", "Merwehaven is planned to get a school, GP practice, park and neighbourhood supermarket. The Glasbuurt gets space for food and drink, culture and services, and a hotel at the silos is being studied. Schiedam's centre is within walking distance."),
         ],
+        "price_h3": "Price ranges: what counts as social, mid-range or high-end?",
+        "price_lead": "New builds are usually marketed by price range. These are the limits Rotterdam uses in 2026 on woneninrotterdam.nl. They are adjusted every year.",
+        "price_cols": ("Range", "Rent per month", "Purchase price"),
+        "price_rows": [("Social", "up to €923.93", "up to €236,000"), ("Mid-range", "€923.93 to €1,228.07", "€236,000 to €420,000"), ("High", "€1,228.07 to €1,600", "€420,000 to €645,000"), ("Top", "from €1,600", "from €645,000")],
+        "price_examples": "For comparison, asking prices at De Glasfabriek (2026): KAFT apartments from about €330,000 (mid-range), a maisonette around €550,000 and Loodshuizen around €700,000 (high to top), ENTREE penthouses up to about €885,000. At least 30% of the Glasbuurt is social rent.",
+        "price_caption": "New-build price ranges 2026",
         "biz_eyebrow": "For businesses", "biz_h2": "Working in Nieuw-Mathenesse",
         "biz_lead": "Nieuw-Mathenesse remains a place to work. On the Schiedam side there are seven distilleries, set to strengthen the area with tours, workshops and tastings. On the Rotterdam side, makers such as Studio Roosegaarde (Droomfabriek), Lightship Cider and Atelier Van Lieshout are based here.",
         "biz_cards": [
@@ -384,7 +396,7 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={UPDATED_ISO}">
+<link rel="stylesheet" href="/assets/site.css?v={UPDATED_ISO}b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="{og_locale}">
@@ -499,6 +511,16 @@ def page(c: dict) -> str:
   <h2 id="h-res">{c['res_h2']}</h2>
   <p class="lead">{c['res_lead']}</p>
   <div class="cards">{cards}</div>
+  <div class="prices">
+   <h3>{html.escape(c['price_h3'])}</h3>
+   <p>{html.escape(c['price_lead'])}</p>
+   <div class="table-wrap"><table>
+    <caption class="visually-hidden">{html.escape(c['price_caption'])}</caption>
+    <thead><tr>{"".join(f'<th scope="col">{html.escape(x)}</th>' for x in c['price_cols'])}</tr></thead>
+    <tbody>{"".join(f'<tr><th scope="row">{html.escape(a)}</th><td>{html.escape(b)}</td><td>{html.escape(d)}</td></tr>' for a, b, d in c['price_rows'])}</tbody>
+   </table></div>
+   <p class="small muted">{html.escape(c['price_examples'])}</p>
+  </div>
  </div>
 </section>
 """)
