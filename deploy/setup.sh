@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # One-time setup of nieuwmathenesse.nl on the Netcup VPS. Run as tiski:
 #
-#   curl is not needed, just:
 #   git clone https://github.com/xchng/nieuwmathenesse.nl /tmp/nm && bash /tmp/nm/deploy/setup.sh
 #
 # Steps (each is safe to re-run):
 #   1. checkout in /var/www/nieuwmathenesse.nl (git dir in ~/sites/nieuwmathenesse.nl.git, same as the other static sites)
-#   2. DNS via mijn.host API (dry run first, asks before writing)
+#   2. (DNS is set in the mijn.host panel: A @ and * -> VPS on both domains)
 #   3. wait until both domains resolve to this VPS
 #   4. temporary HTTP vhost -> Let's Encrypt cert for all 4 names (webroot) -> final vhost with redirects
 # Afterwards, deploys are just: git -C /var/www/nieuwmathenesse.nl pull
@@ -25,7 +24,7 @@ NAMES=("$SITE" "www.$SITE" "$ALIAS" "www.$ALIAS")
 say() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 
 # 1. checkout ------------------------------------------------------------------
-say "1/4 checkout $WEBROOT"
+say "1/3 checkout $WEBROOT"
 if [ -e "$WEBROOT/.git" ]; then
   git -C "$WEBROOT" pull --ff-only
 else
@@ -36,18 +35,8 @@ else
   chmod 600 "$WEBROOT/.git"
 fi
 
-# 2. DNS -------------------------------------------------------------------------
-say "2/4 DNS via mijn.host (dry run)"
-python3 "$WEBROOT/deploy/mijnhost_dns.py"
-read -r -p "Write these DNS records? [y/N] " ok
-if [[ "$ok" =~ ^[Yy]$ ]]; then
-  python3 "$WEBROOT/deploy/mijnhost_dns.py" --apply
-else
-  echo "Skipped DNS write (assuming records are already correct)."
-fi
-
 # 3. wait for DNS ----------------------------------------------------------------
-say "3/4 waiting for DNS -> $IP"
+say "2/3 waiting for DNS -> $IP"
 for n in "${NAMES[@]}"; do
   for i in $(seq 1 60); do
     got=$(dig +short A "$n" @1.1.1.1 | tail -n1)
@@ -58,7 +47,7 @@ for n in "${NAMES[@]}"; do
 done
 
 # 4. nginx + cert ----------------------------------------------------------------
-say "4/4 nginx + Let's Encrypt"
+say "3/3 nginx + Let's Encrypt"
 if [ ! -f "/etc/letsencrypt/live/$SITE/fullchain.pem" ]; then
   sudo tee /etc/nginx/sites-available/$SITE >/dev/null <<EOF
 server {

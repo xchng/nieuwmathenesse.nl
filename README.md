@@ -20,7 +20,6 @@ git -C /var/www/nieuwmathenesse.nl pull
 ## Hosting
 - VPS 159.195.77.97, nginx vhost `deploy/nginx.conf`, root `/var/www/nieuwmathenesse.nl/public`
 - `nieuw-mathenesse.nl` and `www.*` 301 to `https://nieuwmathenesse.nl`
-- One-time setup: `bash deploy/setup.sh` (DNS via mijn.host API, Let's Encrypt, nginx)
-- DNS only: `python3 deploy/mijnhost_dns.py` (dry run) / `--apply`
-- Mail: `info@nieuwmathenesse.nl` is a forwarder to matthijs@rawfootage.nl on the mijn.host package
-  (MX/SPF copied from roffanova.nl). `nieuw-mathenesse.nl` has no mail (SPF -all, DMARC reject).
+- One-time setup: `bash deploy/setup.sh` (waits for DNS, Let's Encrypt, nginx)
+- DNS (mijn.host panel): A `@` and `*` -> VPS on both domains, AAAA removed
+- Mail: info@ on the main domain is a free mijn.host domain forwarder to the RAW Footage inbox (MX h52.mijn.host)
