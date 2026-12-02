@@ -45,12 +45,12 @@ window.NM_MAP = {
       id: "merwe", color: "#e07a52", dashed: true,
       coords: [[51.91395,4.41353],[51.91392,4.41496],[51.91381,4.4168],[51.91352,4.42145],[51.9133,4.4240],[51.9023,4.4242],[51.90207,4.42152],[51.90186,4.41984],[51.90148,4.41753],[51.90116,4.41581],[51.90076,4.41371],[51.90242,4.41234],[51.90503,4.41568],[51.90649,4.41406],[51.90728,4.4133],[51.90752,4.41341],[51.90854,4.41274],[51.91027,4.41135],[51.9099,4.41016],[51.91041,4.40954],[51.91205,4.40908],[51.91307,4.41183],[51.91329,4.4123],[51.91364,4.4125],[51.91387,4.41266]],
       nl: { name: "Merwehaven", city: "Rotterdam", status: "Gepland",
-        facts: ["Zo'n 2.500 woningen in alle prijsklassen", "Zo'n 30.000 m² voor kleine bedrijven", "Gepland: school, huisarts, park en buurtsupermarkt", "Groene wandel- en fietsroutes", "Floating Farm ligt in de haven"],
+        facts: ["Zo'n 2.500 woningen in alle prijsklassen", "Zo'n 30.000 m² voor kleine bedrijven", "Gepland: school, huisarts, park en buurtsupermarkt", "Groene wandel- en fietsroutes", "Floating Farm aan de kop van de haven"],
         next: "Eerste woningen in voorbereiding; prijzen en aantallen zijn nog indicatief.",
         links: [["Wonen in Rotterdam", "https://www.woneninrotterdam.nl/delfshaven/nieuw-mathenesse/"]],
         note: "Grens bij benadering" },
       en: { name: "Merwehaven", city: "Rotterdam", status: "Planned",
-        facts: ["Around 2,500 homes in all price ranges", "About 30,000 m² for small businesses", "Planned: school, GP practice, park and neighbourhood supermarket", "Green walking and cycling routes", "The Floating Farm is moored in the harbour"],
+        facts: ["Around 2,500 homes in all price ranges", "About 30,000 m² for small businesses", "Planned: school, GP practice, park and neighbourhood supermarket", "Green walking and cycling routes", "Floating Farm at the head of the harbour"],
         next: "First homes in preparation; prices and numbers are still indicative.",
         links: [["Wonen in Rotterdam", "https://www.woneninrotterdam.nl/delfshaven/nieuw-mathenesse/"]],
         note: "Approximate boundary" }
@@ -76,7 +76,8 @@ window.NM_MAP = {
     { cat: "voorz", ll: [51.91809, 4.40362], nl: ["Stadskantoor Schiedam", "Stadserf 1. Gemeente, telefoon 14 010."], en: ["Schiedam city office", "Stadserf 1. Municipality, phone 14 010."] },
     { cat: "groen", ll: [51.91030, 4.42927], nl: ["Voedseltuin Rotterdam", "Moestuin van vrijwilligers tussen de havenloodsen."], en: ["Voedseltuin Rotterdam", "Volunteer-run food garden between the port warehouses."] },
     { cat: "groen", ll: [51.91070, 4.44000], nl: ["Dakpark", "Park op het dak van een winkelstrook langs de Vierhavensstraat."], en: ["Dakpark", "Rooftop park along the Vierhavensstraat."] },
-    { cat: "groen", ll: [51.90760, 4.41880], approx: true, nl: ["Floating Farm", "Drijvende melkveehouderij in de Merwehaven (locatie bij benadering)."], en: ["Floating Farm", "Floating dairy farm in Merwehaven (approximate location)."] },
+    { cat: "winkels", ll: [51.91268, 4.41411], nl: ["Floating Farm", "Drijvende stadsboerderij aan de kop van de Merwehaven. Sinds 2026 zonder eigen koeien: nu kaas, kefir, pesto, thee en zoutmengsels met kruiden en bloemen uit eigen teelt, plus zuivel van een boerderij bij Rotterdam. De ligplaats loopt volgens berichten tot begin 2028."], en: ["Floating Farm", "Floating urban farm at the head of Merwehaven. No cows of its own since 2026: it now sells cheese, kefir, pesto, tea and salt blends made with home-grown herbs and flowers, plus dairy from a farm near Rotterdam. Its mooring reportedly runs until early 2028."] },
+    { cat: "groen", ll: [51.90620, 4.42720], nl: ["Getijdepark Keilehaven", "Negen getijdenterrassen in de Keilehaven: het water stijgt en daalt twee keer per dag zo'n anderhalve meter. Plek voor brakwaterplanten, vissen en vogels zoals lepelaars. Geopend in juli 2024."], en: ["Keilehaven Tidal Park", "Nine tidal terraces in the Keilehaven: the water rises and falls about 1.5 metres twice a day. Home to brackish-water plants, fish and birds such as spoonbills. Opened in July 2024."] },
     { cat: "ov", ll: [51.91365, 4.43312], nl: ["Marconiplein", "Metro A, B en C, trams 21 en 24."], en: ["Marconiplein", "Metro A, B and C, trams 21 and 24."] },
     { cat: "ov", ll: [51.92131, 4.40741], nl: ["Station Schiedam Centrum", "Trein, metro en tram. Zo'n vijf minuten fietsen."], en: ["Schiedam Centrum station", "Train, metro and tram. About five minutes by bike."] }
   ]
