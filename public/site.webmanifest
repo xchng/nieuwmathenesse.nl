@@ -1,0 +1,15 @@
+{
+ "name": "Nieuw-Mathenesse",
+ "short_name": "Nieuw-Mathenesse",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#f4f0e7",
+ "theme_color": "#12202a",
+ "icons": [
+  {
+   "src": "/favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
