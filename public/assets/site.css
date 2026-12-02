@@ -105,7 +105,9 @@ h3 { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); font-stretch: 87%; font-w
 .btn-ghost:hover { color: var(--bottle-2); }
 .btn-dark { background: var(--ink); color: var(--paper); }
 .btn-dark:hover { background: var(--bottle); color: #fff; }
-.skyline { width: 100%; height: clamp(150px, 21vw, 300px); margin-top: 1rem; }
+/* keep the drawing's aspect ratio: wider than the screen on phones (sides cropped),
+   capped at 1800px on big screens (ground + water continue outside the viewBox) */
+.skyline { display: block; width: clamp(720px, 100%, 1800px); max-width: none; height: auto; aspect-ratio: 1440 / 300; overflow: visible; margin: 1rem 0 0 50%; transform: translateX(-50%); }
 .skyline .w { fill: #1d3a4a; }
 .hero-note { position: absolute; right: 1.25rem; bottom: .75rem; font-size: .7rem; color: #8fa1ab; z-index: 2; }
 

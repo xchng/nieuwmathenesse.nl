@@ -38,14 +38,14 @@ def icon(name: str) -> str:
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{paths[name]}</svg>')
 
 # Hero illustration: chimney, sawtooth sheds, silos, a Schiedam-style mill, cranes, water. Generic, no real logos.
-SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="sky-t">
+SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" overflow="visible" role="img" aria-labelledby="sky-t">
 <title id="sky-t">{title}</title>
 <defs>
  <linearGradient id="g-water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d3a4a"/><stop offset="1" stop-color="#12202a"/></linearGradient>
  <linearGradient id="g-glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7fb8a6" stop-opacity=".95"/><stop offset="1" stop-color="#2c6e5f" stop-opacity=".9"/></linearGradient>
 </defs>
 <g fill="#24404f">
- <rect x="0" y="190" width="1440" height="60"/>
+ <rect x="-1500" y="190" width="4440" height="60"/>
  <path d="M60 190v-70h40v-20h30v90zM150 190v-55h70v55z"/>
  <path d="M1180 190v-60l30-20 30 20v60zM1260 190v-85h45v85zM1320 190v-40h120v40z"/>
 </g>
@@ -73,7 +73,7 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 <g stroke="#e07a52" stroke-width="4" fill="none"><path d="M1340 190V40M1290 48h130M1340 40l-50 8M1340 40l80 8M1405 48v40"/></g>
 <rect x="1398" y="88" width="14" height="10" fill="#e07a52"/>
 <!-- water -->
-<rect x="0" y="190" width="1440" height="110" fill="url(#g-water)"/>
+<rect x="-1500" y="190" width="4440" height="110" fill="url(#g-water)"/>
 <g stroke="#7fb8a6" stroke-opacity=".25" stroke-width="2"><path d="M40 222h120M260 240h90M520 215h160M820 236h110M1100 220h140M1300 245h90"/></g>
 </svg>"""
 
@@ -396,7 +396,7 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={UPDATED_ISO}b">
+<link rel="stylesheet" href="/assets/site.css?v={UPDATED_ISO}c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="{og_locale}">
