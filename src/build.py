@@ -15,7 +15,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261202g"  # bump to bust browser cache for css/js
+ASSET_V = "20261202h"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -128,7 +128,7 @@ MAP = """<svg viewBox="0 0 800 560" role="img" aria-labelledby="map-t map-d">
 <circle cx="740" cy="160" r="9" fill="#12202a"/><text x="660" y="185" font-size="12" font-weight="700" fill="#12202a" font-family="Archivo, sans-serif">Marconiplein (M)</text>
 <!-- tram -->
 <path d="M120 215C300 185 520 160 740 160" stroke="#12202a" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
-<text x="610" y="152" font-size="11" fill="#12202a" font-family="Archivo, sans-serif">tram 21 / 24</text>
+<text x="610" y="152" font-size="11" fill="#12202a" font-family="Archivo, sans-serif">tram 1 / 11</text>
 <!-- north arrow -->
 <g transform="translate(40 500)"><path d="M0 -24 8 0 0 -6-8 0z" fill="#12202a"/><text x="-4" y="16" font-size="12" font-weight="700" font-family="Archivo, sans-serif">N</text></g>
 </svg>"""
@@ -189,7 +189,7 @@ CONTENT = {
         "res_cards": [
             ("home", "Woningen", "Koop en huur", "In de Glasbuurt minimaal 30% sociale huur (o.a. 137 woningen van Woonplus), verder vooral koop in het midden- en hogere segment, plus zo'n 80 seniorenwoningen. De Glasfabriek verkoopt nu KAFT. De Merwehaven krijgt woningen in alle prijsklassen."),
             ("car", "Parkeren", "Autoluw", "Sinds 1 mei 2026 is Schiedam-Nieuw-Mathenesse parkeersector F: €2,39 per uur, maandag tot en met zaterdag van 9.00 tot 23.00 uur. Nieuwe bewoners parkeren straks in buurtgarages, met laadpunten. Ook Rotterdam voert in de Merwehaven betaald parkeren in."),
-            ("train", "Bereikbaarheid", "OV en fiets", "Trams 21 en 24 rijden over de Rotterdamsedijk naar het Marconiplein, met metrolijnen A, B en C. Rotterdam Centraal ligt op zo'n 14 minuten, Den Haag op zo'n 31. Station Schiedam Centrum is vijf minuten fietsen."),
+            ("train", "Bereikbaarheid", "OV en fiets", "Trams 1 en 11 rijden over de Rotterdamsedijk naar het Marconiplein, met metrolijnen A, B en C. Aan de Marconistraat stopt de watertaxi. Rotterdam Centraal ligt op zo'n 14 minuten, Den Haag op zo'n 31. Station Schiedam Centrum is vijf minuten fietsen."),
             ("bin", "Afval", "Ondergronds", "De gemeente plaatst ondergrondse containers in de Glasbuurt. Vragen over afval en de buitenruimte stel je aan Gemeente Schiedam, telefoon 14 010."),
             ("park", "Groen en water", "Glaspark & Dakpark", "In de Glasbuurt komt het Glaspark met wandelroutes naar het centrum en het water. Aan de Rotterdamse kant liggen het Dakpark, de Voedseltuin, het Getijdepark in de Keilehaven en de Floating Farm aan de kop van de Merwehaven."),
             ("people", "Voorzieningen", "Wat er komt", "In de Merwehaven zijn een school, huisarts, park en buurtsupermarkt gepland. In de Glasbuurt komt ruimte voor horeca, cultuur en diensten, en wordt een hotel bij de silo's onderzocht. Het centrum van Schiedam ligt op loopafstand."),
@@ -309,7 +309,7 @@ CONTENT = {
         "res_cards": [
             ("home", "Homes", "Buy and rent", "In the Glasbuurt at least 30% social rent (including 137 Woonplus homes), otherwise mostly owner-occupied homes in the middle and upper segments, plus about 80 senior homes. De Glasfabriek is currently selling KAFT. Merwehaven gets homes in all price ranges."),
             ("car", "Parking", "Low-traffic", "Since 1 May 2026 Schiedam's Nieuw-Mathenesse is parking sector F: €2.39 per hour, Monday to Saturday, 9:00 to 23:00. New residents will park in neighbourhood garages with EV charging. Rotterdam is also introducing paid parking in Merwehaven."),
-            ("train", "Getting around", "Transit and bike", "Trams 21 and 24 run along the Rotterdamsedijk to Marconiplein, served by metro lines A, B and C. Rotterdam Centraal is about 14 minutes away, The Hague about 31. Schiedam Centrum station is five minutes by bike."),
+            ("train", "Getting around", "Transit and bike", "Trams 1 and 11 run along the Rotterdamsedijk to Marconiplein, served by metro lines A, B and C. The water taxi stops at Marconistraat. Rotterdam Centraal is about 14 minutes away, The Hague about 31. Schiedam Centrum station is five minutes by bike."),
             ("bin", "Waste", "Underground", "The municipality is placing underground containers in the Glasbuurt. Questions about waste and public space go to the Municipality of Schiedam, phone 14 010."),
             ("park", "Green and water", "Glaspark & Dakpark", "The Glasbuurt gets the Glaspark city park with walking routes to the centre and the water. On the Rotterdam side there is the Dakpark, the Voedseltuin food garden, the tidal park in the Keilehaven and the Floating Farm at the head of Merwehaven."),
             ("people", "Amenities", "What's coming", "Merwehaven is planned to get a school, GP practice, park and neighbourhood supermarket. The Glasbuurt gets space for food and drink, culture and services, and a hotel at the silos is being studied. Schiedam's centre is within walking distance."),
