@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261202d">
+<link rel="stylesheet" href="/assets/site.css?v=20261202e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="nl_NL">
@@ -27,12 +27,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nieuwmathenesse.nl/#website","url":"https://nieuwmathenesse.nl/","name":"Nieuw-Mathenesse","inLanguage":["nl","en"],"publisher":{"@id":"https://nieuwmathenesse.nl/#org"}},{"@type":"Organization","@id":"https://nieuwmathenesse.nl/#org","name":"RAW Footage","url":"https://rawfootage.nl","email":"info@nieuwmathenesse.nl","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}},{"@type":"WebPage","url":"https://nieuwmathenesse.nl/","name":"Nieuw-Mathenesse | Glasbuurt & Merwehaven: wonen, werken en plannen","description":"Onafhankelijke informatie over de nieuwe wijk in Nieuw-Mathenesse (Glasbuurt, Schiedam) en het naastgelegen Merwehaven (M4H, Rotterdam): woningbouw, planning, parkeren, gemeente en ondernemen.","inLanguage":"nl","dateModified":"2026-12-02","isPartOf":{"@id":"https://nieuwmathenesse.nl/#website"},"about":{"@type":"Place","name":"Nieuw-Mathenesse","geo":{"@type":"GeoCoordinates","latitude":51.9135,"longitude":4.4115},"containedInPlace":[{"@type":"City","name":"Schiedam"},{"@type":"City","name":"Rotterdam"}]}}]}</script>
-<script src="/assets/site.js?v=20261202d" defer></script>
-<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v=20261202d">
-<script src="/assets/leaflet/leaflet.js?v=20261202d" defer></script>
-<script src="/assets/map-data.js?v=20261202d" defer></script>
-<script src="/assets/map.js?v=20261202d" defer></script>
-<script src="/assets/signup.js?v=20261202d" defer></script>
+<script src="/assets/site.js?v=20261202e" defer></script>
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v=20261202e">
+<script src="/assets/leaflet/leaflet.js?v=20261202e" defer></script>
+<script src="/assets/map-data.js?v=20261202e" defer></script>
+<script src="/assets/map.js?v=20261202e" defer></script>
+<script src="/assets/signup.js?v=20261202e" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Naar inhoud</a>
@@ -231,7 +231,7 @@
    <p class="lead">Ontvang een korte update als er iets verandert: verkoopstarts, besluiten van de gemeente, nieuwe voorzieningen en bouwnieuws uit de Glasbuurt en de Merwehaven.</p>
    <ul class="ticks"><li>Hooguit een paar keer per kwartaal</li><li>Alleen nieuws dat bij jou past</li><li>Afmelden met één klik</li></ul>
   </div>
-  <form class="su-form" action="https://ai.roffanova.nl/webhook/nieuwmathenesse-signup" method="post" novalidate data-lang="nl" data-ok="Bijna klaar! Check je inbox en bevestig je aanmelding via de link in de e-mail." data-err="Dat ging mis. Probeer het later nog eens of mail info@nieuwmathenesse.nl." data-invalid="Vul een geldig e-mailadres in en vink de toestemming aan.">
+  <form class="su-form" action="https://ai.roffanova.nl/webhook/nieuwmathenesse-signup" method="post" novalidate data-lang="nl" data-ok="Bijna klaar! Check je inbox en bevestig je aanmelding via de link in de e-mail." data-err="Dat ging mis. Probeer het later nog eens of mail info@nieuwmathenesse.nl." data-invalid="Vul een geldig e-mailadres in en vink de toestemming aan." data-wait="Even geduld, we controleren nog of je geen robot bent. Probeer het over een paar seconden opnieuw.">
    <label for="su-email">E-mailadres</label>
    <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="jij@voorbeeld.nl">
    <fieldset><legend>Ik ben</legend><div class="chips"><label class="chip"><input type="radio" name="role" value="bewoner" required checked><span>Buurtbewoner</span></label><label class="chip"><input type="radio" name="role" value="woningzoeker" required><span>Op zoek naar een woning</span></label><label class="chip"><input type="radio" name="role" value="ondernemer" required><span>Ondernemer</span></label><label class="chip"><input type="radio" name="role" value="partner" required><span>Ontwikkelaar of partner</span></label></div></fieldset>
@@ -240,6 +240,7 @@
    <div class="hp" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
    <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Ja, stuur mij updates over Nieuw-Mathenesse. Ik heb de <a href="/privacy/">privacyverklaring</a> gelezen.</span></label>
    <input type="hidden" name="lang" value="nl">
+   <div class="ts-slot"></div>
    <button class="btn btn-primary" type="submit">Aanmelden</button>
    <p class="su-msg" role="status" aria-live="polite"></p>
    <noscript><p class="small">Dit formulier werkt met JavaScript. Je kunt je ook aanmelden door te mailen naar <a href="mailto:info@nieuwmathenesse.nl?subject=Aanmelden%20updates">info@nieuwmathenesse.nl</a>.</p></noscript>

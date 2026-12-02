@@ -15,7 +15,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261202d"  # bump to bust browser cache for css/js
+ASSET_V = "20261202e"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -251,6 +251,7 @@ CONTENT = {
         "su_ok": "Bijna klaar! Check je inbox en bevestig je aanmelding via de link in de e-mail.",
         "su_err": "Dat ging mis. Probeer het later nog eens of mail info@nieuwmathenesse.nl.",
         "su_invalid": "Vul een geldig e-mailadres in en vink de toestemming aan.",
+        "su_wait": "Even geduld, we controleren nog of je geen robot bent. Probeer het over een paar seconden opnieuw.",
         "su_noscript": "Dit formulier werkt met JavaScript. Je kunt je ook aanmelden door te mailen naar <a href=\"mailto:{email}?subject=Aanmelden%20updates\">{email}</a>.",
         "privacy_path": "/privacy/", "privacy_h1": "Privacyverklaring",
         "nf_title": "Pagina niet gevonden", "nf_text": "Deze pagina bestaat niet (meer).", "nf_back": "Naar de homepage",
@@ -370,6 +371,7 @@ CONTENT = {
         "su_ok": "Almost done! Check your inbox and confirm via the link in the email.",
         "su_err": "Something went wrong. Please try again later or email info@nieuwmathenesse.nl.",
         "su_invalid": "Enter a valid email address and tick the consent box.",
+        "su_wait": "Hold on, we're still checking that you're not a robot. Please try again in a few seconds.",
         "su_noscript": "This form needs JavaScript. You can also sign up by emailing <a href=\"mailto:{email}?subject=Sign%20up%20updates\">{email}</a>.",
         "privacy_path": "/en/privacy/", "privacy_h1": "Privacy statement",
         "nf_title": "Page not found", "nf_text": "This page doesn't exist (anymore).", "nf_back": "Go to the homepage",
@@ -611,7 +613,7 @@ def page(c: dict) -> str:
    <p class="lead">{c['su_lead']}</p>
    <ul class="ticks">{"".join(f"<li>{html.escape(x)}</li>" for x in c['su_points'])}</ul>
   </div>
-  <form class="su-form" action="{SIGNUP_URL}" method="post" novalidate data-lang="{c['lang']}" data-ok="{html.escape(c['su_ok'])}" data-err="{html.escape(c['su_err'])}" data-invalid="{html.escape(c['su_invalid'])}">
+  <form class="su-form" action="{SIGNUP_URL}" method="post" novalidate data-lang="{c['lang']}" data-ok="{html.escape(c['su_ok'])}" data-err="{html.escape(c['su_err'])}" data-invalid="{html.escape(c['su_invalid'])}" data-wait="{html.escape(c['su_wait'])}">
    <label for="su-email">{c['su_email']}</label>
    <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="{c['su_email_ph']}">
    <fieldset><legend>{c['su_role']}</legend><div class="chips">{roles}</div></fieldset>
@@ -620,6 +622,7 @@ def page(c: dict) -> str:
    <div class="hp" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
    <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>{c['su_consent']}</span></label>
    <input type="hidden" name="lang" value="{c['lang']}">
+   <div class="ts-slot"></div>
    <button class="btn btn-primary" type="submit">{c['su_submit']}</button>
    <p class="su-msg" role="status" aria-live="polite"></p>
    <noscript><p class="small">{c['su_noscript'].format(email=EMAIL)}</p></noscript>
@@ -649,8 +652,9 @@ PRIVACY = {
         "title": "Privacyverklaring | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is een onafhankelijk initiatief van RAW Footage (eenmanszaak), Franselaan 236c, 3028 AP Rotterdam, KvK 53329546. Wij zijn verantwoordelijk voor de verwerking van je gegevens. Vragen? Mail naar <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("Geen cookies, geen tracking", "Deze site plaatst geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server."),
+            ("Geen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart en de spambeveiliging hieronder."),
             ("Kaart", "De interactieve kaart laadt kaarttegels en luchtfoto's van PDOK, de kaartendienst van het Kadaster (Nederlandse overheid). Daarbij ziet PDOK, zoals elke webserver, het IP-adres van je browser. PDOK plaatst geen cookies."),
+            ("Spambeveiliging", "Het aanmeldformulier gebruikt Cloudflare Turnstile om robots tegen te houden. Turnstile wordt pas geladen als je het formulier gebruikt. Cloudflare verwerkt daarbij technische gegevens zoals je IP-adres en browserkenmerken, alleen om te controleren of je een mens bent. Turnstile plaatst geen advertentie- of trackingcookies."),
             ("Aanmelden voor updates", "Als je je aanmeldt, verwerken we je e-mailadres, je antwoord op 'ik ben' en 'interesse in', je taal en het moment van aanmelden en bevestigen. Grondslag: jouw toestemming. Je aanmelding is pas actief nadat je de bevestigingsmail hebt bevestigd (double opt-in)."),
             ("Waarvoor", "Alleen om je updates over Nieuw-Mathenesse te sturen, afgestemd op je interesse. We verkopen of delen je gegevens niet. In gesprekken met partners, bijvoorbeeld over de domeinnamen, noemen we hooguit geanonimiseerde totalen, zoals het aantal aanmeldingen."),
             ("Wie verwerkt je gegevens", "Het formulier gaat naar onze eigen automatiseringsserver (n8n, gehost bij Netcup in Duitsland). Je contactgegevens en de mails lopen via Brevo (Sendinblue SAS, Frankrijk). Met beide partijen gelden verwerkersafspraken; de gegevens blijven in de EU."),
@@ -664,8 +668,9 @@ PRIVACY = {
         "title": "Privacy statement | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is an independent initiative by RAW Footage (sole proprietorship), Franselaan 236c, 3028 AP Rotterdam, Netherlands, Chamber of Commerce 53329546. We are responsible for processing your data. Questions? Email <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("No cookies, no tracking", "This site sets no cookies and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server."),
+            ("No cookies, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map and spam protection described below."),
             ("Map", "The interactive map loads map tiles and aerial photos from PDOK, the map service of the Dutch Land Registry (Kadaster, Dutch government). Like any web server, PDOK sees your browser's IP address. PDOK sets no cookies."),
+            ("Spam protection", "The sign-up form uses Cloudflare Turnstile to keep robots out. Turnstile is only loaded once you use the form. Cloudflare processes technical data such as your IP address and browser characteristics, only to check that you are human. Turnstile sets no advertising or tracking cookies."),
             ("Signing up for updates", "When you sign up we process your email address, your answers to 'I am' and 'interested in', your language and the time of sign-up and confirmation. Legal basis: your consent. Your sign-up only becomes active after you confirm via the confirmation email (double opt-in)."),
             ("What for", "Only to send you updates about Nieuw-Mathenesse, matched to your interest. We do not sell or share your data. In conversations with partners, for example about the domain names, we mention anonymised totals at most, such as the number of subscribers."),
             ("Who processes your data", "The form is sent to our own automation server (n8n, hosted by Netcup in Germany). Your contact details and the emails go through Brevo (Sendinblue SAS, France). Data processing agreements are in place with both; the data stays in the EU."),

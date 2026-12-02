@@ -261,6 +261,8 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .su-msg { margin: .3rem 0 0; font-weight: 600; min-height: 1.5em; }
 .su-msg.is-ok { color: var(--bottle); }
 .su-msg.is-error { color: var(--brick); }
+.ts-slot:empty { display: none; }
+.ts-slot { margin: .2rem 0 .6rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* prose pages */

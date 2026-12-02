@@ -6,13 +6,50 @@
       "name": "Signup webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "webhookId": "6f3c2a7e-5b1d-4c8e-9a2f-0d1e2f3a4b5c",
       "parameters": {
         "httpMethod": "POST",
         "path": "nieuwmathenesse-signup",
         "responseMode": "responseNode",
-        "options": { "allowedOrigins": "https://nieuwmathenesse.nl" }
+        "options": {
+          "allowedOrigins": "https://nieuwmathenesse.nl"
+        }
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000009",
+      "name": "Turnstile verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        110,
+        -160
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "",
+          "name": "Turnstile secret (nieuwmathenesse)"
+        }
+      },
+      "parameters": {
+        "method": "POST",
+        "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ response: $json.body.cfToken || '', remoteip: ($json.headers['x-real-ip'] || $json.headers['x-forwarded-for'] || '').split(',')[0].trim() }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
       }
     },
     {
@@ -20,9 +57,12 @@
       "name": "Validate",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [220, 0],
+      "position": [
+        330,
+        0
+      ],
       "parameters": {
-        "jsCode": "// Validate + normalise the form post. Honeypot and too-fast submits are treated as bots.\nconst b = $json.body || {};\nconst email = String(b.email || '').trim().toLowerCase();\nconst okEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email) && email.length < 255;\nconst roles = ['bewoner', 'woningzoeker', 'ondernemer', 'partner'];\nconst areas = ['beide', 'glasbuurt', 'merwehaven'];\nconst lang = b.lang === 'en' ? 'en' : 'nl';\nconst bot = !!b.website || Number(b.elapsed || 0) < 2;\nreturn [{ json: {\n  valid: okEmail && b.consent === true && !bot,\n  bot,\n  email,\n  role: roles.includes(b.role) ? b.role : 'onbekend',\n  area: areas.includes(b.area) ? b.area : 'beide',\n  lang\n} }];"
+        "jsCode": "// Validate + normalise the form post.\n// bot = honeypot filled or submitted too fast -> silent OK. Failed Turnstile -> 400.\nconst b = $('Signup webhook').first().json.body || {};\nconst human = $json.success === true;\nconst email = String(b.email || '').trim().toLowerCase();\nconst okEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email) && email.length < 255;\nconst roles = ['bewoner', 'woningzoeker', 'ondernemer', 'partner'];\nconst areas = ['beide', 'glasbuurt', 'merwehaven'];\nconst lang = b.lang === 'en' ? 'en' : 'nl';\nconst bot = !!b.website || Number(b.elapsed || 0) < 2;\nreturn [{ json: {\n  valid: okEmail && b.consent === true && human && !bot,\n  bot,\n  human,\n  turnstileErrors: $json['error-codes'] || [],\n  email,\n  role: roles.includes(b.role) ? b.role : 'onbekend',\n  area: areas.includes(b.area) ? b.area : 'beide',\n  lang\n} }];"
       }
     },
     {
@@ -30,12 +70,28 @@
       "name": "Valid?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [440, 0],
+      "position": [
+        550,
+        0
+      ],
       "parameters": {
         "conditions": {
-          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
           "conditions": [
-            { "id": "c1", "leftValue": "={{ $json.valid }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
           ],
           "combinator": "and"
         },
@@ -47,8 +103,16 @@
       "name": "Brevo double opt-in",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [660, -100],
-      "credentials": { "sendInBlueApi": { "id": "ZCCtTxBBeTgIBIsh", "name": "Brevo account" } },
+      "position": [
+        770,
+        -100
+      ],
+      "credentials": {
+        "sendInBlueApi": {
+          "id": "ZCCtTxBBeTgIBIsh",
+          "name": "Brevo account"
+        }
+      },
       "parameters": {
         "method": "POST",
         "url": "https://api.brevo.com/v3/contacts/doubleOptinConfirmation",
@@ -56,8 +120,15 @@
         "nodeCredentialType": "sendInBlueApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({\n  email: $json.email,\n  attributes: { NM_ROLE: $json.role, NM_AREA: $json.area, NM_LANG: $json.lang },\n  includeListIds: [5],\n  templateId: $json.lang === 'en' ? __TEMPLATE_EN__ : __TEMPLATE_NL__,\n  redirectionUrl: $json.lang === 'en' ? 'https://nieuwmathenesse.nl/en/confirmed/' : 'https://nieuwmathenesse.nl/bevestigd/'\n}) }}",
-        "options": { "response": { "response": { "fullResponse": true, "neverError": true } } }
+        "jsonBody": "={{ JSON.stringify({\n  email: $json.email,\n  attributes: { NM_ROLE: $json.role, NM_AREA: $json.area, NM_LANG: $json.lang },\n  includeListIds: [5],\n  templateId: $json.lang === 'en' ? 2 : 1,\n  redirectionUrl: $json.lang === 'en' ? 'https://nieuwmathenesse.nl/en/confirmed/' : 'https://nieuwmathenesse.nl/bevestigd/'\n}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
       }
     },
     {
@@ -65,11 +136,16 @@
       "name": "Respond OK",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [880, -100],
+      "position": [
+        990,
+        -100
+      ],
       "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify({ ok: true }) }}",
-        "options": { "responseCode": "={{ $json.statusCode >= 500 ? 502 : 200 }}" }
+        "options": {
+          "responseCode": "={{ $json.statusCode >= 500 ? 502 : 200 }}"
+        }
       }
     },
     {
@@ -77,12 +153,28 @@
       "name": "Bot?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [660, 120],
+      "position": [
+        770,
+        120
+      ],
       "parameters": {
         "conditions": {
-          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
           "conditions": [
-            { "id": "c2", "leftValue": "={{ $json.bot }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.bot }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
           ],
           "combinator": "and"
         },
@@ -94,24 +186,117 @@
       "name": "Respond OK (bot, silent)",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [880, 40],
-      "parameters": { "respondWith": "json", "responseBody": "={{ JSON.stringify({ ok: true }) }}", "options": {} }
+      "position": [
+        990,
+        40
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      }
     },
     {
       "id": "b0d5c9e1-1111-4a6e-9a01-000000000008",
       "name": "Respond 400",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [880, 200],
-      "parameters": { "respondWith": "json", "responseBody": "={{ JSON.stringify({ ok: false, error: 'invalid' }) }}", "options": { "responseCode": 400 } }
+      "position": [
+        990,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: 'invalid' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
     }
   ],
   "connections": {
-    "Signup webhook": { "main": [[{ "node": "Validate", "type": "main", "index": 0 }]] },
-    "Validate": { "main": [[{ "node": "Valid?", "type": "main", "index": 0 }]] },
-    "Valid?": { "main": [[{ "node": "Brevo double opt-in", "type": "main", "index": 0 }], [{ "node": "Bot?", "type": "main", "index": 0 }]] },
-    "Brevo double opt-in": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]] },
-    "Bot?": { "main": [[{ "node": "Respond OK (bot, silent)", "type": "main", "index": 0 }], [{ "node": "Respond 400", "type": "main", "index": 0 }]] }
+    "Signup webhook": {
+      "main": [
+        [
+          {
+            "node": "Turnstile verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate": {
+      "main": [
+        [
+          {
+            "node": "Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "node": "Brevo double opt-in",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bot?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brevo double opt-in": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bot?": {
+      "main": [
+        [
+          {
+            "node": "Respond OK (bot, silent)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Turnstile verify": {
+      "main": [
+        [
+          {
+            "node": "Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  }
 }
