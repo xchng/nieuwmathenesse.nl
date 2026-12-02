@@ -80,7 +80,9 @@ sudo nginx -t && sudo systemctl reload nginx
 
 say "checks"
 for u in "https://$SITE/" "https://$SITE/en/" "https://www.$SITE/" "http://$ALIAS/" "https://$ALIAS/en/" "https://www.$ALIAS/"; do
-  printf '  %-36s ' "$u"; curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}\n' "$u"
+  h=${u#*://}; h=${h%%/*}; port=443; [[ $u == http://* ]] && port=80
+  # test via localhost: the VPS can't always reach its own public IP (hairpin NAT)
+  printf '  %-36s ' "$u"; curl -s -o /dev/null --max-time 10 --resolve "$h:$port:127.0.0.1" -w '%{http_code} -> %{redirect_url}\n' "$u" || echo "failed"
 done
 echo
 echo "Done. Deploy updates with: git -C $WEBROOT pull"
