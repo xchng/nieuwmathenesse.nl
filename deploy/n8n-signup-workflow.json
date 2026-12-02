@@ -1,0 +1,117 @@
+{
+  "name": "nieuwmathenesse.nl signup -> Brevo double opt-in",
+  "nodes": [
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000001",
+      "name": "Signup webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "6f3c2a7e-5b1d-4c8e-9a2f-0d1e2f3a4b5c",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nieuwmathenesse-signup",
+        "responseMode": "responseNode",
+        "options": { "allowedOrigins": "https://nieuwmathenesse.nl" }
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000002",
+      "name": "Validate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0],
+      "parameters": {
+        "jsCode": "// Validate + normalise the form post. Honeypot and too-fast submits are treated as bots.\nconst b = $json.body || {};\nconst email = String(b.email || '').trim().toLowerCase();\nconst okEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email) && email.length < 255;\nconst roles = ['bewoner', 'woningzoeker', 'ondernemer', 'partner'];\nconst areas = ['beide', 'glasbuurt', 'merwehaven'];\nconst lang = b.lang === 'en' ? 'en' : 'nl';\nconst bot = !!b.website || Number(b.elapsed || 0) < 2;\nreturn [{ json: {\n  valid: okEmail && b.consent === true && !bot,\n  bot,\n  email,\n  role: roles.includes(b.role) ? b.role : 'onbekend',\n  area: areas.includes(b.area) ? b.area : 'beide',\n  lang\n} }];"
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000003",
+      "name": "Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 0],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            { "id": "c1", "leftValue": "={{ $json.valid }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000004",
+      "name": "Brevo double opt-in",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, -100],
+      "credentials": { "sendInBlueApi": { "id": "ZCCtTxBBeTgIBIsh", "name": "Brevo account" } },
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/contacts/doubleOptinConfirmation",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "sendInBlueApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  email: $json.email,\n  attributes: { NM_ROLE: $json.role, NM_AREA: $json.area, NM_LANG: $json.lang },\n  includeListIds: [5],\n  templateId: $json.lang === 'en' ? __TEMPLATE_EN__ : __TEMPLATE_NL__,\n  redirectionUrl: $json.lang === 'en' ? 'https://nieuwmathenesse.nl/en/confirmed/' : 'https://nieuwmathenesse.nl/bevestigd/'\n}) }}",
+        "options": { "response": { "response": { "fullResponse": true, "neverError": true } } }
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000005",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [880, -100],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": { "responseCode": "={{ $json.statusCode >= 500 ? 502 : 200 }}" }
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000006",
+      "name": "Bot?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 120],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            { "id": "c2", "leftValue": "={{ $json.bot }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000007",
+      "name": "Respond OK (bot, silent)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [880, 40],
+      "parameters": { "respondWith": "json", "responseBody": "={{ JSON.stringify({ ok: true }) }}", "options": {} }
+    },
+    {
+      "id": "b0d5c9e1-1111-4a6e-9a01-000000000008",
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [880, 200],
+      "parameters": { "respondWith": "json", "responseBody": "={{ JSON.stringify({ ok: false, error: 'invalid' }) }}", "options": { "responseCode": 400 } }
+    }
+  ],
+  "connections": {
+    "Signup webhook": { "main": [[{ "node": "Validate", "type": "main", "index": 0 }]] },
+    "Validate": { "main": [[{ "node": "Valid?", "type": "main", "index": 0 }]] },
+    "Valid?": { "main": [[{ "node": "Brevo double opt-in", "type": "main", "index": 0 }], [{ "node": "Bot?", "type": "main", "index": 0 }]] },
+    "Brevo double opt-in": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]] },
+    "Bot?": { "main": [[{ "node": "Respond OK (bot, silent)", "type": "main", "index": 0 }], [{ "node": "Respond 400", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2026-12-02c">
+<link rel="stylesheet" href="/assets/site.css?v=20261202d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="en_GB">
@@ -27,7 +27,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nieuwmathenesse.nl/#website","url":"https://nieuwmathenesse.nl/","name":"Nieuw-Mathenesse","inLanguage":["nl","en"],"publisher":{"@id":"https://nieuwmathenesse.nl/#org"}},{"@type":"Organization","@id":"https://nieuwmathenesse.nl/#org","name":"RAW Footage","url":"https://rawfootage.nl","email":"info@nieuwmathenesse.nl","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}},{"@type":"WebPage","url":"https://nieuwmathenesse.nl/en/","name":"Nieuw-Mathenesse | Glasbuurt & Merwehaven: living, working and plans","description":"Independent information about the new neighbourhood in Nieuw-Mathenesse (Glasbuurt, Schiedam) and neighbouring Merwehaven (M4H, Rotterdam): housing, timeline, parking, municipality and business.","inLanguage":"en","dateModified":"2026-12-02","isPartOf":{"@id":"https://nieuwmathenesse.nl/#website"},"about":{"@type":"Place","name":"Nieuw-Mathenesse","geo":{"@type":"GeoCoordinates","latitude":51.9135,"longitude":4.4115},"containedInPlace":[{"@type":"City","name":"Schiedam"},{"@type":"City","name":"Rotterdam"}]}}]}</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=20261202d" defer></script>
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v=20261202d">
+<script src="/assets/leaflet/leaflet.js?v=20261202d" defer></script>
+<script src="/assets/map-data.js?v=20261202d" defer></script>
+<script src="/assets/map.js?v=20261202d" defer></script>
+<script src="/assets/signup.js?v=20261202d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +54,7 @@
   <p class="lead">Nieuw-Mathenesse lies in two cities. In Schiedam the Glasbuurt is rising on the old glass factory site; in Rotterdam the Merwehaven is turning from fruit harbour into a city district. Together, around 3,800 new homes. Here you'll find what is being built, when, and what it means for residents and businesses.</p>
   <div class="hero-ctas">
    <a class="btn btn-primary" href="#timeline">See the timeline</a>
-   <a class="btn btn-ghost" href="#contact">Tips or questions? Email us</a>
+   <a class="btn btn-ghost" href="#updates">Get updates</a>
   </div>
  </div>
  <svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" overflow="visible" role="img" aria-labelledby="sky-t">
@@ -94,15 +99,17 @@
 </section>
 <div class="stats"><div class="wrap"><ul><li><strong>~3,800</strong><span>new homes across Nieuw-Mathenesse</span></li><li><strong>~1,300</strong><span>in the Glasbuurt, Schiedam</span></li><li><strong>~2,500</strong><span>in Merwehaven, Rotterdam</span></li><li><strong>7</strong><span>Schiedam distilleries in the area</span></li><li><strong>2035</strong><span>target vision for the Glasbuurt</span></li></ul></div></div>
 <section id="area" aria-labelledby="h-area">
- <div class="wrap grid-2">
-  <div>
-   <p class="eyebrow">The area</p>
-   <h2 id="h-area">Where is Nieuw-Mathenesse?</h2>
-   <p>Nieuw-Mathenesse is the port area along the Nieuwe Maas between Schiedam's historic centre and Marconiplein in Rotterdam. The name comes from the former municipality of Oud- en Nieuw-Mathenesse, later split between the two cities. That's why Nieuw-Mathenesse still exists twice.</p><p><strong>In Schiedam</strong> it is an industrial estate with a history in glass and gin (jenever). The northern part becomes the <strong>Glasbuurt</strong>: green, low-traffic and mixed-use, part of the Dutch Distillers District. The rest stays a work area, home to seven distilleries.</p><p><strong>In Rotterdam</strong> Nieuw-Mathenesse is a neighbourhood in Delfshaven, better known as Merwe-Vierhavens (M4H). Once one of the world's largest fruit harbours, now the Rotterdam Makers District. <strong>Merwehaven</strong> is the first part to become a residential area.</p>
+ <div class="wrap">
+  <div class="grid-2">
+   <div>
+    <p class="eyebrow">The area</p>
+    <h2 id="h-area">Where is Nieuw-Mathenesse?</h2>
+    <p>Nieuw-Mathenesse is the port area along the Nieuwe Maas between Schiedam's historic centre and Marconiplein in Rotterdam. The name comes from the former municipality of Oud- en Nieuw-Mathenesse, later split between the two cities. That's why Nieuw-Mathenesse still exists twice.</p><p><strong>In Schiedam</strong> it is an industrial estate with a history in glass and gin (jenever). The northern part becomes the <strong>Glasbuurt</strong>: green, low-traffic and mixed-use, part of the Dutch Distillers District. The rest stays a work area, home to seven distilleries.</p><p><strong>In Rotterdam</strong> Nieuw-Mathenesse is a neighbourhood in Delfshaven, better known as Merwe-Vierhavens (M4H). Once one of the world's largest fruit harbours, now the Rotterdam Makers District. <strong>Merwehaven</strong> is the first part to become a residential area.</p>
+   </div>
    <ul class="legend"><li><i style="background:#2c6e5f"></i><div><strong>Glasbuurt-West</strong><br><span class="muted small">The former glass factory site and the old VROM site, between Buitenhavenweg and Nieuw-Mathenesserstraat. Developed as De Glasfabriek by Blauwhoed and Dudok.</span></div></li><li><i style="background:#7fb8a6"></i><div><strong>Glasbuurt-Oost</strong><br><span class="muted small">Between Nieuw-Mathenesserstraat, Van Deventerstraat and the Rotterdamsedijk. 500 to 580 homes, including 80 senior homes with care. The municipality plans to find a developer in 2027.</span></div></li><li><i style="background:#cbb79a"></i><div><strong>Distillery cluster &amp; work area</strong><br><span class="muted small">Seven distilleries, plus the Gusto and Nieuwe Maas work areas, which are being modernised and made more sustainable.</span></div></li><li><i style="background:#b9482a"></i><div><strong>Merwehaven (Rotterdam-Nieuw-Mathenesse)</strong><br><span class="muted small">The first part of M4H to become a residential area: around 2,500 homes in all price ranges, 30,000 m² for small businesses, a school, GP practice, park and supermarket.</span></div></li></ul>
   </div>
   <figure class="map-figure">
-   <svg viewBox="0 0 800 560" role="img" aria-labelledby="map-t map-d">
+   <div id="nm-map" class="nm-map"><svg viewBox="0 0 800 560" role="img" aria-labelledby="map-t map-d">
 <title id="map-t">Schematic map of Nieuw-Mathenesse and surroundings</title><desc id="map-d">Glasbuurt-West and Glasbuurt-Oost lie between the Buitenhaven and the municipal border, south of the Rotterdamsedijk. To the east is Merwehaven in Rotterdam, to the north-east Marconiplein.</desc>
 <rect width="800" height="560" fill="#e9e3d6"/>
 <!-- river -->
@@ -153,8 +160,8 @@
 <text x="610" y="152" font-size="11" fill="#12202a" font-family="Archivo, sans-serif">tram 21 / 24</text>
 <!-- north arrow -->
 <g transform="translate(40 500)"><path d="M0 -24 8 0 0 -6-8 0z" fill="#12202a"/><text x="-4" y="16" font-size="12" font-weight="700" font-family="Archivo, sans-serif">N</text></g>
-</svg>
-   <figcaption>Schematic, not to scale. See the official zoning maps for exact boundaries.</figcaption>
+</svg></div>
+   <figcaption>Map and aerial photo: Kadaster / PDOK. Neighbourhood boundaries: CBS 2023. The Merwehaven boundary and some points are approximate; official boundaries are on the zoning maps.</figcaption>
   </figure>
  </div>
 </section>
@@ -216,6 +223,29 @@
   </div>
  </div>
 </section>
+<section id="updates" class="signup section-alt" aria-labelledby="h-signup">
+ <div class="wrap grid-2">
+  <div>
+   <p class="eyebrow">Stay informed</p>
+   <h2 id="h-signup">News about your new neighbourhood</h2>
+   <p class="lead">Get a short update when something changes: sales launches, council decisions, new amenities and construction news from the Glasbuurt and Merwehaven.</p>
+   <ul class="ticks"><li>A few times per quarter at most</li><li>Only news that is relevant to you</li><li>Unsubscribe with one click</li></ul>
+  </div>
+  <form class="su-form" action="https://ai.roffanova.nl/webhook/nieuwmathenesse-signup" method="post" novalidate data-lang="en" data-ok="Almost done! Check your inbox and confirm via the link in the email." data-err="Something went wrong. Please try again later or email info@nieuwmathenesse.nl." data-invalid="Enter a valid email address and tick the consent box.">
+   <label for="su-email">Email address</label>
+   <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+   <fieldset><legend>I am</legend><div class="chips"><label class="chip"><input type="radio" name="role" value="bewoner" required checked><span>A local resident</span></label><label class="chip"><input type="radio" name="role" value="woningzoeker" required><span>Looking for a home</span></label><label class="chip"><input type="radio" name="role" value="ondernemer" required><span>A business owner</span></label><label class="chip"><input type="radio" name="role" value="partner" required><span>A developer or partner</span></label></div></fieldset>
+   <label for="su-area">Interested in</label>
+   <select id="su-area" name="area"><option value="beide">Glasbuurt and Merwehaven</option><option value="glasbuurt">Glasbuurt (Schiedam)</option><option value="merwehaven">Merwehaven (Rotterdam)</option></select>
+   <div class="hp" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+   <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Yes, send me updates about Nieuw-Mathenesse. I have read the <a href="/en/privacy/">privacy statement</a>.</span></label>
+   <input type="hidden" name="lang" value="en">
+   <button class="btn btn-primary" type="submit">Sign up</button>
+   <p class="su-msg" role="status" aria-live="polite"></p>
+   <noscript><p class="small">This form needs JavaScript. You can also sign up by emailing <a href="mailto:info@nieuwmathenesse.nl?subject=Sign%20up%20updates">info@nieuwmathenesse.nl</a>.</p></noscript>
+  </form>
+ </div>
+</section>
 <section id="contact" aria-labelledby="h-contact">
  <div class="wrap">
   <p class="eyebrow">Contact</p>
@@ -229,7 +259,7 @@
  <div class="wrap">
   <div><h2>About this site</h2><p>An independent information platform about Nieuw-Mathenesse. Not affiliated with the Municipality of Schiedam, the Municipality of Rotterdam or any developer.</p><p>An initiative by <a href="https://rawfootage.nl">RAW Footage</a>, Rotterdam.</p></div>
   <div><h2>Navigation</h2><ul><li><a href="#area">The area</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#residents">Residents</a></li><li><a href="#business">Business</a></li><li><a href="#municipality">Municipality</a></li><li><a href="#contact">Contact</a></li><li><a href="/">Nederlands</a></li></ul></div>
-  <div><h2>Contact</h2><ul><li><a href="mailto:info@nieuwmathenesse.nl">info@nieuwmathenesse.nl</a></li><li>nieuwmathenesse.nl</li><li>nieuw-mathenesse.nl</li></ul></div>
+  <div><h2>Contact</h2><ul><li><a href="mailto:info@nieuwmathenesse.nl">info@nieuwmathenesse.nl</a></li><li><a href="/en/privacy/">Privacy statement</a></li><li>nieuwmathenesse.nl</li><li>nieuw-mathenesse.nl</li></ul></div>
   <p class="legal">Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 2 December 2026. No cookies, no tracking.</p>
  </div>
 </footer>

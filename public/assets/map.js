@@ -1,0 +1,139 @@
+/* Interactive map: Leaflet + PDOK (Kadaster) tiles. No cookies, no third-party tracking.
+   Progressive enhancement: without JS the static SVG map stays visible. */
+(function () {
+  var root = document.getElementById('nm-map');
+  var D = window.NM_MAP;
+  if (!root || !D || !window.L) return;
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'nl';
+  var T = {
+    nl: { map: 'Kaart', photo: 'Luchtfoto', layers: 'Toon op de kaart', status: 'Status', next: 'Volgende stap', close: 'Sluiten', pick: 'Tik op een gebied of punt voor details.', more: 'Meer info', approx: 'locatie bij benadering', reset: 'Hele gebied' },
+    en: { map: 'Map', photo: 'Aerial', layers: 'Show on map', status: 'Status', next: 'Next step', close: 'Close', pick: 'Tap an area or point for details.', more: 'More info', approx: 'approximate location', reset: 'Whole area' }
+  }[lang];
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ---- DOM scaffold
+  root.innerHTML = '';
+  root.classList.add('is-live');
+  var canvas = document.createElement('div'); canvas.className = 'nm-canvas';
+  canvas.setAttribute('role', 'application'); canvas.setAttribute('aria-label', lang === 'nl' ? 'Interactieve kaart van Nieuw-Mathenesse' : 'Interactive map of Nieuw-Mathenesse');
+  var bar = document.createElement('div'); bar.className = 'nm-bar';
+  var panel = document.createElement('div'); panel.className = 'nm-panel'; panel.setAttribute('aria-live', 'polite');
+  root.appendChild(bar); root.appendChild(canvas); root.appendChild(panel);
+
+  // ---- map
+  var map = L.map(canvas, { zoomControl: true, scrollWheelZoom: false, tap: true, attributionControl: true, minZoom: 12, maxZoom: 19, zoomSnap: 0.25 }).setView(D.center, D.zoom);
+  map.attributionControl.setPrefix(false);
+  var brt = L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png', { maxZoom: 19, attribution: 'Kaart © <a href="https://www.kadaster.nl">Kadaster</a> / PDOK' });
+  var foto = L.tileLayer('https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg', { maxZoom: 19, attribution: 'Luchtfoto © <a href="https://www.beeldmateriaal.nl">Beeldmateriaal.nl</a> / PDOK' });
+  brt.addTo(map);
+  // enable scroll zoom only after the user interacts with the map
+  map.once('focus click', function () { map.scrollWheelZoom.enable(); });
+
+  // ---- base layer toggle + category filters
+  var baseWrap = document.createElement('div'); baseWrap.className = 'nm-base'; baseWrap.setAttribute('role', 'group');
+  [['map', brt], ['photo', foto]].forEach(function (b, i) {
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = T[b[0]];
+    btn.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    btn.addEventListener('click', function () {
+      [brt, foto].forEach(function (l) { if (map.hasLayer(l)) map.removeLayer(l); });
+      b[1].addTo(map); b[1].bringToBack();
+      baseWrap.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      root.classList.toggle('is-photo', b[0] === 'photo');
+    });
+    baseWrap.appendChild(btn);
+  });
+
+  var filt = document.createElement('div'); filt.className = 'nm-filters'; filt.setAttribute('role', 'group'); filt.setAttribute('aria-label', T.layers);
+  var groups = {};
+  D.categories.forEach(function (c) {
+    groups[c.id] = L.layerGroup().addTo(map);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'true');
+    btn.innerHTML = '<i style="background:' + c.color + '"></i>' + esc(c[lang]);
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) groups[c.id].addTo(map); else map.removeLayer(groups[c.id]);
+    });
+    filt.appendChild(btn);
+  });
+  bar.appendChild(filt); bar.appendChild(baseWrap);
+
+  // ---- panel
+  var active = null;
+  function showIntro() {
+    panel.innerHTML = '<p class="nm-hint">' + esc(T.pick) + '</p>';
+    if (active) { styleArea(active, false); active = null; }
+  }
+  function showArea(a, layer) {
+    var t = a[lang];
+    if (active && active !== layer) styleArea(active, false);
+    active = layer; styleArea(layer, true);
+    var links = (t.links || []).map(function (l) { return '<a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>'; }).join(' · ');
+    panel.innerHTML =
+      '<button type="button" class="nm-close" aria-label="' + esc(T.close) + '">×</button>' +
+      '<p class="nm-city"><i style="background:' + a.color + '"></i>' + esc(t.city) + (t.note ? ' · ' + esc(t.note) : '') + '</p>' +
+      '<h3>' + esc(t.name) + '</h3>' +
+      '<p class="nm-status"><strong>' + esc(T.status) + ':</strong> ' + esc(t.status) + '</p>' +
+      '<ul>' + t.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<p><strong>' + esc(T.next) + ':</strong> ' + esc(t.next) + '</p>' +
+      (links ? '<p class="nm-links">' + links + '</p>' : '');
+    panel.querySelector('.nm-close').addEventListener('click', showIntro);
+  }
+  function showPoint(p, cat) {
+    if (active) { styleArea(active, false); active = null; }
+    var t = p[lang];
+    panel.innerHTML =
+      '<button type="button" class="nm-close" aria-label="' + esc(T.close) + '">×</button>' +
+      '<p class="nm-city"><i style="background:' + cat.color + '"></i>' + esc(cat[lang]) + (p.approx ? ' · ' + esc(T.approx) : '') + '</p>' +
+      '<h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p>' +
+      (p.url ? '<p class="nm-links"><a href="' + esc(p.url) + '" rel="noopener">' + esc(T.more) + '</a></p>' : '');
+    panel.querySelector('.nm-close').addEventListener('click', showIntro);
+  }
+
+  // ---- areas
+  function styleArea(layer, on) {
+    var a = layer._nm;
+    layer.setStyle({ weight: on ? 4 : 2, fillOpacity: on ? 0.38 : (a.dashed ? 0.08 : 0.22) });
+    if (on) layer.bringToFront();
+  }
+  var areaLayers = [];
+  D.areas.forEach(function (a) {
+    var layer = L.polygon(a.coords, { color: a.color, weight: 2, fillColor: a.color, fillOpacity: a.dashed ? 0.08 : 0.22, dashArray: a.dashed ? '6 6' : null });
+    layer._nm = a;
+    layer.bindTooltip(a[lang].name, { sticky: true, direction: 'top', className: 'nm-tip' });
+    layer.on('click', function (e) { L.DomEvent.stopPropagation(e); showArea(a, layer); });
+    layer.addTo(map);
+    areaLayers.push(layer);
+  });
+  // keep the indicative Merwehaven outline on top so it stays clickable
+  areaLayers.forEach(function (l) { if (l._nm.dashed) l.bringToFront(); });
+
+  // ---- points
+  var catById = {}; D.categories.forEach(function (c) { catById[c.id] = c; });
+  D.points.forEach(function (p) {
+    var c = catById[p.cat];
+    var m = L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: c.color, fillOpacity: 1, dashArray: p.approx ? '3 3' : null });
+    m.bindTooltip(p[lang][0], { direction: 'top', offset: [0, -6], className: 'nm-tip' });
+    m.on('click', function (e) { L.DomEvent.stopPropagation(e); showPoint(p, c); });
+    m.on('keypress', function (e) { if (e.originalEvent.key === 'Enter') showPoint(p, c); });
+    m.addTo(groups[p.cat]);
+  });
+
+  // reset view control
+  var Reset = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd: function () {
+      var b = L.DomUtil.create('button', 'nm-reset'); b.type = 'button'; b.title = T.reset; b.setAttribute('aria-label', T.reset); b.textContent = '⌂';
+      L.DomEvent.on(b, 'click', function (e) { L.DomEvent.stop(e); fitAll(); showIntro(); });
+      return b;
+    }
+  });
+  map.addControl(new Reset());
+  var allBounds = L.featureGroup(areaLayers).getBounds();
+  function fitAll() { map.fitBounds(allBounds, { padding: [20, 20] }); }
+  fitAll();
+
+  map.on('click', showIntro);
+  showArea(D.areas[0], areaLayers[0]);
+})();

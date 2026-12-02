@@ -149,8 +149,7 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 
 /* map */
 .map-figure { margin: 0; }
-@media (min-width: 900px) { .map-figure { position: sticky; top: 5rem; } }
-.map-figure svg { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: #e9e3d6; }
+.nm-map:not(.is-live) svg { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: #e9e3d6; }
 .map-figure figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 .legend { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .9rem; }
 .legend li { display: grid; grid-template-columns: 1rem 1fr; gap: .75rem; align-items: start; }
@@ -206,3 +205,65 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
   .site-header, .hero-ctas, .skyline, .menu-btn { display: none !important; }
   .hero, .stats, .section-dark, .sale, .site-footer { background: none; color: #000; }
 }
+
+/* interactive map */
+.map-figure { margin-top: 2.5rem; }
+.map-figure figcaption { margin-top: .6rem; }
+.nm-map.is-live { display: grid; grid-template-columns: 1fr 22rem; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+.nm-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: .75rem; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.nm-filters, .nm-base { display: flex; flex-wrap: wrap; gap: .4rem; }
+.nm-bar button { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .7rem; border-radius: 99px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.nm-bar button i { width: .65rem; height: .65rem; border-radius: 50%; }
+.nm-filters button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.nm-base button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.nm-canvas { min-height: 34rem; z-index: 0; }
+.nm-panel { position: relative; padding: 1.25rem 1.25rem 1.5rem; border-left: 1px solid var(--line); overflow-y: auto; max-height: 34rem; font-size: .95rem; }
+.nm-panel h3 { margin: .2rem 0 .5rem; font-size: 1.6rem; text-transform: uppercase; font-stretch: 75%; font-weight: 800; }
+.nm-panel ul { padding-left: 1.1rem; margin: .5rem 0 1rem; }
+.nm-panel li { margin-bottom: .3rem; }
+.nm-city { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: .45rem; margin: 0; padding-right: 2rem; }
+.nm-city i { width: .7rem; height: .7rem; border-radius: 2px; flex: none; }
+.nm-status { font-size: .9rem; }
+.nm-hint { color: var(--muted); margin-top: 1rem; }
+.nm-close { position: absolute; top: .6rem; right: .6rem; width: 2rem; height: 2rem; border: 0; background: var(--paper-2); border-radius: 50%; font-size: 1.2rem; line-height: 1; cursor: pointer; color: var(--ink); }
+.nm-links a { font-weight: 700; }
+.nm-reset { width: 34px; height: 34px; background: #fff; border: 2px solid rgba(0,0,0,.2); border-radius: 4px; font-size: 1.1rem; cursor: pointer; color: var(--ink); }
+.leaflet-container svg, .leaflet-container img { max-width: none !important; height: revert !important; display: revert !important; }
+.leaflet-container { font-family: var(--font); background: #e9e3d6; }
+.leaflet-tooltip.nm-tip { font-family: var(--font); font-weight: 700; font-size: .8rem; border-radius: 3px; }
+.nm-map.is-photo .leaflet-interactive { filter: drop-shadow(0 0 1px rgba(0,0,0,.6)); }
+@media (max-width: 860px) {
+  .nm-map.is-live { grid-template-columns: 1fr; }
+  .nm-canvas { min-height: 24rem; }
+  .nm-panel { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+  .nm-bar { flex-direction: column; }
+}
+
+/* signup */
+.ticks { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.ticks li { padding-left: 1.6rem; position: relative; margin-bottom: .45rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .35em; width: .9rem; height: .5rem; border-left: 2.5px solid var(--bottle); border-bottom: 2.5px solid var(--bottle); transform: rotate(-45deg); }
+.su-form { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: .5rem; }
+.su-form label, .su-form legend { font-weight: 700; font-size: .9rem; }
+.su-form input[type="email"], .su-form select { font: inherit; padding: .75rem .85rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); width: 100%; margin-bottom: .6rem; }
+.su-form input[type="email"]:focus, .su-form select:focus { border-color: var(--bottle); outline: none; box-shadow: 0 0 0 3px rgba(44,110,95,.2); }
+.su-form fieldset { border: 0; padding: 0; margin: 0 0 .6rem; }
+.su-form legend { margin-bottom: .45rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-block; padding: .45rem .8rem; border: 1.5px solid var(--line); border-radius: 99px; font-weight: 600; font-size: .9rem; cursor: pointer; background: #fff; }
+.chip input:checked + span { border-color: var(--bottle); background: var(--bottle); color: #fff; }
+.chip input:focus-visible + span { outline: 3px solid var(--brick-2); outline-offset: 2px; }
+.consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400 !important; margin: .3rem 0 .8rem; }
+.consent input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--bottle); }
+.su-form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.su-form .btn:disabled { opacity: .6; cursor: wait; }
+.su-msg { margin: .3rem 0 0; font-weight: 600; min-height: 1.5em; }
+.su-msg.is-ok { color: var(--bottle); }
+.su-msg.is-error { color: var(--brick); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* prose pages */
+.prose { max-width: 46rem; }
+.prose h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); }
+.prose h2 { font-size: 1.35rem; text-transform: none; font-stretch: 87%; margin-top: 2rem; }

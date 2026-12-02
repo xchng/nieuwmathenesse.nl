@@ -15,6 +15,8 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
+ASSET_V = "20261202d"  # bump to bust browser cache for css/js
+SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
 
@@ -145,7 +147,7 @@ CONTENT = {
         "hero_eyebrow": "Schiedam & Rotterdam",
         "hero_h1": "Een nieuwe wijk op <em>oude grond</em>",
         "hero_lead": "Nieuw-Mathenesse ligt in twee steden. In Schiedam verrijst de Glasbuurt op het terrein van de oude glasfabriek, in Rotterdam verandert de Merwehaven van fruithaven in stadswijk. Samen goed voor zo'n 3.800 nieuwe woningen. Hier vind je wat er gebouwd wordt, wanneer, en wat het betekent voor bewoners en ondernemers.",
-        "cta1": "Bekijk de planning", "cta2": "Tips of vragen? Mail ons",
+        "cta1": "Bekijk de planning", "cta2": "Blijf op de hoogte",
         "hero_note": "Illustratie, geen echte situatie",
         "stats": [("~3.800", "nieuwe woningen in heel Nieuw-Mathenesse"), ("~1.300", "in de Glasbuurt, Schiedam"), ("~2.500", "in de Merwehaven, Rotterdam"), ("7", "Schiedamse distilleerderijen in het gebied"), ("2035", "streefbeeld voor de Glasbuurt")],
         "area_eyebrow": "Het gebied", "area_h2": "Waar ligt Nieuw-Mathenesse?",
@@ -156,7 +158,7 @@ CONTENT = {
         ],
         "map_title": "Schematische kaart van Nieuw-Mathenesse en omgeving",
         "map_desc": "Glasbuurt-West en Glasbuurt-Oost liggen tussen de Buitenhaven en de gemeentegrens, ten zuiden van de Rotterdamsedijk. Oostelijk ligt de Merwehaven in Rotterdam, noordoostelijk het Marconiplein.",
-        "map_caption": "Schematisch, niet op schaal. Kijk voor exacte grenzen op de officiële plankaarten.",
+        "map_caption": "Kaart en luchtfoto: Kadaster / PDOK. Buurtgrenzen: CBS 2023. De grens van de Merwehaven en sommige punten zijn bij benadering; officiële grenzen staan op de plankaarten.",
         "map_labels": {"centrum": "centrum", "west_sub": "oude glasfabriek", "oost_sub": "Van Deventer-driehoek", "biz": "Bedrijventerrein", "biz_sub": "o.a. distilleerderijen"},
         "legend": [
             ("#2c6e5f", "Glasbuurt-West", "Het terrein van de voormalige glasfabriek en het oude VROM-terrein, tussen Buitenhavenweg en Nieuw-Mathenesserstraat. Hier bouwt De Glasfabriek (Blauwhoed en Dudok)."),
@@ -238,6 +240,19 @@ CONTENT = {
         "footer_contact_h": "Contact",
         "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 2 december 2026. Geen cookies, geen tracking.",
         "footer_by": "Een initiatief van <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
+        "su_eyebrow": "Blijf op de hoogte", "su_h2": "Nieuws over jouw nieuwe buurt",
+        "su_lead": "Ontvang een korte update als er iets verandert: verkoopstarts, besluiten van de gemeente, nieuwe voorzieningen en bouwnieuws uit de Glasbuurt en de Merwehaven.",
+        "su_points": ["Hooguit een paar keer per kwartaal", "Alleen nieuws dat bij jou past", "Afmelden met één klik"],
+        "su_email": "E-mailadres", "su_email_ph": "jij@voorbeeld.nl",
+        "su_role": "Ik ben", "su_roles": [("bewoner", "Buurtbewoner"), ("woningzoeker", "Op zoek naar een woning"), ("ondernemer", "Ondernemer"), ("partner", "Ontwikkelaar of partner")],
+        "su_area": "Interesse in", "su_areas": [("beide", "Glasbuurt en Merwehaven"), ("glasbuurt", "Glasbuurt (Schiedam)"), ("merwehaven", "Merwehaven (Rotterdam)")],
+        "su_consent": "Ja, stuur mij updates over Nieuw-Mathenesse. Ik heb de <a href=\"/privacy/\">privacyverklaring</a> gelezen.",
+        "su_submit": "Aanmelden",
+        "su_ok": "Bijna klaar! Check je inbox en bevestig je aanmelding via de link in de e-mail.",
+        "su_err": "Dat ging mis. Probeer het later nog eens of mail info@nieuwmathenesse.nl.",
+        "su_invalid": "Vul een geldig e-mailadres in en vink de toestemming aan.",
+        "su_noscript": "Dit formulier werkt met JavaScript. Je kunt je ook aanmelden door te mailen naar <a href=\"mailto:{email}?subject=Aanmelden%20updates\">{email}</a>.",
+        "privacy_path": "/privacy/", "privacy_h1": "Privacyverklaring",
         "nf_title": "Pagina niet gevonden", "nf_text": "Deze pagina bestaat niet (meer).", "nf_back": "Naar de homepage",
     },
     "en": {
@@ -251,7 +266,7 @@ CONTENT = {
         "hero_eyebrow": "Schiedam & Rotterdam",
         "hero_h1": "A new neighbourhood on <em>old ground</em>",
         "hero_lead": "Nieuw-Mathenesse lies in two cities. In Schiedam the Glasbuurt is rising on the old glass factory site; in Rotterdam the Merwehaven is turning from fruit harbour into a city district. Together, around 3,800 new homes. Here you'll find what is being built, when, and what it means for residents and businesses.",
-        "cta1": "See the timeline", "cta2": "Tips or questions? Email us",
+        "cta1": "See the timeline", "cta2": "Get updates",
         "hero_note": "Illustration, not the actual site",
         "stats": [("~3,800", "new homes across Nieuw-Mathenesse"), ("~1,300", "in the Glasbuurt, Schiedam"), ("~2,500", "in Merwehaven, Rotterdam"), ("7", "Schiedam distilleries in the area"), ("2035", "target vision for the Glasbuurt")],
         "area_eyebrow": "The area", "area_h2": "Where is Nieuw-Mathenesse?",
@@ -262,7 +277,7 @@ CONTENT = {
         ],
         "map_title": "Schematic map of Nieuw-Mathenesse and surroundings",
         "map_desc": "Glasbuurt-West and Glasbuurt-Oost lie between the Buitenhaven and the municipal border, south of the Rotterdamsedijk. To the east is Merwehaven in Rotterdam, to the north-east Marconiplein.",
-        "map_caption": "Schematic, not to scale. See the official zoning maps for exact boundaries.",
+        "map_caption": "Map and aerial photo: Kadaster / PDOK. Neighbourhood boundaries: CBS 2023. The Merwehaven boundary and some points are approximate; official boundaries are on the zoning maps.",
         "map_labels": {"centrum": "city centre", "west_sub": "former glass factory", "oost_sub": "Van Deventer triangle", "biz": "Industrial estate", "biz_sub": "incl. distilleries"},
         "legend": [
             ("#2c6e5f", "Glasbuurt-West", "The former glass factory site and the old VROM site, between Buitenhavenweg and Nieuw-Mathenesserstraat. Developed as De Glasfabriek by Blauwhoed and Dudok."),
@@ -344,14 +359,27 @@ CONTENT = {
         "footer_contact_h": "Contact",
         "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 2 December 2026. No cookies, no tracking.",
         "footer_by": "An initiative by <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
+        "su_eyebrow": "Stay informed", "su_h2": "News about your new neighbourhood",
+        "su_lead": "Get a short update when something changes: sales launches, council decisions, new amenities and construction news from the Glasbuurt and Merwehaven.",
+        "su_points": ["A few times per quarter at most", "Only news that is relevant to you", "Unsubscribe with one click"],
+        "su_email": "Email address", "su_email_ph": "you@example.com",
+        "su_role": "I am", "su_roles": [("bewoner", "A local resident"), ("woningzoeker", "Looking for a home"), ("ondernemer", "A business owner"), ("partner", "A developer or partner")],
+        "su_area": "Interested in", "su_areas": [("beide", "Glasbuurt and Merwehaven"), ("glasbuurt", "Glasbuurt (Schiedam)"), ("merwehaven", "Merwehaven (Rotterdam)")],
+        "su_consent": "Yes, send me updates about Nieuw-Mathenesse. I have read the <a href=\"/en/privacy/\">privacy statement</a>.",
+        "su_submit": "Sign up",
+        "su_ok": "Almost done! Check your inbox and confirm via the link in the email.",
+        "su_err": "Something went wrong. Please try again later or email info@nieuwmathenesse.nl.",
+        "su_invalid": "Enter a valid email address and tick the consent box.",
+        "su_noscript": "This form needs JavaScript. You can also sign up by emailing <a href=\"mailto:{email}?subject=Sign%20up%20updates\">{email}</a>.",
+        "privacy_path": "/en/privacy/", "privacy_h1": "Privacy statement",
         "nf_title": "Page not found", "nf_text": "This page doesn't exist (anymore).", "nf_back": "Go to the homepage",
     },
 }
 
 # Section ids per language (anchors differ so URLs read naturally).
 IDS = {
-    "nl": dict(area="gebied", plan="planning", res="bewoners", biz="ondernemers", gov="gemeente", sale="domein", contact="contact"),
-    "en": dict(area="area", plan="timeline", res="residents", biz="business", gov="municipality", sale="domain", contact="contact"),
+    "nl": dict(area="gebied", plan="planning", res="bewoners", biz="ondernemers", gov="gemeente", sale="domein", contact="contact", signup="op-de-hoogte"),
+    "en": dict(area="area", plan="timeline", res="residents", biz="business", gov="municipality", sale="domain", contact="contact", signup="updates"),
 }
 
 # --------------------------------------------------------------------------- RENDER
@@ -361,7 +389,7 @@ def mailto(subject: str) -> str:
     return f"mailto:{EMAIL}?subject={quote(subject)}"
 
 
-def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = None, noindex: bool = False) -> str:
+def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = None, noindex: bool = False, extra: str = "") -> str:
     t = html.escape(title or c["title"])
     d = html.escape(c["description"])
     og_locale = "nl_NL" if c["lang"] == "nl" else "en_GB"
@@ -396,7 +424,7 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={UPDATED_ISO}c">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="{og_locale}">
@@ -409,8 +437,8 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-<script src="/assets/site.js" defer></script>
-</head>
+<script src="/assets/site.js?v={ASSET_V}" defer></script>
+{extra}</head>
 <body>
 """
 
@@ -440,7 +468,7 @@ def footer(c: dict) -> str:
  <div class="wrap">
   <div><h2>{c['footer_about_h']}</h2><p>{c['footer_about']}</p><p>{c['footer_by']}</p></div>
   <div><h2>{c['footer_nav_h']}</h2><ul>{nav}<li><a href="{c['other']}">{other_lang_name}</a></li></ul></div>
-  <div><h2>{c['footer_contact_h']}</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>nieuwmathenesse.nl</li><li>nieuw-mathenesse.nl</li></ul></div>
+  <div><h2>{c['footer_contact_h']}</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{c['privacy_path']}">{c['privacy_h1']}</a></li><li>nieuwmathenesse.nl</li><li>nieuw-mathenesse.nl</li></ul></div>
   <p class="legal">{c['footer_legal']}</p>
  </div>
 </footer>
@@ -452,7 +480,12 @@ def footer(c: dict) -> str:
 def page(c: dict) -> str:
     ids = IDS[c["lang"]]
     canonical = DOMAIN + c["path"]
-    out = [head(c, canonical, DOMAIN + "/", DOMAIN + "/en/"), header(c, c["path"], c["other"])]
+    extra = (f'<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v={ASSET_V}">\n'
+             f'<script src="/assets/leaflet/leaflet.js?v={ASSET_V}" defer></script>\n'
+             f'<script src="/assets/map-data.js?v={ASSET_V}" defer></script>\n'
+             f'<script src="/assets/map.js?v={ASSET_V}" defer></script>\n'
+             f'<script src="/assets/signup.js?v={ASSET_V}" defer></script>\n')
+    out = [head(c, canonical, DOMAIN + "/", DOMAIN + "/en/", extra=extra), header(c, c["path"], c["other"])]
 
     stats = "".join(f"<li><strong>{n}</strong><span>{html.escape(l)}</span></li>" for n, l in c["stats"])
     out.append(f"""<main id="main">
@@ -463,7 +496,7 @@ def page(c: dict) -> str:
   <p class="lead">{c['hero_lead']}</p>
   <div class="hero-ctas">
    <a class="btn btn-primary" href="#{ids['plan']}">{c['cta1']}</a>
-   <a class="btn btn-ghost" href="#{ids['contact']}">{c['cta2']}</a>
+   <a class="btn btn-ghost" href="#{ids['signup']}">{c['cta2']}</a>
   </div>
  </div>
  {SKYLINE.format(title=html.escape(c['sky_title']))}
@@ -477,15 +510,17 @@ def page(c: dict) -> str:
     ml = {k: html.escape(v) for k, v in c["map_labels"].items()}
     area_p = "".join(f"<p>{p}</p>" for p in c["area_p"])
     out.append(f"""<section id="{ids['area']}" aria-labelledby="h-area">
- <div class="wrap grid-2">
-  <div>
-   <p class="eyebrow">{c['area_eyebrow']}</p>
-   <h2 id="h-area">{c['area_h2']}</h2>
-   {area_p}
+ <div class="wrap">
+  <div class="grid-2">
+   <div>
+    <p class="eyebrow">{c['area_eyebrow']}</p>
+    <h2 id="h-area">{c['area_h2']}</h2>
+    {area_p}
+   </div>
    <ul class="legend">{legend}</ul>
   </div>
   <figure class="map-figure">
-   {MAP.format(title=html.escape(c['map_title']), desc=html.escape(c['map_desc']), **ml)}
+   <div id="nm-map" class="nm-map">{MAP.format(title=html.escape(c['map_title']), desc=html.escape(c['map_desc']), **ml)}</div>
    <figcaption>{c['map_caption']}</figcaption>
   </figure>
  </div>
@@ -566,6 +601,33 @@ def page(c: dict) -> str:
 </section>
 """)
 
+    roles = "".join(f'<label class="chip"><input type="radio" name="role" value="{v}" required{" checked" if i == 0 else ""}><span>{html.escape(l)}</span></label>' for i, (v, l) in enumerate(c["su_roles"]))
+    areas = "".join(f'<option value="{v}">{html.escape(l)}</option>' for v, l in c["su_areas"])
+    out.append(f"""<section id="{ids['signup']}" class="signup section-alt" aria-labelledby="h-signup">
+ <div class="wrap grid-2">
+  <div>
+   <p class="eyebrow">{c['su_eyebrow']}</p>
+   <h2 id="h-signup">{c['su_h2']}</h2>
+   <p class="lead">{c['su_lead']}</p>
+   <ul class="ticks">{"".join(f"<li>{html.escape(x)}</li>" for x in c['su_points'])}</ul>
+  </div>
+  <form class="su-form" action="{SIGNUP_URL}" method="post" novalidate data-lang="{c['lang']}" data-ok="{html.escape(c['su_ok'])}" data-err="{html.escape(c['su_err'])}" data-invalid="{html.escape(c['su_invalid'])}">
+   <label for="su-email">{c['su_email']}</label>
+   <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="{c['su_email_ph']}">
+   <fieldset><legend>{c['su_role']}</legend><div class="chips">{roles}</div></fieldset>
+   <label for="su-area">{c['su_area']}</label>
+   <select id="su-area" name="area">{areas}</select>
+   <div class="hp" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+   <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>{c['su_consent']}</span></label>
+   <input type="hidden" name="lang" value="{c['lang']}">
+   <button class="btn btn-primary" type="submit">{c['su_submit']}</button>
+   <p class="su-msg" role="status" aria-live="polite"></p>
+   <noscript><p class="small">{c['su_noscript'].format(email=EMAIL)}</p></noscript>
+  </form>
+ </div>
+</section>
+""")
+
     ccards = "".join(f'<article class="card">{icon(i)}<h3>{html.escape(h)}</h3><p>{html.escape(p)}</p><a class="btn btn-dark" href="{mailto(subj)}">{html.escape(btn)}</a></article>'
                      for i, h, p, subj, btn in c["contact_cards"])
     out.append(f"""<section id="{ids['contact']}" aria-labelledby="h-contact">
@@ -580,6 +642,80 @@ def page(c: dict) -> str:
 """)
     out.append(footer(c))
     return "".join(out)
+
+
+PRIVACY = {
+    "nl": {
+        "title": "Privacyverklaring | Nieuw-Mathenesse",
+        "intro": "nieuwmathenesse.nl is een onafhankelijk initiatief van RAW Footage (eenmanszaak), Franselaan 236c, 3028 AP Rotterdam, KvK 53329546. Wij zijn verantwoordelijk voor de verwerking van je gegevens. Vragen? Mail naar <a href=\"mailto:{email}\">{email}</a>.",
+        "sections": [
+            ("Geen cookies, geen tracking", "Deze site plaatst geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server."),
+            ("Kaart", "De interactieve kaart laadt kaarttegels en luchtfoto's van PDOK, de kaartendienst van het Kadaster (Nederlandse overheid). Daarbij ziet PDOK, zoals elke webserver, het IP-adres van je browser. PDOK plaatst geen cookies."),
+            ("Aanmelden voor updates", "Als je je aanmeldt, verwerken we je e-mailadres, je antwoord op 'ik ben' en 'interesse in', je taal en het moment van aanmelden en bevestigen. Grondslag: jouw toestemming. Je aanmelding is pas actief nadat je de bevestigingsmail hebt bevestigd (double opt-in)."),
+            ("Waarvoor", "Alleen om je updates over Nieuw-Mathenesse te sturen, afgestemd op je interesse. We verkopen of delen je gegevens niet. In gesprekken met partners, bijvoorbeeld over de domeinnamen, noemen we hooguit geanonimiseerde totalen, zoals het aantal aanmeldingen."),
+            ("Wie verwerkt je gegevens", "Het formulier gaat naar onze eigen automatiseringsserver (n8n, gehost bij Netcup in Duitsland). Je contactgegevens en de mails lopen via Brevo (Sendinblue SAS, Frankrijk). Met beide partijen gelden verwerkersafspraken; de gegevens blijven in de EU."),
+            ("Hoe lang", "Zolang je aangemeld bent. Na afmelden verwijderen we je gegevens, met uitzondering van een afmeldregistratie zodat je niet opnieuw mail krijgt. Bevestig je niet, dan word je niet toegevoegd en sturen we je niets. De webserver bewaart technische logbestanden (waaronder IP-adressen) kort, voor beveiliging en het oplossen van storingen."),
+            ("Jouw rechten", "Je kunt je altijd afmelden via de link onderaan elke mail. Je hebt recht op inzage, correctie, verwijdering, beperking en overdracht van je gegevens, en je kunt je toestemming intrekken. Mail daarvoor naar <a href=\"mailto:{email}\">{email}</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."),
+        ],
+        "updated": "Laatst bijgewerkt: 2 december 2026.",
+        "back": "Terug naar de homepage",
+    },
+    "en": {
+        "title": "Privacy statement | Nieuw-Mathenesse",
+        "intro": "nieuwmathenesse.nl is an independent initiative by RAW Footage (sole proprietorship), Franselaan 236c, 3028 AP Rotterdam, Netherlands, Chamber of Commerce 53329546. We are responsible for processing your data. Questions? Email <a href=\"mailto:{email}\">{email}</a>.",
+        "sections": [
+            ("No cookies, no tracking", "This site sets no cookies and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server."),
+            ("Map", "The interactive map loads map tiles and aerial photos from PDOK, the map service of the Dutch Land Registry (Kadaster, Dutch government). Like any web server, PDOK sees your browser's IP address. PDOK sets no cookies."),
+            ("Signing up for updates", "When you sign up we process your email address, your answers to 'I am' and 'interested in', your language and the time of sign-up and confirmation. Legal basis: your consent. Your sign-up only becomes active after you confirm via the confirmation email (double opt-in)."),
+            ("What for", "Only to send you updates about Nieuw-Mathenesse, matched to your interest. We do not sell or share your data. In conversations with partners, for example about the domain names, we mention anonymised totals at most, such as the number of subscribers."),
+            ("Who processes your data", "The form is sent to our own automation server (n8n, hosted by Netcup in Germany). Your contact details and the emails go through Brevo (Sendinblue SAS, France). Data processing agreements are in place with both; the data stays in the EU."),
+            ("How long", "For as long as you are subscribed. After unsubscribing we delete your data, except for an unsubscribe record so you don't receive mail again. If you don't confirm, you are not added and we send you nothing. The web server keeps technical log files (including IP addresses) briefly, for security and troubleshooting."),
+            ("Your rights", "You can unsubscribe at any time via the link at the bottom of every email. You have the right to access, correct, delete, restrict and port your data, and to withdraw your consent. Email <a href=\"mailto:{email}\">{email}</a>. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."),
+        ],
+        "updated": "Last updated: 2 December 2026.",
+        "back": "Back to the homepage",
+    },
+}
+
+
+def privacy_page(lang: str) -> str:
+    c, pv = CONTENT[lang], PRIVACY[lang]
+    url = DOMAIN + c["privacy_path"]
+    secs = "".join(f"<h2>{html.escape(h)}</h2><p>{t.format(email=EMAIL)}</p>" for h, t in pv["sections"])
+    other = CONTENT["en" if lang == "nl" else "nl"]
+    return (head(c, url, DOMAIN + "/privacy/", DOMAIN + "/en/privacy/", title=pv["title"])
+            + header(c, c["privacy_path"], other["privacy_path"])
+            + f"""<main id="main"><section><div class="wrap prose">
+<p class="eyebrow">nieuwmathenesse.nl</p><h1>{c['privacy_h1']}</h1>
+<p class="lead">{pv['intro'].format(email=EMAIL)}</p>
+{secs}
+<p class="small muted">{pv['updated']}</p>
+<p><a class="btn btn-dark" href="{c['path']}">{pv['back']}</a></p>
+</div></section></main>
+""" + footer(c))
+
+
+CONFIRMED = {
+    "nl": {"path": "/bevestigd/", "title": "Aanmelding bevestigd | Nieuw-Mathenesse", "h1": "Je bent aangemeld",
+           "text": "Bedankt voor het bevestigen. Je ontvangt voortaan updates over Nieuw-Mathenesse. Afmelden kan altijd via de link onderaan elke mail.",
+           "back": "Terug naar de site"},
+    "en": {"path": "/en/confirmed/", "title": "Subscription confirmed | Nieuw-Mathenesse", "h1": "You're subscribed",
+           "text": "Thanks for confirming. You'll now receive updates about Nieuw-Mathenesse. You can unsubscribe at any time via the link at the bottom of every email.",
+           "back": "Back to the site"},
+}
+
+
+def confirmed_page(lang: str) -> str:
+    c, cf = CONTENT[lang], CONFIRMED[lang]
+    other = CONFIRMED["en" if lang == "nl" else "nl"]
+    return (head(c, DOMAIN + cf["path"], DOMAIN + CONFIRMED["nl"]["path"], DOMAIN + CONFIRMED["en"]["path"], title=cf["title"], noindex=True)
+            + header(c, cf["path"], other["path"])
+            + f"""<main id="main"><section><div class="wrap prose">
+<p class="eyebrow">nieuwmathenesse.nl</p><h1>{cf['h1']}</h1>
+<p class="lead">{cf['text']}</p>
+<p><a class="btn btn-dark" href="{c['path']}">{cf['back']}</a></p>
+</div></section></main>
+""" + footer(c))
 
 
 def not_found() -> str:
@@ -598,6 +734,13 @@ def main() -> None:
     (PUBLIC / "en").mkdir(exist_ok=True)
     (PUBLIC / "en" / "index.html").write_text(page(CONTENT["en"]), encoding="utf-8")
     (PUBLIC / "404.html").write_text(not_found(), encoding="utf-8")
+    for lg in ("nl", "en"):
+        d = PUBLIC / CONTENT[lg]["privacy_path"].strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(privacy_page(lg), encoding="utf-8")
+        d2 = PUBLIC / CONFIRMED[lg]["path"].strip("/")
+        d2.mkdir(parents=True, exist_ok=True)
+        (d2 / "index.html").write_text(confirmed_page(lg), encoding="utf-8")
     (PUBLIC / "favicon.svg").write_text(LOGO.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     (PUBLIC / "site.webmanifest").write_text(json.dumps({
         "name": "Nieuw-Mathenesse", "short_name": "Nieuw-Mathenesse", "start_url": "/", "display": "browser",
@@ -612,6 +755,8 @@ def main() -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         f'<url><loc>{DOMAIN}/</loc><lastmod>{UPDATED_ISO}</lastmod>{alts}</url>\n'
         f'<url><loc>{DOMAIN}/en/</loc><lastmod>{UPDATED_ISO}</lastmod>{alts}</url>\n'
+        f'<url><loc>{DOMAIN}/privacy/</loc><lastmod>{UPDATED_ISO}</lastmod></url>\n'
+        f'<url><loc>{DOMAIN}/en/privacy/</loc><lastmod>{UPDATED_ISO}</lastmod></url>\n'
         '</urlset>\n', encoding="utf-8")
     wk = PUBLIC / ".well-known"
     wk.mkdir(exist_ok=True)
