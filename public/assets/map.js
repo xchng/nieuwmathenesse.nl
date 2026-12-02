@@ -69,7 +69,7 @@
     var t = a[lang];
     if (active && active !== layer) styleArea(active, false);
     active = layer; styleArea(layer, true);
-    var links = (t.links || []).map(function (l) { return '<a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>'; }).join(' · ');
+    var links = (t.links || []).map(function (l) { return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + '</a>'; }).join(' · ');
     panel.innerHTML =
       '<button type="button" class="nm-close" aria-label="' + esc(T.close) + '">×</button>' +
       '<p class="nm-city"><i style="background:' + a.color + '"></i>' + esc(t.city) + (t.note ? ' · ' + esc(t.note) : '') + '</p>' +
@@ -87,7 +87,7 @@
       '<button type="button" class="nm-close" aria-label="' + esc(T.close) + '">×</button>' +
       '<p class="nm-city"><i style="background:' + cat.color + '"></i>' + esc(cat[lang]) + (p.approx ? ' · ' + esc(T.approx) : '') + '</p>' +
       '<h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p>' +
-      (p.url ? '<p class="nm-links"><a href="' + esc(p.url) + '" rel="noopener">' + esc(T.more) + '</a></p>' : '');
+      (p.url ? '<p class="nm-links"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(T.more) + '</a></p>' : '');
     panel.querySelector('.nm-close').addEventListener('click', showIntro);
   }
 

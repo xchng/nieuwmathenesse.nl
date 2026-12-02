@@ -15,7 +15,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261202e"  # bump to bust browser cache for css/js
+ASSET_V = "20261202f"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -734,18 +734,34 @@ def not_found() -> str:
 """ + footer(nl))
 
 
+def external_new_tab(doc: str) -> str:
+    """Open every link to another site in a new tab (mailto and own-domain links untouched)."""
+    import re
+    def fix(m):
+        tag = m.group(0)
+        if "target=" in tag:
+            return tag
+        tag = re.sub(r'\srel="[^"]*"', "", tag)
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+    return re.sub(r'<a\s[^>]*href="https?://(?!nieuwmathenesse\.nl)[^"]*"[^>]*>', fix, doc)
+
+
+def write(path: Path, doc: str) -> None:
+    path.write_text(external_new_tab(doc), encoding="utf-8")
+
+
 def main() -> None:
-    (PUBLIC / "index.html").write_text(page(CONTENT["nl"]), encoding="utf-8")
+    write(PUBLIC / "index.html", page(CONTENT["nl"]))
     (PUBLIC / "en").mkdir(exist_ok=True)
-    (PUBLIC / "en" / "index.html").write_text(page(CONTENT["en"]), encoding="utf-8")
-    (PUBLIC / "404.html").write_text(not_found(), encoding="utf-8")
+    write(PUBLIC / "en" / "index.html", page(CONTENT["en"]))
+    write(PUBLIC / "404.html", not_found())
     for lg in ("nl", "en"):
         d = PUBLIC / CONTENT[lg]["privacy_path"].strip("/")
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(privacy_page(lg), encoding="utf-8")
+        write(d / "index.html", privacy_page(lg))
         d2 = PUBLIC / CONFIRMED[lg]["path"].strip("/")
         d2.mkdir(parents=True, exist_ok=True)
-        (d2 / "index.html").write_text(confirmed_page(lg), encoding="utf-8")
+        write(d2 / "index.html", confirmed_page(lg))
     (PUBLIC / "favicon.svg").write_text(LOGO.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     (PUBLIC / "site.webmanifest").write_text(json.dumps({
         "name": "Nieuw-Mathenesse", "short_name": "Nieuw-Mathenesse", "start_url": "/", "display": "browser",
