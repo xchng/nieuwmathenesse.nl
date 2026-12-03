@@ -37,8 +37,8 @@ YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual So
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
 # Umami website id (stats.nieuwmathenesse.nl > Settings > Websites). Empty = no analytics tag
 # and the privacy page keeps saying "no analytics".
-UMAMI_ID = ""
-ASSET_V = "20261203q"  # bump to bust browser cache for css/js
+UMAMI_ID = "4046e0d2-3294-4a53-8753-105303c2102f"
+ASSET_V = "20261203r"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
