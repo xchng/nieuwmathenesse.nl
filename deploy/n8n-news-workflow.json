@@ -2,7 +2,7 @@
  "name": "nieuwmathenesse.nl weekly news -> approval -> news.json",
  "nodes": [
   {
-   "id": "78ae9296-2fc6-4929-8675-877e6bcdca50",
+   "id": "87939e4e-4d31-4720-b40d-35af014a4b00",
    "name": "Weekly (Mon 07:13)",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "id": "ba137a83-2932-4717-a18a-b5ffe83d205f",
+   "id": "2d0fff6e-a545-417d-b3de-1c0fd32b4f8b",
    "name": "Window",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -40,7 +40,7 @@
    }
   },
   {
-   "id": "e1fd2eef-82c3-4c7d-a9a1-96c12ded8a71",
+   "id": "ed5ac78e-f2eb-4533-bb50-2c461b159406",
    "name": "Bekendmakingen",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -74,7 +74,7 @@
    }
   },
   {
-   "id": "d816e407-8ff2-4bd3-96a8-dba383ef6ef7",
+   "id": "b060eb2a-d73f-49a5-98a1-697470b47423",
    "name": "Google News",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -116,7 +116,7 @@
    }
   },
   {
-   "id": "7ef8b765-0e60-4559-96db-68c1ba53d081",
+   "id": "422a2964-6b75-471a-a59e-cc8c83224232",
    "name": "New items only",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -129,7 +129,7 @@
    }
   },
   {
-   "id": "a07c6ced-4942-4f95-b9f3-3b35b72dd6f5",
+   "id": "264ecedc-de7c-49a2-ac56-f0ea15c814df",
    "name": "Claude: select & summarise",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -153,7 +153,7 @@
     },
     "sendBody": true,
     "specifyBody": "json",
-    "jsonBody": "={{ JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 4000, system: \"You edit the news section of nieuwmathenesse.nl, an independent, factual information site about the new neighbourhood Nieuw-Mathenesse: the Glasbuurt / De Glasfabriek in Schiedam (Glasbuurt-West, Glasbuurt-Oost, the distillery cluster, Gusto, Nieuwe Maas) and Merwehaven / Merwe-Vierhavens (M4H) in Rotterdam. Readers are (future) residents and local businesses. From the candidate items, keep only those that matter to them: decisions, permits, zoning, construction and delivery, housing, parking and traffic, public space, new or closing businesses and venues, events of more than one day. Skip routine items (single parking or small event permits, unrelated places that merely share a word, ads, duplicates of the same story). For each kept item write a neutral title (max 70 characters) and a summary of 1 or 2 short sentences in Dutch and in English, using ONLY facts present in the candidate's title and abstract. Never invent dates, numbers or names. No em dashes. Reply with JSON only: {\\\"items\\\":[{\\\"url\\\":...,\\\"date\\\":\\\"YYYY-MM-DD\\\",\\\"source\\\":...,\\\"nl\\\":{\\\"title\\\":...,\\\"summary\\\":...},\\\"en\\\":{\\\"title\\\":...,\\\"summary\\\":...},\\\"why\\\":\\\"short reason in Dutch\\\"}]}. Return {\\\"items\\\":[]} if nothing is relevant.\", messages: [{ role: 'user', content: 'Candidates (JSON):\\n' + JSON.stringify($json.candidates) }] }) }}",
+    "jsonBody": "={{ JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 4000, system: \"You edit the news section of nieuwmathenesse.nl, an independent, factual information site about the new neighbourhood Nieuw-Mathenesse: the Glasbuurt / De Glasfabriek in Schiedam (Glasbuurt-West, Glasbuurt-Oost, the distillery cluster, Gusto, Nieuwe Maas) and Merwehaven / Merwe-Vierhavens (M4H) in Rotterdam. Readers are (future) residents and local businesses. From the candidate items, keep only those that matter to them: decisions, permits, zoning, construction and delivery, housing, parking and traffic, public space, new or closing businesses and venues, events of more than one day. Skip routine items (single parking or small event permits, unrelated places that merely share a word, ads, crime and accidents, duplicates of the same story). News articles about M4H / Merwe-Vierhavens, Merwehaven, the Keilekwartier, the Ferro Dome or site, De Glasfabriek or the Glasbuurt are relevant even if you only have the headline; when in doubt about relevance, include the item and say why: an editor approves every item before it is published. For each kept item write a neutral title (max 70 characters) and a summary of 1 or 2 short sentences in Dutch and in English, using ONLY facts present in the candidate's title and abstract. Never invent dates, numbers or names. No em dashes. Reply with JSON only: {\\\"items\\\":[{\\\"url\\\":...,\\\"date\\\":\\\"YYYY-MM-DD\\\",\\\"source\\\":...,\\\"nl\\\":{\\\"title\\\":...,\\\"summary\\\":...},\\\"en\\\":{\\\"title\\\":...,\\\"summary\\\":...},\\\"why\\\":\\\"short reason in Dutch\\\"}]}. Return {\\\"items\\\":[]} if nothing is relevant.\", messages: [{ role: 'user', content: 'Candidates (JSON):\\n' + JSON.stringify($json.candidates) }] }) }}",
     "options": {
      "timeout": 120000
     }
@@ -166,7 +166,7 @@
    }
   },
   {
-   "id": "e34478d3-b1ad-49a8-a3bc-16e7ce46601e",
+   "id": "7527a53f-4060-4273-ad23-28aeb55908dc",
    "name": "Pick items",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -175,11 +175,11 @@
     0
    ],
    "parameters": {
-    "jsCode": "\n// Read Claude's answer and build the approval email.\nconst res = $input.first().json; const txt = ((res.content || [])[0] || {}).text || '';\nlet items = [];\ntry { items = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)).items || []; } catch (e) { items = []; }\nitems = items.filter(i => i && i.url && i.nl && i.en && /^\\d{4}-\\d{2}-\\d{2}$/.test(i.date || ''));\nif (!items.length) return [];\nconst esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = '<p>Voorstel voor het nieuws op <a href=\"https://nieuwmathenesse.nl/#nieuws\">nieuwmathenesse.nl</a> (' + items.length + ' bericht' + (items.length > 1 ? 'en' : '') + '). Controleer even of het klopt; bij publiceren gaan ze allemaal online.</p>' +\n  items.map(i => '<hr><p><b>' + esc(i.nl.title) + '</b><br>' + esc(i.date) + ' · <a href=\"' + esc(i.url) + '\">' + esc(i.source) + '</a></p><p>' + esc(i.nl.summary) + '</p><p style=\"color:#667\"><i>EN: ' + esc(i.en.title) + '. ' + esc(i.en.summary) + '</i><br>Waarom: ' + esc(i.why) + '</p>').join('');\nreturn [{ json: { items: items.map(({ why, ...rest }) => rest), html, count: items.length } }];\n"
+    "jsCode": "\n// Read Claude's answer and build the approval email.\nconst res = $input.first().json; const txt = ((res.content || []).find(b => b.type === 'text') || {}).text || '';\nlet items = [];\ntry { items = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)).items || []; } catch (e) { items = []; }\nitems = items.filter(i => i && i.url && i.nl && i.en && /^\\d{4}-\\d{2}-\\d{2}$/.test(i.date || ''));\nif (!items.length) return [];\nconst esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = '<p>Voorstel voor het nieuws op <a href=\"https://nieuwmathenesse.nl/#nieuws\">nieuwmathenesse.nl</a> (' + items.length + ' bericht' + (items.length > 1 ? 'en' : '') + '). Controleer even of het klopt; bij publiceren gaan ze allemaal online.</p>' +\n  items.map(i => '<hr><p><b>' + esc(i.nl.title) + '</b><br>' + esc(i.date) + ' · <a href=\"' + esc(i.url) + '\">' + esc(i.source) + '</a></p><p>' + esc(i.nl.summary) + '</p><p style=\"color:#667\"><i>EN: ' + esc(i.en.title) + '. ' + esc(i.en.summary) + '</i><br>Waarom: ' + esc(i.why) + '</p>').join('');\nreturn [{ json: { items: items.map(({ why, ...rest }) => rest), html, count: items.length } }];\n"
    }
   },
   {
-   "id": "19f970f0-e8e1-458d-9e11-61ae0919f0ca",
+   "id": "3516f7c4-8850-4f13-8247-e6204962f8a9",
    "name": "Approve by email",
    "type": "n8n-nodes-base.emailSend",
    "typeVersion": 2.1,
@@ -218,7 +218,7 @@
    }
   },
   {
-   "id": "d8092174-86c1-435c-ad18-5090e70bda55",
+   "id": "f9b66f96-eb7b-4f93-aa6d-8d609641ebc1",
    "name": "Approved?",
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
@@ -236,7 +236,7 @@
      },
      "conditions": [
       {
-       "id": "d94fe515-5122-4c2f-82f5-477969c2ec53",
+       "id": "f6946616-bc0f-4ff5-8879-053c23e42b54",
        "leftValue": "={{ $json.data && $json.data.approved }}",
        "rightValue": true,
        "operator": {
@@ -252,7 +252,7 @@
    }
   },
   {
-   "id": "9fdf9c58-04c6-428a-8c1c-f7d9760134c2",
+   "id": "2b478f40-32ec-48a4-ae73-855c4cc25572",
    "name": "GitHub: get news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -277,7 +277,7 @@
    }
   },
   {
-   "id": "e3ec2a03-4aea-4333-8d76-b6486f1ae338",
+   "id": "88470758-a8fc-449c-bc3f-d0af63113440",
    "name": "Merge into news.json",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -290,7 +290,7 @@
    }
   },
   {
-   "id": "f6283bcb-5b61-473f-ab8f-6e2cd58a8396",
+   "id": "2158442e-cddc-4943-9f13-17d1fbe03a3f",
    "name": "GitHub: commit news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
