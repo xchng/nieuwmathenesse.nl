@@ -1,0 +1,451 @@
+{
+ "name": "nieuwmathenesse.nl weekly news -> approval -> news.json",
+ "nodes": [
+  {
+   "id": "b913f96d-861b-4256-a367-3a1c5fb5e8e7",
+   "name": "Weekly (Mon 07:13)",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 7,
+       "triggerAtMinute": 13
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a385ec03-a464-4f01-b215-c16c18cbc96e",
+   "name": "Window",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "jsCode": "\n// Look back since the last run (or 8 days on the first run) so nothing falls between weeks.\nconst sd = $getWorkflowStaticData('global');\nconst now = new Date();\nconst since = sd.lastRun ? new Date(sd.lastRun) : new Date(now.getTime() - 8 * 864e5);\nsince.setDate(since.getDate() - 1);  // 1 day overlap; duplicates are filtered later\nconst d = since.toISOString().slice(0, 10);\nconst terms = ['Nieuw-Mathenesse', 'Glasbuurt', 'Merwehaven', 'Merwe-Vierhavens', 'Glasfabriek'];\nconst cql = 'c.product-area==officielepublicaties AND (' + terms.map(t => 'cql.textAndIndexes=\"' + t + '\"').join(' OR ') + ') AND dt.modified>=' + d;\nconst days = Math.max(2, Math.ceil((now - since) / 864e5));\nconst gq = '\"Nieuw-Mathenesse\" OR Glasbuurt OR Merwehaven OR \"Glasfabriek Schiedam\" OR \"M4H Rotterdam\" OR \"Merwe-Vierhavens\" when:' + days + 'd';\nreturn [{ json: { since: d, cql, gq, runAt: now.toISOString() } }];\n"
+   }
+  },
+  {
+   "id": "37aeb6a8-6463-4d71-9460-83a94c77b0ab",
+   "name": "Bekendmakingen",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "url": "https://repository.overheid.nl/sru",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "query",
+       "value": "={{ $json.cql }}"
+      },
+      {
+       "name": "maximumRecords",
+       "value": "50"
+      }
+     ]
+    },
+    "options": {
+     "response": {
+      "response": {
+       "responseFormat": "text"
+      }
+     },
+     "timeout": 30000
+    }
+   }
+  },
+  {
+   "id": "731d5577-26a1-4326-939a-d4df67debd86",
+   "name": "Google News",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "url": "https://news.google.com/rss/search",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "q",
+       "value": "={{ $('Window').first().json.gq }}"
+      },
+      {
+       "name": "hl",
+       "value": "nl"
+      },
+      {
+       "name": "gl",
+       "value": "NL"
+      },
+      {
+       "name": "ceid",
+       "value": "NL:nl"
+      }
+     ]
+    },
+    "options": {
+     "response": {
+      "response": {
+       "responseFormat": "text"
+      }
+     },
+     "timeout": 30000
+    }
+   }
+  },
+  {
+   "id": "1e2b4894-3091-424e-a8a6-00a1983141c3",
+   "name": "New items only",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "jsCode": "\n// Parse both feeds, drop items we've seen before, remember everything we saw.\nconst sd = $getWorkflowStaticData('global');\nsd.seen = sd.seen || {};\nconst dec = s => (s || '').replace(/<!\\[CDATA\\[|\\]\\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").trim();\nconst out = [];\nconst sru = String($('Bekendmakingen').first().json.data || '');\nfor (const rec of sru.split('<sru:record>').slice(1)) {\n  const g = tag => { const m = rec.match(new RegExp('<' + tag + '[^>]*>([\\\\s\\\\S]*?)</' + tag + '>')); return m ? dec(m[1]) : ''; };\n  const url = g('gzd:preferredUrl') || g('gzd:url');\n  if (!url) continue;\n  out.push({ origin: 'bekendmakingen', url, title: g('dcterms:title'), date: g('dcterms:available') || g('dcterms:modified'),\n             source: (g('dcterms:creator') ? 'Gemeenteblad ' + g('dcterms:creator') : 'Officiële bekendmakingen'),\n             type: g('dcterms:type'), abstract: g('dcterms:abstract').slice(0, 600) });\n}\nconst rss = String($('Google News').first().json.data || '');\nfor (const it of rss.split('<item>').slice(1)) {\n  const g = tag => { const m = it.match(new RegExp('<' + tag + '[^>]*>([\\\\s\\\\S]*?)</' + tag + '>')); return m ? dec(m[1]) : ''; };\n  const url = g('link'); if (!url) continue;\n  const src = g('source');\n  let title = g('title'); if (src && title.endsWith(' - ' + src)) title = title.slice(0, -(src.length + 3));\n  const d = new Date(g('pubDate'));\n  out.push({ origin: 'news', url, title, date: isNaN(d) ? '' : d.toISOString().slice(0, 10), source: src || 'Nieuws', type: 'nieuws', abstract: '' });\n}\nconst fresh = out.filter(x => !sd.seen[x.url] && !sd.seen['t:' + x.title.toLowerCase()]);\nfor (const x of out) { sd.seen[x.url] = x.date || true; sd.seen['t:' + x.title.toLowerCase()] = true; }\n// keep the memory small: forget entries older than ~1 year\nconst cutoff = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);\nfor (const k of Object.keys(sd.seen)) if (typeof sd.seen[k] === 'string' && sd.seen[k] < cutoff) delete sd.seen[k];\nsd.lastRun = $('Window').first().json.runAt;\nif (!fresh.length) return [];\nreturn [{ json: { candidates: fresh.slice(0, 40) } }];\n"
+   }
+  },
+  {
+   "id": "bc08a635-856a-4184-9edb-911c25609ddc",
+   "name": "Claude: select & summarise",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/messages",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "anthropicApi",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "anthropic-version",
+       "value": "2023-06-01"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 4000, system: \"You edit the news section of nieuwmathenesse.nl, an independent, factual information site about the new neighbourhood Nieuw-Mathenesse: the Glasbuurt / De Glasfabriek in Schiedam (Glasbuurt-West, Glasbuurt-Oost, the distillery cluster, Gusto, Nieuwe Maas) and Merwehaven / Merwe-Vierhavens (M4H) in Rotterdam. Readers are (future) residents and local businesses. From the candidate items, keep only those that matter to them: decisions, permits, zoning, construction and delivery, housing, parking and traffic, public space, new or closing businesses and venues, events of more than one day. Skip routine items (single parking or small event permits, unrelated places that merely share a word, ads, duplicates of the same story). For each kept item write a neutral title (max 70 characters) and a summary of 1 or 2 short sentences in Dutch and in English, using ONLY facts present in the candidate's title and abstract. Never invent dates, numbers or names. No em dashes. Reply with JSON only: {\\\"items\\\":[{\\\"url\\\":...,\\\"date\\\":\\\"YYYY-MM-DD\\\",\\\"source\\\":...,\\\"nl\\\":{\\\"title\\\":...,\\\"summary\\\":...},\\\"en\\\":{\\\"title\\\":...,\\\"summary\\\":...},\\\"why\\\":\\\"short reason in Dutch\\\"}]}. Return {\\\"items\\\":[]} if nothing is relevant.\", messages: [{ role: 'user', content: 'Candidates (JSON):\\n' + JSON.stringify($json.candidates) }] }) }}",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "credentials": {
+    "anthropicApi": {
+     "id": "cRxClwrls4cL0Ud7",
+     "name": "Anthropic account"
+    }
+   }
+  },
+  {
+   "id": "2a628006-3955-4e2c-a45f-42cc522ba63b",
+   "name": "Pick items",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    0
+   ],
+   "parameters": {
+    "jsCode": "\n// Read Claude's answer and build the approval email.\nconst res = $input.first().json; const txt = ((res.content || [])[0] || {}).text || '';\nlet items = [];\ntry { items = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)).items || []; } catch (e) { items = []; }\nitems = items.filter(i => i && i.url && i.nl && i.en && /^\\d{4}-\\d{2}-\\d{2}$/.test(i.date || ''));\nif (!items.length) return [];\nconst esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');\nconst html = '<p>Voorstel voor het nieuws op <a href=\"https://nieuwmathenesse.nl/#nieuws\">nieuwmathenesse.nl</a> (' + items.length + ' bericht' + (items.length > 1 ? 'en' : '') + '). Controleer even of het klopt; bij publiceren gaan ze allemaal online.</p>' +\n  items.map(i => '<hr><p><b>' + esc(i.nl.title) + '</b><br>' + esc(i.date) + ' · <a href=\"' + esc(i.url) + '\">' + esc(i.source) + '</a></p><p>' + esc(i.nl.summary) + '</p><p style=\"color:#667\"><i>EN: ' + esc(i.en.title) + '. ' + esc(i.en.summary) + '</i><br>Waarom: ' + esc(i.why) + '</p>').join('');\nreturn [{ json: { items: items.map(({ why, ...rest }) => rest), html, count: items.length } }];\n"
+   }
+  },
+  {
+   "id": "c9820cff-1d61-488b-98c2-4aabd0d8b486",
+   "name": "Approve by email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1540,
+    0
+   ],
+   "parameters": {
+    "operation": "sendAndWait",
+    "fromEmail": "CHANGE-ME@roffanova.nl",
+    "toEmail": "matthijs@rawfootage.nl",
+    "subject": "={{ 'nieuwmathenesse.nl: ' + $json.count + ' nieuwsbericht(en) ter goedkeuring' }}",
+    "message": "={{ $json.html }}",
+    "approvalOptions": {
+     "values": {
+      "approvalType": "double",
+      "approveLabel": "Publiceren",
+      "disapproveLabel": "Overslaan"
+     }
+    },
+    "options": {
+     "limitWaitTime": {
+      "values": {
+       "limitType": "afterTimeInterval",
+       "resumeAmount": 7,
+       "resumeUnit": "days"
+      }
+     }
+    }
+   },
+   "credentials": {
+    "smtp": {
+     "id": "oHfxjCRKsa2XmKmR",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "id": "24cafb5f-47e2-40ab-94b4-c2012dabdfbb",
+   "name": "Approved?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1760,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "4cf28358-e6fa-4a5c-a039-2b36858a9ce7",
+       "leftValue": "={{ $json.data && $json.data.approved }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "56e16f4b-b513-48a9-994d-d52a1390b911",
+   "name": "GitHub: get news.json",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1980,
+    -100
+   ],
+   "parameters": {
+    "url": "https://api.github.com/repos/xchng/nieuwmathenesse.nl/contents/public/news.json",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "githubApi",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/vnd.github+json"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "fd22181e-9362-4e36-8bf8-811f796825e6",
+   "name": "Merge into news.json",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2200,
+    -100
+   ],
+   "parameters": {
+    "jsCode": "\n// Add the approved items to news.json (newest first, no duplicates) and prepare the commit.\nconst file = $('GitHub: get news.json').first().json;\nconst cur = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));\nconst add = $('Pick items').first().json.items;\nconst have = new Set(cur.items.map(i => i.url));\nfor (const i of add) if (!have.has(i.url)) cur.items.push(i);\ncur.items.sort((a, b) => (a.date < b.date ? 1 : -1));\ncur.updated = new Date().toISOString().slice(0, 10);\nconst content = Buffer.from(JSON.stringify(cur, null, 2) + '\\n', 'utf8').toString('base64');\nreturn [{ json: { body: { message: 'News: ' + add.length + ' item(s) via weekly n8n run', content, sha: file.sha,\n  committer: { name: 'xchng', email: '4209653+xchng@users.noreply.github.com' } } } }];\n"
+   }
+  },
+  {
+   "id": "1952ca8a-b3e3-4f39-9022-3d94438255ef",
+   "name": "GitHub: commit news.json",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2420,
+    -100
+   ],
+   "parameters": {
+    "method": "PUT",
+    "url": "https://api.github.com/repos/xchng/nieuwmathenesse.nl/contents/public/news.json",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "githubApi",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/vnd.github+json"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "Weekly (Mon 07:13)": {
+   "main": [
+    [
+     {
+      "node": "Window",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Window": {
+   "main": [
+    [
+     {
+      "node": "Bekendmakingen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bekendmakingen": {
+   "main": [
+    [
+     {
+      "node": "Google News",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google News": {
+   "main": [
+    [
+     {
+      "node": "New items only",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "New items only": {
+   "main": [
+    [
+     {
+      "node": "Claude: select & summarise",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Claude: select & summarise": {
+   "main": [
+    [
+     {
+      "node": "Pick items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pick items": {
+   "main": [
+    [
+     {
+      "node": "Approve by email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Approve by email": {
+   "main": [
+    [
+     {
+      "node": "Approved?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Approved?": {
+   "main": [
+    [
+     {
+      "node": "GitHub: get news.json",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    []
+   ]
+  },
+  "GitHub: get news.json": {
+   "main": [
+    [
+     {
+      "node": "Merge into news.json",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Merge into news.json": {
+   "main": [
+    [
+     {
+      "node": "GitHub: commit news.json",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Europe/Amsterdam",
+  "saveManualExecutions": true
+ }
+}
