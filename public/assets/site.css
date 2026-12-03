@@ -382,7 +382,6 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
 .video-text strong { font-size: clamp(1.1rem, .9rem + 1.6vw, 2rem); font-stretch: 80%; font-weight: 800; text-transform: uppercase; line-height: 1.05; max-width: 22ch; }
 .video-text span { color: var(--nm-on-dark-2); font-size: .9rem; }
 .video-btn { width: clamp(3.5rem, 8vw, 5rem); aspect-ratio: 1; border-radius: 999px; display: grid; place-items: center; background: var(--brick); color: var(--md-sys-color-on-tertiary); box-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .15s ease, background .15s ease; }
-.video-btn svg { width: 45%; height: 45%; margin-left: 8%; }
 .video-play:hover .video-btn { transform: scale(1.06); background: var(--brick-2); }
 .video-note { position: absolute; left: 0; right: 0; bottom: .6rem; text-align: center; font-size: .72rem; color: var(--nm-on-dark-3); padding: 0 1rem; }
 .video figcaption { margin-top: .6rem; }
@@ -392,3 +391,6 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
   .video-text span { font-size: .78rem; }
   .video-btn { position: absolute; right: .9rem; top: .9rem; width: 3rem; }
 }
+
+/* play icon: fixed size, no global svg rules */
+.video-btn svg { width: 46% !important; height: 46% !important; margin: 0 !important; display: block; }

@@ -15,16 +15,23 @@
   });
 })();
 
-// Video: click-to-play. YouTube (privacy-enhanced mode) is only contacted after a click.
+// Video: loads (muted autoplay) when it scrolls into view, or on click. YouTube
+// (privacy-enhanced mode) is only contacted at that moment. Pauses when out of view.
 (function () {
+  var ORIGIN = 'https://www.youtube-nocookie.com';
   document.querySelectorAll('.video-frame[data-yt]').forEach(function (box) {
-    var btn = box.querySelector('.video-play');
+    var btn = box.querySelector('.video-play'), f = null, userClicked = false;
     if (!btn) return;
-    btn.addEventListener('click', function () {
+    function cmd(func, args) {
+      if (!f) return;
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), ORIGIN); } catch (e) {}
+    }
+    function load(muted) {
+      if (f) return;
       var id = box.getAttribute('data-yt');
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3' +
+      f = document.createElement('iframe');
+      f.src = ORIGIN + '/embed/' + encodeURIComponent(id) +
+        '?autoplay=1&mute=' + (muted ? 1 : 0) + '&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3' +
         '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
       f.title = box.getAttribute('data-title') || 'Video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -33,22 +40,23 @@
       box.innerHTML = '';
       box.appendChild(f);
       box.classList.add('is-playing');
-      f.focus();
-      // YouTube ignores cc_load_policy=0 when the viewer's account or browser
-      // prefers captions, so switch them off through the player API as well.
-      // Sent a few times because the player only listens once it is ready.
-      function cmd(func, args) {
-        try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), 'https://www.youtube-nocookie.com'); } catch (e) {}
-      }
+      // YouTube ignores cc_load_policy=0 when the viewer prefers captions; switch them off via the player API too
       f.addEventListener('load', function () {
-        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), 'https://www.youtube-nocookie.com'); } catch (e) {}
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), ORIGIN); } catch (e) {}
         var n = 0, t = setInterval(function () {
-          cmd('unloadModule', ['captions']);
-          cmd('unloadModule', ['cc']);
-          cmd('setOption', ['captions', 'track', {}]);
+          cmd('unloadModule', ['captions']); cmd('unloadModule', ['cc']); cmd('setOption', ['captions', 'track', {}]);
           if (++n > 12) clearInterval(t);
         }, 500);
       });
-    });
+    }
+    btn.addEventListener('click', function () { userClicked = true; load(false); f && f.focus(); });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduce) return;  // then: click to play only
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.5) { if (!f) load(true); else cmd('playVideo'); }
+        else if (f && !userClicked && e.intersectionRatio < 0.2) cmd('pauseVideo');
+      });
+    }, { threshold: [0, 0.2, 0.5] }).observe(box);
   });
 })();

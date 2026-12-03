@@ -19,7 +19,7 @@ EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-03"  # bump when content changes
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203k"  # bump to bust browser cache for css/js
+ASSET_V = "20261203l"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -261,7 +261,7 @@ CONTENT = {
         "res_eyebrow": "Voor (nieuwe) bewoners", "res_h2": "Wonen in Nieuw-Mathenesse",
         "res_lead": "Ga je hier wonen, of woon je er al naast? Dit is handig om te weten.",
         "video": {"title": "Zo wordt ENTREE, de eerste fase van De Glasfabriek", "sub": "3D-animatie door YUCONVR",
-                  "play": "Video afspelen", "note": "Afspelen laadt de video van YouTube (privacy-modus, youtube-nocookie.com).",
+                  "play": "Video afspelen", "note": "Video via YouTube (privacy-modus, youtube-nocookie.com). Start zonder geluid zodra je erbij bent.",
                   "credit": "3D-impressie van ENTREE in De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Bekijk op YouTube"},
         "res_cards": [
             ("home", "Woningen", "Koop en huur", "In de Glasbuurt minimaal 30% sociale huur (o.a. 137 woningen van Woonplus), verder vooral koop in het midden- en hogere segment, plus zo'n 80 seniorenwoningen. De Glasfabriek verkoopt nu KAFT. De Merwehaven krijgt woningen in alle prijsklassen."),
@@ -315,7 +315,7 @@ CONTENT = {
         "footer_about": "Een onafhankelijk informatieplatform over Nieuw-Mathenesse. Niet verbonden aan de gemeente Schiedam, de gemeente Rotterdam of een ontwikkelaar.",
         "footer_nav_h": "Navigatie",
         "footer_contact_h": "Contact",
-        "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 3 december 2026. Geen cookies, geen tracking.",
+        "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 3 december 2026. Deze site zelf plaatst geen cookies en volgt je niet.",
         "footer_by": "Een initiatief van <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
         "su_eyebrow": "Blijf op de hoogte", "su_h2": "Nieuws over jouw nieuwe buurt",
         "su_lead": "Ontvang een korte update als er iets verandert: verkoopstarts, besluiten van de gemeente, nieuwe voorzieningen en bouwnieuws uit de Glasbuurt en de Merwehaven.",
@@ -386,7 +386,7 @@ CONTENT = {
         "res_eyebrow": "For (new) residents", "res_h2": "Living in Nieuw-Mathenesse",
         "res_lead": "Moving here, or already living next door? Good to know.",
         "video": {"title": "What ENTREE, the first phase of De Glasfabriek, will look like", "sub": "3D animation by YUCONVR",
-                  "play": "Play video", "note": "Playing loads the video from YouTube (privacy-enhanced mode, youtube-nocookie.com).",
+                  "play": "Play video", "note": "Video via YouTube (privacy-enhanced mode, youtube-nocookie.com). Starts muted when you scroll to it.",
                   "credit": "3D impression of ENTREE at De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Watch on YouTube"},
         "res_cards": [
             ("home", "Homes", "Buy and rent", "In the Glasbuurt at least 30% social rent (including 137 Woonplus homes), otherwise mostly owner-occupied homes in the middle and upper segments, plus about 80 senior homes. De Glasfabriek is currently selling KAFT. Merwehaven gets homes in all price ranges."),
@@ -440,7 +440,7 @@ CONTENT = {
         "footer_about": "An independent information platform about Nieuw-Mathenesse. Not affiliated with the Municipality of Schiedam, the Municipality of Rotterdam or any developer.",
         "footer_nav_h": "Navigation",
         "footer_contact_h": "Contact",
-        "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 3 December 2026. No cookies, no tracking.",
+        "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 3 December 2026. This site itself sets no cookies and does not track you.",
         "footer_by": "An initiative by <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
         "su_eyebrow": "Stay informed", "su_h2": "News about your new neighbourhood",
         "su_lead": "Get a short update when something changes: sales launches, council decisions, new amenities and construction news from the Glasbuurt and Merwehaven.",
@@ -652,7 +652,7 @@ def page(c: dict) -> str:
     <button type="button" class="video-play" aria-label="{html.escape(c['video']['play'])}: {html.escape(c['video']['title'])}">
      <span class="video-poster" aria-hidden="true">{_poster()}</span>
      <span class="video-text"><strong>{html.escape(c['video']['title'])}</strong><span>{html.escape(c['video']['sub'])}</span></span>
-     <span class="video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+     <span class="video-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A1 1 0 0 0 8 6.82z" fill="currentColor"/></svg></span>
      <span class="video-note">{html.escape(c['video']['note'])}</span>
     </button>
     <noscript><a class="btn btn-dark" href="https://www.youtube.com/watch?v={YT_ID}">{html.escape(c['video']['yt'])}</a></noscript>
@@ -764,9 +764,9 @@ PRIVACY = {
         "title": "Privacyverklaring | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is een onafhankelijk initiatief van RAW Footage (eenmanszaak), Franselaan 236c, 3028 AP Rotterdam, KvK 53329546. Wij zijn verantwoordelijk voor de verwerking van je gegevens. Vragen? Mail naar <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("Geen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder."),
+            ("Geen eigen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder."),
             ("Kaart", "De interactieve kaart laadt kaarttegels en luchtfoto's van PDOK, de kaartendienst van het Kadaster (Nederlandse overheid). Daarbij ziet PDOK, zoals elke webserver, het IP-adres van je browser. PDOK plaatst geen cookies."),
-            ("Video", "De video over De Glasfabriek staat op YouTube. Die wordt pas geladen als je zelf op afspelen klikt, en dan in de privacymodus (youtube-nocookie.com). Vanaf dat moment verwerkt Google (YouTube) gegevens zoals je IP-adres en kan het gegevens op je apparaat opslaan, volgens het privacybeleid van Google. Klik je niet, dan maakt de pagina geen verbinding met YouTube."),
+            ("Video", "De video over De Glasfabriek staat op YouTube. Die wordt pas geladen als je naar de video scrollt (of op afspelen klikt), in de privacymodus van YouTube (youtube-nocookie.com), en speelt dan zonder geluid af. Vanaf dat moment verwerkt Google (YouTube) gegevens zoals je IP-adres en kan het gegevens op je apparaat opslaan, volgens het privacybeleid van Google. Scroll je niet tot de video, dan maakt de pagina geen verbinding met YouTube."),
             ("Spambeveiliging", "Het aanmeldformulier gebruikt Cloudflare Turnstile om robots tegen te houden. Turnstile wordt pas geladen als je het formulier gebruikt. Cloudflare verwerkt daarbij technische gegevens zoals je IP-adres en browserkenmerken, alleen om te controleren of je een mens bent. Turnstile plaatst geen advertentie- of trackingcookies."),
             ("Aanmelden voor updates", "Als je je aanmeldt, verwerken we je e-mailadres, je antwoord op 'ik ben' en 'interesse in', je taal en het moment van aanmelden en bevestigen. Grondslag: jouw toestemming. Je aanmelding is pas actief nadat je de bevestigingsmail hebt bevestigd (double opt-in)."),
             ("Waarvoor", "Alleen om je updates over Nieuw-Mathenesse te sturen, afgestemd op je interesse. We verkopen of delen je gegevens niet. In gesprekken met partners, bijvoorbeeld over de domeinnamen, noemen we hooguit geanonimiseerde totalen, zoals het aantal aanmeldingen."),
@@ -781,9 +781,9 @@ PRIVACY = {
         "title": "Privacy statement | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is an independent initiative by RAW Footage (sole proprietorship), Franselaan 236c, 3028 AP Rotterdam, Netherlands, Chamber of Commerce 53329546. We are responsible for processing your data. Questions? Email <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("No cookies, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below."),
+            ("No cookies of our own, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below."),
             ("Map", "The interactive map loads map tiles and aerial photos from PDOK, the map service of the Dutch Land Registry (Kadaster, Dutch government). Like any web server, PDOK sees your browser's IP address. PDOK sets no cookies."),
-            ("Video", "The video about De Glasfabriek is hosted on YouTube. It only loads when you click play yourself, and then in privacy-enhanced mode (youtube-nocookie.com). From that moment Google (YouTube) processes data such as your IP address and may store data on your device, under Google's privacy policy. If you don't click, the page makes no connection to YouTube."),
+            ("Video", "The video about De Glasfabriek is hosted on YouTube. It only loads when you scroll to the video (or click play), in YouTube's privacy-enhanced mode (youtube-nocookie.com), and then plays muted. From that moment Google (YouTube) processes data such as your IP address and may store data on your device, under Google's privacy policy. If you never scroll to the video, the page makes no connection to YouTube."),
             ("Spam protection", "The sign-up form uses Cloudflare Turnstile to keep robots out. Turnstile is only loaded once you use the form. Cloudflare processes technical data such as your IP address and browser characteristics, only to check that you are human. Turnstile sets no advertising or tracking cookies."),
             ("Signing up for updates", "When you sign up we process your email address, your answers to 'I am' and 'interested in', your language and the time of sign-up and confirmation. Legal basis: your consent. Your sign-up only becomes active after you confirm via the confirmation email (double opt-in)."),
             ("What for", "Only to send you updates about Nieuw-Mathenesse, matched to your interest. We do not sell or share your data. In conversations with partners, for example about the domain names, we mention anonymised totals at most, such as the number of subscribers."),
