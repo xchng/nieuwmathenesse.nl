@@ -17,7 +17,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261203e"  # bump to bust browser cache for css/js
+ASSET_V = "20261203f"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -463,7 +463,7 @@ def header(c: dict, lang_href_this: str, lang_href_other: str) -> str:
  <div class="wrap">
   <a class="brand" href="{home}" aria-label="Nieuw-Mathenesse home">{LOGO}<span>Nieuw-Mathenesse</span></a>
   <nav class="nav" aria-label="{c['nav_label']}">
-   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{c['menu']}</button>
+   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" title="{c['menu']}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg><span class="visually-hidden">{c['menu']}</span></button>
    <ul id="menu">{nav}</ul>
    <span class="lang"><span aria-current="true" lang="{c['lang']}">{c['this_label']}</span><a href="{lang_href_other}" hreflang="{other_lang}" lang="{other_lang}">{c['other_label']}</a></span><button class="theme-btn" type="button" hidden aria-pressed="false" aria-label="{'Donkere modus' if c['lang']=='nl' else 'Dark mode'}" title="{'Donkere modus' if c['lang']=='nl' else 'Dark mode'}"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </nav>
