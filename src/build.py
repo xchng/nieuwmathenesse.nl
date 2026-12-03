@@ -17,7 +17,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261203f"  # bump to bust browser cache for css/js
+ASSET_V = "20261203g"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -70,9 +70,32 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 <g fill="#7fb8a6" opacity=".6"><rect x="695" y="125" width="18" height="24"/><rect x="723" y="125" width="18" height="24"/><rect x="751" y="125" width="18" height="24"/><rect x="779" y="125" width="10" height="24"/></g>
 <!-- silos -->
 <g fill="#3a6070"><rect x="830" y="70" width="34" height="120" rx="17"/><rect x="868" y="70" width="34" height="120" rx="17"/><rect x="906" y="70" width="34" height="120" rx="17"/><rect x="826" y="60" width="118" height="14"/></g>
-<!-- new homes (stepped blocks) -->
-<g fill="#f4f0e7" opacity=".92"><path d="M960 190v-95h60v95zM1025 190v-130h48v130zM1078 190v-70h70v70z"/></g>
-<g fill="#12202a" opacity=".35"><path d="M970 105h10v10h-10zM990 105h10v10h-10zM970 130h10v10h-10zM990 130h10v10h-10zM1035 75h8v10h-8zM1052 75h8v10h-8zM1035 100h8v10h-8zM1052 100h8v10h-8zM1035 125h8v10h-8zM1052 125h8v10h-8zM1090 135h12v10h-12zM1115 135h12v10h-12z"/></g>
+<!-- Europoint: Lee Towers 1 and 2 and the Rotterdam Science Tower. Three equal 93 m stone towers (SOM, 1970s);
+     drawn in a staggered row, so the ones further back look smaller -->
+<g opacity=".72">
+<rect x="1096" y="62" width="32" height="128" fill="#c3bcae"/>
+<path d="M1128 62h7v128h-7z" fill="#968f81"/>
+<rect x="1098" y="57" width="28" height="5" fill="#968f81"/>
+<path d="M1100.0 71h1.8V186h-1.8zM1104.8 71h1.8V186h-1.8zM1109.6 71h1.8V186h-1.8zM1114.4 71h1.8V186h-1.8zM1119.2 71h1.8V186h-1.8z" fill="#12202a" opacity=".42"/>
+<path d="M1130.5 71h1V186h-1z" fill="#12202a" opacity=".3"/>
+</g>
+<g opacity=".86">
+<rect x="1044" y="48" width="36" height="142" fill="#d3cdc0"/>
+<path d="M1080 48h8v142h-8z" fill="#a39c8e"/>
+<rect x="1046" y="43" width="32" height="5" fill="#a39c8e"/>
+<path d="M1048.0 57h1.8V186h-1.8zM1053.6 57h1.8V186h-1.8zM1059.2 57h1.8V186h-1.8zM1064.8 57h1.8V186h-1.8zM1070.4 57h1.8V186h-1.8z" fill="#12202a" opacity=".42"/>
+<path d="M1082.5 57h1V186h-1z" fill="#12202a" opacity=".3"/>
+</g>
+<g opacity="1">
+<rect x="986" y="32" width="42" height="158" fill="#e4dfd3"/>
+<path d="M1028 32h10v158h-10z" fill="#b2ab9d"/>
+<rect x="988" y="27" width="38" height="5" fill="#b2ab9d"/>
+<path d="M990.0 41h1.8V186h-1.8zM995.7 41h1.8V186h-1.8zM1001.3 41h1.8V186h-1.8zM1007.0 41h1.8V186h-1.8zM1012.7 41h1.8V186h-1.8zM1018.3 41h1.8V186h-1.8z" fill="#12202a" opacity=".42"/>
+<path d="M1030.5 41h1V186h-1zM1033.5 41h1V186h-1z" fill="#12202a" opacity=".3"/>
+</g>
+<!-- new homes in front -->
+<g fill="#f4f0e7" opacity=".92"><path d="M950 190v-54h40v54zM1120 190v-40h62v40z"/></g>
+<g fill="#12202a" opacity=".35"><path d="M957 146h9v9h-9zM974 146h9v9h-9zM957 166h9v9h-9zM974 166h9v9h-9zM1129 160h10v9h-10zM1147 160h10v9h-10zM1165 160h10v9h-10z"/></g>
 <!-- crane -->
 <g stroke="#e07a52" stroke-width="4" fill="none"><path d="M1340 190V40M1290 48h130M1340 40l-50 8M1340 40l80 8M1405 48v40"/></g>
 <rect x="1398" y="88" width="14" height="10" fill="#e07a52"/>
