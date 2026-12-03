@@ -17,8 +17,8 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-03"  # bump when content changes
-OG_V = "20261203b"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203h"  # bump to bust browser cache for css/js
+OG_V = "20261203c"  # bump when the og images change, so share caches refetch
+ASSET_V = "20261203i"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -89,8 +89,8 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 <path d="M727.0 129.0h3V190h-3zM761.5 109.0h3V190h-3zM796.0 89.0h3V190h-3z" fill="#24404f"/>
 <path d="M694 138L832 58L837.5 67.5L699.5 147.5z" fill="#2e5161"/>
 <rect x="706.3" y="131.1" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 709.3 133.1)"/><rect x="721.7" y="122.2" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 724.7 124.2)"/><rect x="737.0" y="113.3" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 740.0 115.3)"/><rect x="752.3" y="104.4" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 755.3 106.4)"/><rect x="767.7" y="95.6" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 770.7 97.6)"/><rect x="783.0" y="86.7" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 786.0 88.7)"/><rect x="798.3" y="77.8" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 801.3 79.8)"/><rect x="813.7" y="68.9" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 816.7 70.9)"/>
-<g fill="#2e5161"><path d="M680 190v-80h120v80zM700 110V95h80v15z"/></g>
-<g fill="#7fb8a6" opacity=".6"><rect x="695" y="125" width="18" height="24"/><rect x="723" y="125" width="18" height="24"/><rect x="751" y="125" width="18" height="24"/><rect x="779" y="125" width="10" height="24"/></g>
+<g fill="#2e5161"><path d="M666 190v-80h134v80zM692 110V95h88v15z"/></g>
+<g fill="#7fb8a6" opacity=".6"><rect x="676" y="125" width="12" height="24"/><rect x="695" y="125" width="18" height="24"/><rect x="723" y="125" width="18" height="24"/><rect x="751" y="125" width="18" height="24"/><rect x="779" y="125" width="10" height="24"/></g>
 <!-- De Glasfabriek silos -->
 <rect x="828" y="78" width="36" height="112" fill="#3a6070"/>
 <rect x="850.3" y="78" width="7.9" height="112" fill="#24404f" opacity=".45"/>
@@ -131,9 +131,12 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 <!-- new homes in front -->
 <g fill="#f4f0e7" opacity=".92"><path d="M950 190v-54h40v54zM1120 190v-40h62v40z"/></g>
 <g fill="#12202a" opacity=".35"><path d="M957 146h9v9h-9zM974 146h9v9h-9zM957 166h9v9h-9zM974 166h9v9h-9zM1129 160h10v9h-10zM1147 160h10v9h-10zM1165 160h10v9h-10z"/></g>
-<!-- M4H: Ferro Dome -->
-<path d="M1194 190a44 46.2 0 0 1 88 0z" fill="#24404f"/>
-<path d="M1238 143.8Q1201.0 148.2 1196.6 190M1238 143.8Q1219.5 148.2 1217.3 190M1238 143.8Q1238.0 148.2 1238.0 190M1238 143.8Q1256.5 148.2 1258.7 190M1238 143.8Q1275.0 148.2 1279.4 190M1196.1 176.0H1279.9M1203.0 162.0H1273.0M1216.0 150.0H1260.0" fill="none" stroke="#3d6c7a" stroke-width="2"/>
+<!-- M4H: Ferro Dome, the former blue gas holder: a cylinder with a low roof -->
+<rect x="1196.0" y="128" width="84" height="62" fill="#2f5d7c"/>
+<path d="M1196.0 128Q1238 112 1280.0 128z" fill="#2a5371"/>
+<rect x="1253.1" y="128" width="26.9" height="62" fill="#12202a" opacity=".22"/>
+<rect x="1207.8" y="128" width="10.1" height="62" fill="#9cc3cf" opacity=".12"/>
+<path d="M1196.0 126V190M1210.0 126V190M1224.0 126V190M1238.0 126V190M1252.0 126V190M1266.0 126V190M1280.0 126V190M1196.0 140H1280.0M1196.0 158H1280.0M1196.0 176H1280.0" stroke="#5f8ea8" stroke-width="1.6" opacity=".55" fill="none"/>
 <!-- crane -->
 <g stroke="#e07a52" stroke-width="4" fill="none"><path d="M1340 190V40M1290 48h130M1340 40l-50 8M1340 40l80 8M1405 48v40"/></g>
 <rect x="1398" y="88" width="14" height="10" fill="#e07a52"/>
