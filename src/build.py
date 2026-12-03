@@ -35,7 +35,7 @@ GALLERY = [
 
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203p"  # bump to bust browser cache for css/js
+ASSET_V = "20261203q"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -346,6 +346,20 @@ CONTENT = {
         "sale_extra": "Desgewenst bouwen en beheren we ook de website of het bewonersplatform.",
         "sale_cta": "Doe een voorstel",
         "sale_subject": "Interesse in nieuwmathenesse.nl",
+        "faq_eyebrow": "Veelgestelde vragen", "faq_h2": "Vragen en antwoorden",
+        "faq_lead": "De korte antwoorden op wat buurtbewoners, kopers en ondernemers het vaakst willen weten.",
+        "faq": [
+            ("Waar ligt Nieuw-Mathenesse?", "Nieuw-Mathenesse ligt in twee steden. In Schiedam gaat het om de Glasbuurt (West en Oost) op het terrein van de oude glasfabriek, tussen de Buitenhaven en de gemeentegrens. Aan de Rotterdamse kant ligt de Merwehaven, het eerste deel van M4H dat een woonwijk wordt."),
+            ("Hoeveel woningen komen er?", "In totaal zo'n 3.800: ongeveer 1.300 in de Glasbuurt in Schiedam en ongeveer 2.500 in de Merwehaven in Rotterdam."),
+            ("Wanneer zijn de eerste woningen klaar?", "De eerste woningen van ENTREE, de eerste fase van De Glasfabriek, moeten in september 2027 klaar zijn. Daarna volgen de volgende fases van De Glasfabriek en de Merwehaven."),
+            ("Kan ik er nog een woning kopen of huren?", "ENTREE is uitverkocht; De Glasfabriek verkoopt nu KAFT. In de Glasbuurt is minimaal 30% sociale huur, waaronder 137 woningen van Woonplus. De Merwehaven krijgt woningen in alle prijsklassen. Bekijk de <a href=\"#{res}\">prijsklassen</a> voor wat sociaal, midden en duur betekent."),
+            ("Wat kost parkeren?", "Sinds 1 mei 2026 is Schiedam-Nieuw-Mathenesse parkeersector F: €2,39 per uur, maandag tot en met zaterdag van 9.00 tot 23.00 uur. Nieuwe bewoners parkeren straks in buurtgarages. Ook Rotterdam voert in de Merwehaven betaald parkeren in."),
+            ("Hoe kom ik er met het OV?", "Trams 1 en 11 rijden over de Rotterdamsedijk naar het Marconiplein, waar metrolijnen A, B en C stoppen. Aan de Marconistraat stopt de watertaxi. Station Schiedam Centrum is vijf minuten fietsen."),
+            ("Wat gebeurt er met Glasbuurt-Oost?", "Glasbuurt-Oost krijgt 500 tot 580 woningen, waaronder zo'n 80 seniorenwoningen met zorg. De gemeente heeft er voorkeursrecht en zoekt in 2027 een ontwikkelaar."),
+            ("Bij wie kan ik terecht met vragen over afval of de straat?", "Voor de Glasbuurt bij Gemeente Schiedam, telefoon 14 010. Voor de Merwehaven bij Gemeente Rotterdam, ook via 14 010."),
+            ("Hoe blijf ik op de hoogte?", "Het <a href=\"#{news}\">nieuws</a> op deze site wordt elke week bijgewerkt met besluiten en berichten over het gebied. Wil je een seintje bij grote stappen, <a href=\"#{signup}\">meld je dan aan</a>."),
+            ("Is dit een site van de gemeente of de ontwikkelaar?", "Nee. Dit is een onafhankelijk initiatief van een buurtbewoner. Officiële informatie vind je bij de gemeenten en ontwikkelaars; de links staan bij <a href=\"#{gov}\">Gemeente</a>."),
+        ],
         "contact_eyebrow": "Contact", "contact_h2": "Neem contact op",
         "contact_lead": "Deze site is een onafhankelijk initiatief en wordt bijgehouden door een buurtbewoner. Mis je iets, klopt er iets niet, of wil je samenwerken? Mail naar <a href=\"mailto:{email}\">{email}</a>.",
         "contact_cards": [
@@ -477,6 +491,20 @@ CONTENT = {
         "sale_extra": "We can also build and run the website or residents' platform.",
         "sale_cta": "Make an offer",
         "sale_subject": "Interest in nieuwmathenesse.nl",
+        "faq_eyebrow": "FAQ", "faq_h2": "Questions and answers",
+        "faq_lead": "Short answers to what neighbours, buyers and businesses ask most often.",
+        "faq": [
+            ("Where is Nieuw-Mathenesse?", "Nieuw-Mathenesse spans two cities. In Schiedam it is the Glasbuurt (West and East) on the site of the old glass factory, between the Buitenhaven and the municipal border. On the Rotterdam side lies Merwehaven, the first part of M4H to become a residential area."),
+            ("How many homes are planned?", "Around 3,800 in total: about 1,300 in the Glasbuurt in Schiedam and about 2,500 in Merwehaven in Rotterdam."),
+            ("When will the first homes be ready?", "The first homes of ENTREE, phase one of De Glasfabriek, are due to be ready in September 2027. Further phases of De Glasfabriek and Merwehaven follow after that."),
+            ("Can I still buy or rent a home there?", "ENTREE is sold out; De Glasfabriek is currently selling KAFT. At least 30% of the Glasbuurt is social rent, including 137 Woonplus homes. Merwehaven gets homes in all price ranges. See the <a href=\"#{res}\">price ranges</a> for what social, mid and high mean."),
+            ("What does parking cost?", "Since 1 May 2026 Schiedam's Nieuw-Mathenesse is parking sector F: €2.39 per hour, Monday to Saturday, 9:00 to 23:00. New residents will park in neighbourhood garages. Rotterdam is also introducing paid parking in Merwehaven."),
+            ("How do I get there by public transport?", "Trams 1 and 11 run along the Rotterdamsedijk to Marconiplein, served by metro lines A, B and C. The water taxi stops at the Marconistraat. Schiedam Centrum station is a five-minute bike ride."),
+            ("What is happening with Glasbuurt-Oost?", "Glasbuurt-Oost will get 500 to 580 homes, including about 80 senior homes with care. The municipality holds a pre-emption right and plans to select a developer in 2027."),
+            ("Who do I contact about waste or the street?", "For the Glasbuurt, the Municipality of Schiedam on 14 010. For Merwehaven, the Municipality of Rotterdam, also on 14 010."),
+            ("How do I stay informed?", "The <a href=\"#{news}\">news</a> on this site is updated weekly with decisions and announcements about the area. For a heads-up on major milestones, <a href=\"#{signup}\">sign up</a>."),
+            ("Is this a municipal or developer website?", "No. This is an independent initiative by a local resident. Official information is with the municipalities and developers; the links are under <a href=\"#{gov}\">Municipality</a>."),
+        ],
         "contact_eyebrow": "Contact", "contact_h2": "Get in touch",
         "contact_lead": "This site is an independent initiative maintained by a local resident. Missing something, spotted a mistake, or want to work together? Email <a href=\"mailto:{email}\">{email}</a>.",
         "contact_cards": [
@@ -510,8 +538,8 @@ CONTENT = {
 
 # Section ids per language (anchors differ so URLs read naturally).
 IDS = {
-    "nl": dict(area="gebied", plan="planning", news="nieuws", res="bewoners", media="beelden", biz="ondernemers", gov="gemeente", sale="domein", contact="contact", signup="op-de-hoogte"),
-    "en": dict(area="area", plan="timeline", news="news", res="residents", media="videos", biz="business", gov="municipality", sale="domain", contact="contact", signup="updates"),
+    "nl": dict(area="gebied", plan="planning", news="nieuws", res="bewoners", media="beelden", biz="ondernemers", gov="gemeente", faq="vragen", sale="domein", contact="contact", signup="op-de-hoogte"),
+    "en": dict(area="area", plan="timeline", news="news", res="residents", media="videos", biz="business", gov="municipality", faq="faq", sale="domain", contact="contact", signup="updates"),
 }
 
 # --------------------------------------------------------------------------- RENDER
@@ -635,6 +663,11 @@ def page(c: dict) -> str:
              f'<script src="/assets/map-data.js?v={ASSET_V}" defer></script>\n'
              f'<script src="/assets/map.js?v={ASSET_V}" defer></script>\n'
              f'<script src="/assets/signup.js?v={ASSET_V}" defer></script>\n')
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": c["lang"],
+              "mainEntity": [{"@type": "Question", "name": q,
+                              "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a.format(**ids))}}
+                             for q, a in c["faq"]]}
+    extra += f'<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False, separators=(",", ":"))}</script>\n'
     out = [head(c, canonical, DOMAIN + "/", DOMAIN + "/en/", extra=extra), header(c, c["path"], c["other"])]
 
     stats = "".join(f"<li><strong>{n}</strong><span>{html.escape(l)}</span></li>" for n, l in c["stats"])
@@ -670,7 +703,7 @@ def page(c: dict) -> str:
    <ul class="legend">{legend}</ul>
   </div>
   <figure class="map-figure">
-   <div id="nm-map" class="nm-map">{MAP.format(title=html.escape(c['map_title']), desc=html.escape(c['map_desc']), **ml)}</div>
+   <div id="nm-map" class="nm-map" data-email="{EMAIL}">{MAP.format(title=html.escape(c['map_title']), desc=html.escape(c['map_desc']), **ml)}</div>
    <figcaption>{c['map_caption']}</figcaption>
   </figure>
  </div>
@@ -775,6 +808,19 @@ def page(c: dict) -> str:
   <h2 id="h-gov">{c['gov_h2']}</h2>
   <p class="lead">{c['gov_lead']}</p>
   <ul class="links">{links}</ul>
+ </div>
+</section>
+""")
+
+    faq_items = "".join(
+        f'<details class="faq-item"><summary>{html.escape(q)}</summary><p>{a.format(**ids)}</p></details>'
+        for q, a in c["faq"])
+    out.append(f"""<section id="{ids['faq']}" class="tone-l1" aria-labelledby="h-faq">
+ <div class="wrap">
+  <p class="eyebrow">{c['faq_eyebrow']}</p>
+  <h2 id="h-faq">{c['faq_h2']}</h2>
+  <p class="lead">{c['faq_lead']}</p>
+  <div class="faq">{faq_items}</div>
  </div>
 </section>
 """)

@@ -427,3 +427,27 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
 .vmodal-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
 .vmodal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 560px) { .vmodal { width: 100vw; } .vmodal-box { border-radius: 0; } }
+
+/* map panel: business details, optional photo, add-your-business CTA */
+.nm-img { margin: -1.25rem -1.25rem 1rem; }
+.nm-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.nm-img figcaption { font-size: .75rem; color: var(--muted); padding: .35rem 1.25rem 0; }
+.nm-info { display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; margin: .9rem 0 .4rem; padding: .85rem 1rem; border-radius: var(--r-sm, 14px); background: var(--paper-2); font-size: .9rem; }
+.nm-info dt { font-weight: 700; }
+.nm-info dd { margin: 0; overflow-wrap: anywhere; }
+.nm-info a { font-weight: 600; }
+.nm-src { font-size: .75rem; color: var(--muted); margin: 0 0 .8rem; }
+.nm-add { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.nm-add a { font-weight: 700; white-space: nowrap; }
+.nm-close { z-index: 2; }
+
+/* FAQ */
+.faq { display: grid; gap: .6rem; margin-top: 1.5rem; max-width: 52rem; }
+.faq-item { background: var(--sec-card, var(--card)); color: var(--sec-card-fg, inherit); border-radius: var(--r-sm, 14px); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 1rem 3rem 1rem 1.2rem; font-weight: 700; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; font-weight: 400; line-height: 1; transition: transform .2s; }
+.faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-item p { margin: 0; padding: 0 1.2rem 1.1rem; color: var(--sec-card-muted, var(--muted)); }
+.faq-item a { color: var(--sec-card-link, var(--sec-link)); font-weight: 600; }
+.faq-item summary:focus-visible { outline: 2px solid var(--sec-link); outline-offset: 2px; border-radius: inherit; }

@@ -6,8 +6,8 @@
   if (!root || !D || !window.L) return;
   var lang = document.documentElement.lang === 'en' ? 'en' : 'nl';
   var T = {
-    nl: { map: 'Kaart', photo: 'Luchtfoto', layers: 'Toon op de kaart', status: 'Status', next: 'Volgende stap', close: 'Sluiten', pick: 'Tik op een gebied of punt voor details.', more: 'Meer info', approx: 'locatie bij benadering', reset: 'Hele gebied' },
-    en: { map: 'Map', photo: 'Aerial', layers: 'Show on map', status: 'Status', next: 'Next step', close: 'Close', pick: 'Tap an area or point for details.', more: 'More info', approx: 'approximate location', reset: 'Whole area' }
+    nl: { map: 'Kaart', photo: 'Luchtfoto', layers: 'Toon op de kaart', status: 'Status', next: 'Volgende stap', close: 'Sluiten', pick: 'Tik op een gebied of punt voor details.', more: 'Meer info', approx: 'locatie bij benadering', reset: 'Hele gebied', addr: 'Adres', web: 'Website', tel: 'Telefoon', hours: 'Openingstijden', route: 'Route', osm: 'Gegevens: OpenStreetMap-bijdragers. Check de website voor actuele tijden.', add: 'Staat jouw bedrijf of plek er niet bij?', addLink: 'Meld het aan', addSubj: 'Aanmelden voor de kaart', days: { Mo: 'ma', Tu: 'di', We: 'wo', Th: 'do', Fr: 'vr', Sa: 'za', Su: 'zo', off: 'gesloten' } },
+    en: { map: 'Map', photo: 'Aerial', layers: 'Show on map', status: 'Status', next: 'Next step', close: 'Close', pick: 'Tap an area or point for details.', more: 'More info', approx: 'approximate location', reset: 'Whole area', addr: 'Address', web: 'Website', tel: 'Phone', hours: 'Opening hours', route: 'Directions', osm: 'Data: OpenStreetMap contributors. Check the website for current hours.', add: 'Is your business or place missing?', addLink: 'Add it', addSubj: 'Add to the map', days: { Mo: 'Mon', Tu: 'Tue', We: 'Wed', Th: 'Thu', Fr: 'Fri', Sa: 'Sat', Su: 'Sun', off: 'closed' } }
   }[lang];
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -61,8 +61,18 @@
 
   // ---- panel
   var active = null;
+  var EMAIL = root.getAttribute('data-email') || 'info@nieuwmathenesse.nl';
+  function addCta() {
+    return '<p class="nm-add">' + esc(T.add) + ' <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(T.addSubj) + '">' + esc(T.addLink) + ' &rarr;</a></p>';
+  }
+  function fmtHours(h) {
+    return h.split(';').map(function (part) {
+      part = part.trim();
+      return part.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, function (d) { return T.days[d]; }).replace(/\boff\b/, T.days.off).replace(/-/g, '\u2013');
+    });
+  }
   function showIntro() {
-    panel.innerHTML = '<p class="nm-hint">' + esc(T.pick) + '</p>';
+    panel.innerHTML = '<p class="nm-hint">' + esc(T.pick) + '</p>' + addCta();
     if (active) { styleArea(active, false); active = null; }
   }
   function showArea(a, layer) {
@@ -77,17 +87,24 @@
       '<p class="nm-status"><strong>' + esc(T.status) + ':</strong> ' + esc(t.status) + '</p>' +
       '<ul>' + t.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       '<p><strong>' + esc(T.next) + ':</strong> ' + esc(t.next) + '</p>' +
-      (links ? '<p class="nm-links">' + links + '</p>' : '');
+      (links ? '<p class="nm-links">' + links + '</p>' : '') + addCta();
     panel.querySelector('.nm-close').addEventListener('click', showIntro);
   }
   function showPoint(p, cat) {
     if (active) { styleArea(active, false); active = null; }
     var t = p[lang];
+    var rows = [];
+    if (p.addr) rows.push('<dt>' + esc(T.addr) + '</dt><dd>' + esc(p.addr) + ' <a href="https://www.openstreetmap.org/directions?to=' + p.ll[0] + '%2C' + p.ll[1] + '#map=17/' + p.ll[0] + '/' + p.ll[1] + '" target="_blank" rel="noopener noreferrer">' + esc(T.route) + '</a></dd>');
+    if (p.web) rows.push('<dt>' + esc(T.web) + '</dt><dd><a href="' + esc(p.web) + '" target="_blank" rel="noopener noreferrer">' + esc(p.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></dd>');
+    if (p.tel) rows.push('<dt>' + esc(T.tel) + '</dt><dd><a href="tel:' + esc(p.tel.replace(/[^+\d]/g, '')) + '">' + esc(p.tel) + '</a></dd>');
+    if (p.hours) rows.push('<dt>' + esc(T.hours) + '</dt><dd>' + fmtHours(p.hours).map(esc).join('<br>') + '</dd>');
+    var img = p.img ? '<figure class="nm-img"><img src="' + esc(p.img) + '" alt="' + esc(t[0]) + '" loading="lazy" decoding="async">' + (p.credit ? '<figcaption>' + esc(p.credit) + '</figcaption>' : '') + '</figure>' : '';
     panel.innerHTML =
-      '<button type="button" class="nm-close" aria-label="' + esc(T.close) + '">×</button>' +
+      '<button type="button" class="nm-close" aria-label="' + esc(T.close) + '">×</button>' + img +
       '<p class="nm-city"><i style="background:' + cat.color + '"></i>' + esc(cat[lang]) + (p.approx ? ' · ' + esc(T.approx) : '') + '</p>' +
       '<h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p>' +
-      (p.url ? '<p class="nm-links"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(T.more) + '</a></p>' : '');
+      (rows.length ? '<dl class="nm-info">' + rows.join('') + '</dl>' + (p.hours ? '<p class="nm-src">' + esc(T.osm) + '</p>' : '') : '') +
+      (p.url ? '<p class="nm-links"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(T.more) + '</a></p>' : '') + addCta();
     panel.querySelector('.nm-close').addEventListener('click', showIntro);
   }
 
