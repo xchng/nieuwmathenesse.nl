@@ -7,7 +7,7 @@ Independent bilingual (NL/EN) info site about the new Glasbuurt / Nieuw-Mathenes
 - `src/build.py` generates `public/index.html`, `public/en/index.html`, `404.html`, sitemap etc. All copy lives in `CONTENT` there.
 - Colours: `src/tokens.py` generates `public/assets/tokens.css` (Material 3 style `--md-sys-color-*` tokens, light + dark scheme) from four seed colours with Google's Material Color Utilities (`pip install materialyoucolor`). Change a seed there and rebuild.
 - `public/assets/site.css` is hand-written and only uses the tokens; `site.js` only toggles the mobile menu
-- Fonts: Archivo variable (OFL), self-hosted woff2. Images: inline SVG; `og.webp` for social previews.
+- Fonts: Archivo variable (OFL), self-hosted woff2. Images: inline SVG. Social previews: `og-nl|og-en .jpg/.webp`, rendered from the skyline by `src/og.py` (JPEG is used in og:image because not every share crawler renders WebP; bump `OG_V` in build.py after regenerating).
 - No cookies, no trackers, no third-party requests.
 
 ## Edit content

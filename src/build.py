@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
-UPDATED_ISO = "2026-12-02"  # bump when content changes
+UPDATED_ISO = "2026-12-03"  # bump when content changes
+OG_V = "20261203"  # bump when the og images change, so share caches refetch
 ASSET_V = "20261203g"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
@@ -265,7 +266,7 @@ CONTENT = {
         "footer_about": "Een onafhankelijk informatieplatform over Nieuw-Mathenesse. Niet verbonden aan de gemeente Schiedam, de gemeente Rotterdam of een ontwikkelaar.",
         "footer_nav_h": "Navigatie",
         "footer_contact_h": "Contact",
-        "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 2 december 2026. Geen cookies, geen tracking.",
+        "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 3 december 2026. Geen cookies, geen tracking.",
         "footer_by": "Een initiatief van <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
         "su_eyebrow": "Blijf op de hoogte", "su_h2": "Nieuws over jouw nieuwe buurt",
         "su_lead": "Ontvang een korte update als er iets verandert: verkoopstarts, besluiten van de gemeente, nieuwe voorzieningen en bouwnieuws uit de Glasbuurt en de Merwehaven.",
@@ -387,7 +388,7 @@ CONTENT = {
         "footer_about": "An independent information platform about Nieuw-Mathenesse. Not affiliated with the Municipality of Schiedam, the Municipality of Rotterdam or any developer.",
         "footer_nav_h": "Navigation",
         "footer_contact_h": "Contact",
-        "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 2 December 2026. No cookies, no tracking.",
+        "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 3 December 2026. No cookies, no tracking.",
         "footer_by": "An initiative by <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
         "su_eyebrow": "Stay informed", "su_h2": "News about your new neighbourhood",
         "su_lead": "Get a short update when something changes: sales launches, council decisions, new amenities and construction news from the Glasbuurt and Merwehaven.",
@@ -424,6 +425,12 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
     t = html.escape(title or c["title"])
     d = html.escape(c["description"])
     og_locale = "nl_NL" if c["lang"] == "nl" else "en_GB"
+    og_locale_alt = "en_GB" if c["lang"] == "nl" else "nl_NL"
+    # JPEG on purpose: the one format every share crawler renders (see src/og.py)
+    og_img = f"{DOMAIN}/og-{c['lang']}.jpg?v={OG_V}"
+    og_alt = html.escape("Illustratie van de skyline van Nieuw-Mathenesse: molen, glasfabriek, schoorsteen, silo's en de Europoint-torens aan het water"
+                         if c["lang"] == "nl" else
+                         "Illustration of the Nieuw-Mathenesse skyline: windmill, glass factory, chimney, silos and the Europoint towers by the water")
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -432,6 +439,7 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
             {"@type": "Organization", "@id": f"{DOMAIN}/#org", "name": "RAW Footage", "url": "https://rawfootage.nl",
              "email": EMAIL, "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}},
             {"@type": "WebPage", "url": canonical, "name": title or c["title"], "description": c["description"],
+             "primaryImageOfPage": {"@type": "ImageObject", "url": f"{DOMAIN}/og-{c['lang']}.jpg", "width": 1200, "height": 630},
              "inLanguage": c["lang"], "dateModified": UPDATED_ISO, "isPartOf": {"@id": f"{DOMAIN}/#website"},
              "about": {"@type": "Place", "name": "Nieuw-Mathenesse",
                        "geo": {"@type": "GeoCoordinates", "latitude": 51.9135, "longitude": 4.4115},
@@ -462,14 +470,22 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{DOMAIN}/og.webp">
-<meta property="og:image:type" content="image/webp">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:secure_url" content="{og_img}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
+<meta property="og:updated_time" content="{UPDATED_ISO}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{og_alt}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
 {extra}</head>
