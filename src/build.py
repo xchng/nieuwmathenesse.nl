@@ -17,8 +17,8 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-03"  # bump when content changes
-OG_V = "20261203"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203g"  # bump to bust browser cache for css/js
+OG_V = "20261203b"  # bump when the og images change, so share caches refetch
+ASSET_V = "20261203h"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -51,14 +51,32 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 </defs>
 <g fill="#24404f">
  <rect x="-1500" y="190" width="4440" height="60"/>
- <path d="M60 190v-70h40v-20h30v90zM150 190v-55h70v55z"/>
- <path d="M1180 190v-60l30-20 30 20v60zM1260 190v-85h45v85zM1320 190v-40h120v40z"/>
+ <path d="M20 190v-50h40v50zM120 190v-30h60v30z" opacity=".7"/>
+ <path d="M1275 190v-85h40v85zM1320 190v-40h120v40z"/>
 </g>
-<!-- mill -->
-<g transform="translate(250 60)" fill="#2e5161">
- <path d="M18 130 26 40h20l8 90z"/><path d="M24 40h24l-12-14z"/>
- <g transform="translate(36 34)" stroke="#2e5161" stroke-width="5"><path d="M0 0-38-38M0 0 38-38M0 0-38 38M0 0 38 38"/></g>
-</g>
+<!-- Schiedam: tall tower mills (stellingmolens) and distillery warehouses with stepped gables -->
+<path d="M70.0 190L80.0 66.0H104.0L114.0 190z" fill="#2e5161"/>
+<rect x="89.0" y="103.2" width="6" height="8" fill="#12202a" opacity=".35"/>
+<rect x="54.0" y="137.9" width="76.0" height="4.0" fill="#2e5161"/><rect x="55.0" y="137.9" width="2" height="16.0" fill="#2e5161" transform="rotate(-18 56.0 137.9)"/><rect x="127.0" y="137.9" width="2" height="16.0" fill="#2e5161" transform="rotate(18 128.0 137.9)"/>
+<path d="M77.0 68.0q15.0 -16.0 30.0 0z" fill="#2e5161"/>
+<g transform="rotate(12 92.0 64.0)"><rect x="90.5" y="10.0" width="3" height="54.0" fill="#3d6c7a"/><rect x="93.5" y="10.0" width="9.0" height="43.2" fill="none" stroke="#3d6c7a" stroke-width="1.5"/><path d="M93.5 16.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 23.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 30.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 37.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 44.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 51.0h9.0" stroke="#3d6c7a" stroke-width="1"/></g>
+<g transform="rotate(102 92.0 64.0)"><rect x="90.5" y="10.0" width="3" height="54.0" fill="#3d6c7a"/><rect x="93.5" y="10.0" width="9.0" height="43.2" fill="none" stroke="#3d6c7a" stroke-width="1.5"/><path d="M93.5 16.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 23.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 30.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 37.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 44.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 51.0h9.0" stroke="#3d6c7a" stroke-width="1"/></g>
+<g transform="rotate(192 92.0 64.0)"><rect x="90.5" y="10.0" width="3" height="54.0" fill="#3d6c7a"/><rect x="93.5" y="10.0" width="9.0" height="43.2" fill="none" stroke="#3d6c7a" stroke-width="1.5"/><path d="M93.5 16.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 23.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 30.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 37.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 44.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 51.0h9.0" stroke="#3d6c7a" stroke-width="1"/></g>
+<g transform="rotate(282 92.0 64.0)"><rect x="90.5" y="10.0" width="3" height="54.0" fill="#3d6c7a"/><rect x="93.5" y="10.0" width="9.0" height="43.2" fill="none" stroke="#3d6c7a" stroke-width="1.5"/><path d="M93.5 16.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 23.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 30.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 37.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 44.0h9.0" stroke="#3d6c7a" stroke-width="1"/><path d="M93.5 51.0h9.0" stroke="#3d6c7a" stroke-width="1"/></g>
+<path d="M177.3 190L185.8 90.0H206.2L214.7 190z" fill="#2a4a5a"/>
+<rect x="193.0" y="120.0" width="6" height="8" fill="#12202a" opacity=".35"/>
+<rect x="163.7" y="148.0" width="64.6" height="3.4" fill="#2a4a5a"/><rect x="164.4" y="148.0" width="2" height="13.6" fill="#2a4a5a" transform="rotate(-18 165.4 148.0)"/><rect x="225.6" y="148.0" width="2" height="13.6" fill="#2a4a5a" transform="rotate(18 226.6 148.0)"/>
+<path d="M182.8 92.0q13.2 -13.6 26.4 0z" fill="#2a4a5a"/>
+<g transform="rotate(40 196.0 88.0)"><rect x="194.5" y="42.1" width="3" height="45.9" fill="#38606f"/><rect x="197.5" y="42.1" width="7.6" height="36.7" fill="none" stroke="#38606f" stroke-width="1.5"/><path d="M197.5 48.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 55.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 62.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 69.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 76.1h7.6" stroke="#38606f" stroke-width="1"/></g>
+<g transform="rotate(130 196.0 88.0)"><rect x="194.5" y="42.1" width="3" height="45.9" fill="#38606f"/><rect x="197.5" y="42.1" width="7.6" height="36.7" fill="none" stroke="#38606f" stroke-width="1.5"/><path d="M197.5 48.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 55.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 62.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 69.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 76.1h7.6" stroke="#38606f" stroke-width="1"/></g>
+<g transform="rotate(220 196.0 88.0)"><rect x="194.5" y="42.1" width="3" height="45.9" fill="#38606f"/><rect x="197.5" y="42.1" width="7.6" height="36.7" fill="none" stroke="#38606f" stroke-width="1.5"/><path d="M197.5 48.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 55.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 62.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 69.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 76.1h7.6" stroke="#38606f" stroke-width="1"/></g>
+<g transform="rotate(310 196.0 88.0)"><rect x="194.5" y="42.1" width="3" height="45.9" fill="#38606f"/><rect x="197.5" y="42.1" width="7.6" height="36.7" fill="none" stroke="#38606f" stroke-width="1.5"/><path d="M197.5 48.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 55.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 62.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 69.1h7.6" stroke="#38606f" stroke-width="1"/><path d="M197.5 76.1h7.6" stroke="#38606f" stroke-width="1"/></g>
+<path d="M258 190V116h5.4v-6h5.4v-6h5.4v-6h5.4v6h5.4v6h5.4v6h5.4V190z" fill="#2e5161"/>
+<path d="M269.4 126h4.6v10h-4.6zM280.0 126h4.6v10h-4.6zM269.4 146h4.6v10h-4.6zM280.0 146h4.6v10h-4.6z" fill="#e07a52" opacity=".35"/>
+<path d="M296 190V106h5.4v-6h5.4v-6h5.4v-6h5.4v6h5.4v6h5.4v6h5.4V190z" fill="#2e5161"/>
+<path d="M307.4 116h4.6v10h-4.6zM318.0 116h4.6v10h-4.6zM307.4 136h4.6v10h-4.6zM318.0 136h4.6v10h-4.6z" fill="#e07a52" opacity=".35"/>
+<path d="M334 190V116h5.4v-6h5.4v-6h5.4v-6h5.4v6h5.4v6h5.4v6h5.4V190z" fill="#2e5161"/>
+<path d="M345.4 126h4.6v10h-4.6zM356.0 126h4.6v10h-4.6zM345.4 146h4.6v10h-4.6zM356.0 146h4.6v10h-4.6z" fill="#e07a52" opacity=".35"/>
 <!-- sawtooth sheds (loodsen) -->
 <g fill="url(#g-glass)">
  <path d="M380 190v-45l40-28v28l40-28v28l40-28v28l40-28v28l40-28v73z"/>
@@ -67,10 +85,26 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 <!-- chimney + factory -->
 <g fill="#b9482a"><rect x="640" y="20" width="26" height="170"/><rect x="636" y="20" width="34" height="10"/></g>
 <g fill="#e07a52" opacity=".55"><rect x="636" y="60" width="34" height="5"/><rect x="636" y="100" width="34" height="5"/></g>
+<!-- De Glasfabriek: conveyor ramp up to the silo headhouse -->
+<path d="M727.0 129.0h3V190h-3zM761.5 109.0h3V190h-3zM796.0 89.0h3V190h-3z" fill="#24404f"/>
+<path d="M694 138L832 58L837.5 67.5L699.5 147.5z" fill="#2e5161"/>
+<rect x="706.3" y="131.1" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 709.3 133.1)"/><rect x="721.7" y="122.2" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 724.7 124.2)"/><rect x="737.0" y="113.3" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 740.0 115.3)"/><rect x="752.3" y="104.4" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 755.3 106.4)"/><rect x="767.7" y="95.6" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 770.7 97.6)"/><rect x="783.0" y="86.7" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 786.0 88.7)"/><rect x="798.3" y="77.8" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 801.3 79.8)"/><rect x="813.7" y="68.9" width="6" height="4" fill="#9cc3cf" opacity=".3" transform="rotate(-30.1 816.7 70.9)"/>
 <g fill="#2e5161"><path d="M680 190v-80h120v80zM700 110V95h80v15z"/></g>
 <g fill="#7fb8a6" opacity=".6"><rect x="695" y="125" width="18" height="24"/><rect x="723" y="125" width="18" height="24"/><rect x="751" y="125" width="18" height="24"/><rect x="779" y="125" width="10" height="24"/></g>
-<!-- silos -->
-<g fill="#3a6070"><rect x="830" y="70" width="34" height="120" rx="17"/><rect x="868" y="70" width="34" height="120" rx="17"/><rect x="906" y="70" width="34" height="120" rx="17"/><rect x="826" y="60" width="118" height="14"/></g>
+<!-- De Glasfabriek silos -->
+<rect x="828" y="78" width="36" height="112" fill="#3a6070"/>
+<rect x="850.3" y="78" width="7.9" height="112" fill="#24404f" opacity=".45"/>
+<rect x="832.3" y="78" width="3.6" height="112" fill="#9cc3cf" opacity=".18"/>
+<rect x="867" y="78" width="36" height="112" fill="#3a6070"/>
+<rect x="889.3" y="78" width="7.9" height="112" fill="#24404f" opacity=".45"/>
+<rect x="871.3" y="78" width="3.6" height="112" fill="#9cc3cf" opacity=".18"/>
+<rect x="906" y="78" width="36" height="112" fill="#3a6070"/>
+<rect x="928.3" y="78" width="7.9" height="112" fill="#24404f" opacity=".45"/>
+<rect x="910.3" y="78" width="3.6" height="112" fill="#9cc3cf" opacity=".18"/>
+<rect x="824" y="70" width="122" height="8" fill="#2e5161"/>
+<rect x="834" y="38" width="102" height="32" fill="#3a6070"/>
+<rect x="830" y="34" width="110" height="5" fill="#2e5161"/>
+<path d="M842 48h8v10h-8zM856 48h8v10h-8zM870 48h8v10h-8zM884 48h8v10h-8zM898 48h8v10h-8zM912 48h8v10h-8zM926 48h8v10h-8z" fill="#9cc3cf" opacity=".35"/>
 <!-- Europoint: Lee Towers 1 and 2 and the Rotterdam Science Tower. Three equal 93 m stone towers (SOM, 1970s);
      drawn in a staggered row, so the ones further back look smaller -->
 <g opacity=".72">
@@ -97,11 +131,15 @@ SKYLINE = """<svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xM
 <!-- new homes in front -->
 <g fill="#f4f0e7" opacity=".92"><path d="M950 190v-54h40v54zM1120 190v-40h62v40z"/></g>
 <g fill="#12202a" opacity=".35"><path d="M957 146h9v9h-9zM974 146h9v9h-9zM957 166h9v9h-9zM974 166h9v9h-9zM1129 160h10v9h-10zM1147 160h10v9h-10zM1165 160h10v9h-10z"/></g>
+<!-- M4H: Ferro Dome -->
+<path d="M1194 190a44 46.2 0 0 1 88 0z" fill="#24404f"/>
+<path d="M1238 143.8Q1201.0 148.2 1196.6 190M1238 143.8Q1219.5 148.2 1217.3 190M1238 143.8Q1238.0 148.2 1238.0 190M1238 143.8Q1256.5 148.2 1258.7 190M1238 143.8Q1275.0 148.2 1279.4 190M1196.1 176.0H1279.9M1203.0 162.0H1273.0M1216.0 150.0H1260.0" fill="none" stroke="#3d6c7a" stroke-width="2"/>
 <!-- crane -->
 <g stroke="#e07a52" stroke-width="4" fill="none"><path d="M1340 190V40M1290 48h130M1340 40l-50 8M1340 40l80 8M1405 48v40"/></g>
 <rect x="1398" y="88" width="14" height="10" fill="#e07a52"/>
 <!-- water -->
 <rect x="-1500" y="190" width="4440" height="110" fill="url(#g-water)"/>
+<g transform="translate(150 196)"><path d="M0 0h150l-10 12H8z" fill="#24404f"/><rect x="112" y="-14" width="26" height="14" fill="#2e5161"/><rect x="118" y="-11" width="6" height="5" fill="#9cc3cf" opacity=".4"/><rect x="14" y="-6" width="90" height="6" fill="#b9482a" opacity=".85"/></g>
 <g stroke="#7fb8a6" stroke-opacity=".25" stroke-width="2"><path d="M40 222h120M260 240h90M520 215h160M820 236h110M1100 220h140M1300 245h90"/></g>
 </svg>"""
 
