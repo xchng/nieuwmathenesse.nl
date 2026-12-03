@@ -35,12 +35,32 @@ GALLERY = [
 
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203n"  # bump to bust browser cache for css/js
+ASSET_V = "20261203o"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
 
 LOGO = """<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="4" fill="#12202a"/><path d="M6 32V20l7-5v5l7-5v5l7-5v17z" fill="#7fb8a6"/><rect x="29" y="7" width="5" height="25" fill="#b9482a"/><path d="M4 33h32" stroke="#f4f0e7" stroke-width="2"/></svg>"""
+
+
+def news_items(lang: str, limit: int | None = None) -> str:
+    try:
+        data = json.loads((PUBLIC / "news.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    items = sorted(data.get("items", []), key=lambda x: x.get("date", ""), reverse=True)
+    months = {"nl": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+              "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+    out = []
+    for n, it in enumerate(items):
+        t = it.get(lang) or it.get("nl")
+        y, m, d = (int(x) for x in it["date"].split("-"))
+        when = f"{d} {months[lang][m-1]} {y}" if lang == "nl" else f"{d} {months[lang][m-1]} {y}"
+        extra = ' class="is-old" hidden' if n >= 5 else ""
+        out.append(f'<li{extra}><time datetime="{it["date"]}">{when}</time><h3>{html.escape(t["title"])}</h3>'
+                   f'<p>{html.escape(t["summary"])}</p><p class="small muted"><a href="{html.escape(it["url"])}">{html.escape(it.get("source", "Bron"))}</a></p></li>')
+    return "".join(out)
+
 
 def _poster() -> str:
     return SKYLINE.replace('class="skyline"', 'class="poster-sky" aria-hidden="true" focusable="false"').replace('role="img" aria-labelledby="sky-t"', '').replace('<title id="sky-t">{title}</title>', '').replace('id="g-water"', 'id="pg-water"').replace('url(#g-water)', 'url(#pg-water)').replace('id="g-glass"', 'id="pg-glass"').replace('url(#g-glass)', 'url(#pg-glass)')
@@ -256,6 +276,9 @@ CONTENT = {
             ("#9bb89a", "Nieuwe Maas", "Bedrijventerrein aan de rivier. Blijft werkgebied en wordt gemoderniseerd en verduurzaamd."),
             ("#b9482a", "Merwehaven (Rotterdam-Nieuw-Mathenesse)", "Eerste deel van M4H dat een woonwijk wordt: zo'n 2.500 woningen in alle prijsklassen, 30.000 m² voor kleine bedrijven, een school, huisarts, park en supermarkt."),
         ],
+        "news_eyebrow": "Laatste nieuws", "news_h2": "Nieuws uit Nieuw-Mathenesse",
+        "news_lead": "Korte berichten over besluiten, bouw en nieuwe plekken, altijd met een link naar de bron. We houden het wekelijks bij.",
+        "news_more": "Toon ouder nieuws", "news_less": "Toon minder", "news_src": "Bron",
         "plan_eyebrow": "Planning", "plan_h2": "Van glasfabriek tot stadswijk",
         "plan_lead": "De belangrijkste besluiten en mijlpalen op een rij. Data in de toekomst zijn verwachtingen van ontwikkelaars of gemeente en kunnen verschuiven.",
         "timeline": [
@@ -271,7 +294,7 @@ CONTENT = {
             ("April 2026", "Ondernemers kunnen de bezoekersregeling voor sector F aanvragen.", False),
             ("Mei 2026", "Betaald parkeren in Nieuw-Mathenesse (sector F). Start bouw van de Scheepsloods. Besluit over ondergrondse afvalcontainers in de Glasbuurt.", False),
             ("2026", "Bouw van ENTREE loopt, KAFT (met de Loodshuizen) is in verkoop en de volgende fase GLOED wordt voorbereid.", False),
-            ("2027", "De gemeente Schiedam zoekt een ontwikkelaar voor Glasbuurt-Oost. Volgens de verkoopinformatie worden in de zomer de eerste woningen van ENTREE opgeleverd.", True),
+            ("2027", "De gemeente Schiedam zoekt een ontwikkelaar voor Glasbuurt-Oost. De eerste woningen van ENTREE moeten in september 2027 klaar zijn.", True),
             ("2035", "Het streefbeeld uit het raamwerk: een ondernemend, stedelijk stadsdeel dat verbonden is met zijn geschiedenis. De Glasbuurt moet dan grotendeels af zijn.", True),
         ],
         "res_eyebrow": "Voor (nieuwe) bewoners", "res_h2": "Wonen in Nieuw-Mathenesse",
@@ -384,6 +407,9 @@ CONTENT = {
             ("#9bb89a", "Nieuwe Maas", "Business park on the river. Remains a work area and is being modernised and made more sustainable."),
             ("#b9482a", "Merwehaven (Rotterdam-Nieuw-Mathenesse)", "The first part of M4H to become a residential area: around 2,500 homes in all price ranges, 30,000 m² for small businesses, a school, GP practice, park and supermarket."),
         ],
+        "news_eyebrow": "Latest news", "news_h2": "News from Nieuw-Mathenesse",
+        "news_lead": "Short updates on decisions, construction and new places, always with a link to the source. Updated weekly.",
+        "news_more": "Show older news", "news_less": "Show less", "news_src": "Source",
         "plan_eyebrow": "Timeline", "plan_h2": "From glass factory to city district",
         "plan_lead": "Key decisions and milestones. Future dates are expectations from developers or the municipality and may shift.",
         "timeline": [
@@ -399,7 +425,7 @@ CONTENT = {
             ("April 2026", "Businesses can apply for the sector F visitor scheme.", False),
             ("May 2026", "Paid parking in Nieuw-Mathenesse (sector F). Construction of the Scheepsloods starts. Decision on underground waste containers in the Glasbuurt.", False),
             ("2026", "ENTREE is under construction, KAFT (including the Loodshuizen) is on sale and the next phase, GLOED, is being prepared.", False),
-            ("2027", "Schiedam selects a developer for Glasbuurt-Oost. According to sales information, the first ENTREE homes are completed in summer.", True),
+            ("2027", "Schiedam selects a developer for Glasbuurt-Oost. The first ENTREE homes are due to be ready in September 2027.", True),
             ("2035", "The vision in the framework: an enterprising, urban district connected to its history, with the Glasbuurt largely complete.", True),
         ],
         "res_eyebrow": "For (new) residents", "res_h2": "Living in Nieuw-Mathenesse",
@@ -484,8 +510,8 @@ CONTENT = {
 
 # Section ids per language (anchors differ so URLs read naturally).
 IDS = {
-    "nl": dict(area="gebied", plan="planning", res="bewoners", media="beelden", biz="ondernemers", gov="gemeente", sale="domein", contact="contact", signup="op-de-hoogte"),
-    "en": dict(area="area", plan="timeline", res="residents", media="videos", biz="business", gov="municipality", sale="domain", contact="contact", signup="updates"),
+    "nl": dict(area="gebied", plan="planning", news="nieuws", res="bewoners", media="beelden", biz="ondernemers", gov="gemeente", sale="domein", contact="contact", signup="op-de-hoogte"),
+    "en": dict(area="area", plan="timeline", news="news", res="residents", media="videos", biz="business", gov="municipality", sale="domain", contact="contact", signup="updates"),
 }
 
 # --------------------------------------------------------------------------- RENDER
@@ -664,7 +690,21 @@ def page(c: dict) -> str:
 
     cards = "".join(f'<article class="card">{icon(i)}<span class="tag">{html.escape(tag)}</span><h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></article>'
                     for i, h, tag, p in c["res_cards"])
-    out.append(f"""<section id="{ids['res']}" class="tone-l1" aria-labelledby="h-res">
+    news_html = news_items(c["lang"])
+    if news_html:
+        more = (f'<button type="button" class="btn btn-ghost news-more" data-more="{html.escape(c["news_more"])}" data-less="{html.escape(c["news_less"])}">{html.escape(c["news_more"])}</button>'
+                if news_html.count("<li") > 5 else "")
+        out.append(f"""<section id="{ids['news']}" class="tone-l1" aria-labelledby="h-news">
+ <div class="wrap">
+  <p class="eyebrow">{c['news_eyebrow']}</p>
+  <h2 id="h-news">{c['news_h2']}</h2>
+  <p class="lead">{html.escape(c['news_lead'])}</p>
+  <ol class="news" reversed data-src="{html.escape(c['news_src'])}">{news_html}</ol>
+  {more}
+ </div>
+</section>
+""")
+    out.append(f"""<section id="{ids['res']}" class="tone-l2" aria-labelledby="h-res">
  <div class="wrap">
   <p class="eyebrow">{c['res_eyebrow']}</p>
   <h2 id="h-res">{c['res_h2']}</h2>
@@ -708,7 +748,7 @@ def page(c: dict) -> str:
    <p>{html.escape(nnl if c['lang']=='nl' else nen)}</p>
    <p class="small muted">{html.escape(ch)} · {html.escape(c['media_archive'] if yr=='archief' else yr)} · <a href="https://www.youtube.com/watch?v={vid}">YouTube</a></p>
   </article>''' for vid, nl, en, ch, dur, yr, nnl, nen in GALLERY)
-    out.append(f"""<section id="{ids['media']}" class="tone-l2" aria-labelledby="h-media">
+    out.append(f"""<section id="{ids['media']}" class="tone-l1" aria-labelledby="h-media">
  <div class="wrap">
   <p class="eyebrow">{c['media_eyebrow']}</p>
   <h2 id="h-media">{c['media_h2']}</h2>

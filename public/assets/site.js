@@ -61,3 +61,42 @@
     }, { threshold: [0, 0.2, 0.5] }).observe(box);
   });
 })();
+
+// News: the list is rendered at build time; this refreshes it from /news.json, which
+// the weekly n8n workflow updates, so new items show without a rebuild.
+(function () {
+  var list = document.querySelector('.news');
+  if (!list || !window.fetch) return;
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'nl';
+  var M = { nl: ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],
+            en: ['January','February','March','April','May','June','July','August','September','October','November','December'] };
+  function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+  fetch('/news.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    if (!data || !data.items) return;
+    var items = data.items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    if (items.length <= list.children.length) return;  // nothing new since the build
+    list.innerHTML = '';
+    items.forEach(function (it, n) {
+      var t = it[lang] || it.nl, p = it.date.split('-');
+      var li = el('li'); if (n >= 5) { li.className = 'is-old'; li.hidden = true; }
+      var tm = el('time', (+p[2]) + ' ' + M[lang][+p[1] - 1] + ' ' + p[0]); tm.setAttribute('datetime', it.date);
+      var src = el('p', null, 'small muted'), a = el('a', it.source || list.getAttribute('data-src')); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; src.appendChild(a);
+      li.appendChild(tm); li.appendChild(el('h3', t.title)); li.appendChild(el('p', t.summary)); li.appendChild(src);
+      list.appendChild(li);
+    });
+    var more = document.querySelector('.news-more');
+    if (more) more.hidden = items.length <= 5;
+  }).catch(function () {});
+})();
+
+// News: "show older" toggle
+(function () {
+  var b = document.querySelector('.news-more');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var old = document.querySelectorAll('.news .is-old'), open = b.getAttribute('aria-expanded') === 'true';
+    old.forEach(function (li) { li.hidden = open; });
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    b.textContent = open ? b.getAttribute('data-more') : b.getAttribute('data-less');
+  });
+})();

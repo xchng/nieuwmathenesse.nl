@@ -403,3 +403,14 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
 .vthumb .video-btn { width: 3.4rem; position: static; }
 .vdur { position: absolute; right: .6rem; bottom: .6rem; font-size: .75rem; font-weight: 700; padding: .15rem .45rem; border-radius: 6px; background: rgba(0,0,0,.45); color: #fff; }
 .vcard p:not(.small) { font-size: .95rem; }
+
+/* news */
+.news { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.news li { background: var(--sec-card, var(--card)); color: var(--sec-card-fg, var(--ink)); border-radius: var(--r-card); padding: 1.3rem 1.4rem; }
+.news li[hidden] { display: none; }
+.news time { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sec-card-accent, var(--brick)); margin-bottom: .35rem; }
+.news h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.news p { margin: 0 0 .5rem; }
+.news p:last-child { margin: 0; }
+.news-more { margin-top: 1.25rem; cursor: pointer; background: none; font: inherit; font-weight: 700; }
+.news p:not(.small) { font-size: .97rem; }
