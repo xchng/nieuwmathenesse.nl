@@ -392,3 +392,14 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
 .menu-btn .i-close { display: none !important; }
 .menu-btn[aria-expanded="true"] .i-menu { display: none !important; }
 .menu-btn[aria-expanded="true"] .i-close { display: block !important; }
+
+/* video gallery */
+.vgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.vcard { display: flex; flex-direction: column; gap: .2rem; padding: .7rem .7rem 1.2rem; }
+.vcard > :not(.video-frame) { margin-left: .5rem; margin-right: .5rem; }
+.vcard .video-frame { border-radius: calc(var(--r-card) - 8px); margin-bottom: .8rem; }
+.vcard h3 { font-size: 1.15rem; margin-top: .2rem; }
+.vthumb { background: linear-gradient(135deg, var(--nm-dark-2), var(--nm-dark)); }
+.vthumb .video-btn { width: 3.4rem; position: static; }
+.vdur { position: absolute; right: .6rem; bottom: .6rem; font-size: .75rem; font-weight: 700; padding: .15rem .45rem; border-radius: 6px; background: rgba(0,0,0,.45); color: #fff; }
+.vcard p:not(.small) { font-size: .95rem; }

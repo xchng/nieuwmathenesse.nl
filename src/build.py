@@ -17,9 +17,25 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-03"  # bump when content changes
+# Videos for the "Beelden" section: (YouTube id, NL title, EN title, channel, duration, year, NL note, EN note)
+GALLERY = [
+    ("DObR6KAZHb8", "Maak kennis met: Merwehaven in M4H", "Meet Merwehaven in M4H", "Wonen in Rotterdam (gemeente Rotterdam)", "2:13", "2023",
+     "Hoe de voormalige fruithaven een woonwijk wordt, met horeca, cultuur en maakindustrie.",
+     "How the former fruit harbour becomes a residential district, with food and drink, culture and makers (in Dutch)."),
+    ("omE6eQwOjJM", "Kennismaking eerste bewoners Glasfabriek", "First residents of the Glasfabriek meet", "Schiedam JW TV", "5:14", "2026",
+     "Bijeenkomst van de kopers van de eerste fase; de woningen moeten in september 2027 klaar zijn.",
+     "Meeting of the buyers of the first phase (in Dutch); the homes are due to be ready in September 2027."),
+    ("LNoQO1YY0uI", "Monumentaal Schiedam: de Glasfabriek", "Monumental Schiedam: the Glasfabriek", "Twee", "11:03", "2022",
+     "Rondgang door de fabriek tijdens Open Monumentendag, voor de transformatie begon.",
+     "A walk through the factory on Heritage Day, before the transformation started (in Dutch)."),
+    ("gH6IDwThUR8", "Vereenigde Glasfabrieken Schiedam", "Vereenigde Glasfabrieken Schiedam (archive film)", "Eye Filmmuseum", "21:25", "archief",
+     "Historische film uit de collectie van Eye: glas maken in Schiedam.",
+     "Historic film from the Eye collection: glassmaking in Schiedam."),
+]
+
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203m"  # bump to bust browser cache for css/js
+ASSET_V = "20261203n"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -260,6 +276,9 @@ CONTENT = {
         ],
         "res_eyebrow": "Voor (nieuwe) bewoners", "res_h2": "Wonen in Nieuw-Mathenesse",
         "res_lead": "Ga je hier wonen, of woon je er al naast? Dit is handig om te weten.",
+        "media_eyebrow": "Beelden", "media_h2": "Nieuw-Mathenesse in beeld",
+        "media_lead": "Video's van de gemeente, lokale media en archieven. Ze laden pas als je op afspelen klikt.",
+        "media_play": "Afspelen", "media_archive": "archief",
         "video": {"title": "Zo wordt ENTREE, de eerste fase van De Glasfabriek", "sub": "3D-animatie door YUCONVR",
                   "play": "Video afspelen", "note": "Video via YouTube (privacy-modus, youtube-nocookie.com). Start zonder geluid zodra je erbij bent.",
                   "credit": "3D-impressie van ENTREE in De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Bekijk op YouTube"},
@@ -385,6 +404,9 @@ CONTENT = {
         ],
         "res_eyebrow": "For (new) residents", "res_h2": "Living in Nieuw-Mathenesse",
         "res_lead": "Moving here, or already living next door? Good to know.",
+        "media_eyebrow": "Videos", "media_h2": "Nieuw-Mathenesse on video",
+        "media_lead": "Videos from the municipality, local media and archives, mostly in Dutch. They only load when you press play.",
+        "media_play": "Play", "media_archive": "archive",
         "video": {"title": "What ENTREE, the first phase of De Glasfabriek, will look like", "sub": "3D animation by YUCONVR",
                   "play": "Play video", "note": "Video via YouTube (privacy-enhanced mode, youtube-nocookie.com). Starts muted when you scroll to it.",
                   "credit": "3D impression of ENTREE at De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Watch on YouTube"},
@@ -462,8 +484,8 @@ CONTENT = {
 
 # Section ids per language (anchors differ so URLs read naturally).
 IDS = {
-    "nl": dict(area="gebied", plan="planning", res="bewoners", biz="ondernemers", gov="gemeente", sale="domein", contact="contact", signup="op-de-hoogte"),
-    "en": dict(area="area", plan="timeline", res="residents", biz="business", gov="municipality", sale="domain", contact="contact", signup="updates"),
+    "nl": dict(area="gebied", plan="planning", res="bewoners", media="beelden", biz="ondernemers", gov="gemeente", sale="domein", contact="contact", signup="op-de-hoogte"),
+    "en": dict(area="area", plan="timeline", res="residents", media="videos", biz="business", gov="municipality", sale="domain", contact="contact", signup="updates"),
 }
 
 # --------------------------------------------------------------------------- RENDER
@@ -648,7 +670,7 @@ def page(c: dict) -> str:
   <h2 id="h-res">{c['res_h2']}</h2>
   <p class="lead">{c['res_lead']}</p>
   <figure class="video">
-   <div class="video-frame" data-yt="{YT_ID}" data-title="{html.escape(c['video']['title'])}">
+   <div class="video-frame" data-auto="1" data-yt="{YT_ID}" data-title="{html.escape(c['video']['title'])}">
     <button type="button" class="video-play" aria-label="{html.escape(c['video']['play'])}: {html.escape(c['video']['title'])}">
      <span class="video-poster" aria-hidden="true">{_poster()}</span>
      <span class="video-text"><strong>{html.escape(c['video']['title'])}</strong><span>{html.escape(c['video']['sub'])}</span></span>
@@ -674,6 +696,27 @@ def page(c: dict) -> str:
 </section>
 """)
 
+    gal = "".join(
+        f'''<article class="card vcard">
+   <div class="video-frame" data-yt="{vid}" data-title="{html.escape(nl if c['lang']=='nl' else en)}">
+    <button type="button" class="video-play vthumb" aria-label="{html.escape(c['media_play'])}: {html.escape(nl if c['lang']=='nl' else en)}">
+     <span class="video-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A1 1 0 0 0 8 6.82z" fill="currentColor"/></svg></span>
+     <span class="vdur">{dur}</span>
+    </button>
+   </div>
+   <h3>{html.escape(nl if c['lang']=='nl' else en)}</h3>
+   <p>{html.escape(nnl if c['lang']=='nl' else nen)}</p>
+   <p class="small muted">{html.escape(ch)} · {html.escape(c['media_archive'] if yr=='archief' else yr)} · <a href="https://www.youtube.com/watch?v={vid}">YouTube</a></p>
+  </article>''' for vid, nl, en, ch, dur, yr, nnl, nen in GALLERY)
+    out.append(f"""<section id="{ids['media']}" class="tone-l2" aria-labelledby="h-media">
+ <div class="wrap">
+  <p class="eyebrow">{c['media_eyebrow']}</p>
+  <h2 id="h-media">{c['media_h2']}</h2>
+  <p class="lead">{html.escape(c['media_lead'])}</p>
+  <div class="cards vgrid">{gal}</div>
+ </div>
+</section>
+""")
     bcards = "".join(f'<article class="card">{icon(i)}<h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></article>' for i, h, p in c["biz_cards"])
     out.append(f"""<section id="{ids['biz']}" class="tone-d2" aria-labelledby="h-biz">
  <div class="wrap">
@@ -766,7 +809,7 @@ PRIVACY = {
         "sections": [
             ("Geen eigen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder."),
             ("Kaart", "De interactieve kaart laadt kaarttegels en luchtfoto's van PDOK, de kaartendienst van het Kadaster (Nederlandse overheid). Daarbij ziet PDOK, zoals elke webserver, het IP-adres van je browser. PDOK plaatst geen cookies."),
-            ("Video", "De video over De Glasfabriek staat op YouTube. Die wordt pas geladen als je naar de video scrollt (of op afspelen klikt), in de privacymodus van YouTube (youtube-nocookie.com), en speelt dan zonder geluid af. Vanaf dat moment verwerkt Google (YouTube) gegevens zoals je IP-adres en kan het gegevens op je apparaat opslaan, volgens het privacybeleid van Google. Scroll je niet tot de video, dan maakt de pagina geen verbinding met YouTube."),
+            ("Video", "De video's op deze site staan op YouTube en laden in de privacymodus (youtube-nocookie.com). De video over De Glasfabriek bij Wonen laadt als je ernaar scrollt (of op afspelen klikt) en speelt dan zonder geluid af; de video's onder Beelden laden pas als je op afspelen klikt. Vanaf dat moment verwerkt Google (YouTube) gegevens zoals je IP-adres en kan het gegevens op je apparaat opslaan, volgens het privacybeleid van Google. Scroll je niet tot die video en klik je nergens op afspelen, dan maakt de pagina geen verbinding met YouTube."),
             ("Spambeveiliging", "Het aanmeldformulier gebruikt Cloudflare Turnstile om robots tegen te houden. Turnstile wordt pas geladen als je het formulier gebruikt. Cloudflare verwerkt daarbij technische gegevens zoals je IP-adres en browserkenmerken, alleen om te controleren of je een mens bent. Turnstile plaatst geen advertentie- of trackingcookies."),
             ("Aanmelden voor updates", "Als je je aanmeldt, verwerken we je e-mailadres, je antwoord op 'ik ben' en 'interesse in', je taal en het moment van aanmelden en bevestigen. Grondslag: jouw toestemming. Je aanmelding is pas actief nadat je de bevestigingsmail hebt bevestigd (double opt-in)."),
             ("Waarvoor", "Alleen om je updates over Nieuw-Mathenesse te sturen, afgestemd op je interesse. We verkopen of delen je gegevens niet. In gesprekken met partners, bijvoorbeeld over de domeinnamen, noemen we hooguit geanonimiseerde totalen, zoals het aantal aanmeldingen."),
@@ -783,7 +826,7 @@ PRIVACY = {
         "sections": [
             ("No cookies of our own, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below."),
             ("Map", "The interactive map loads map tiles and aerial photos from PDOK, the map service of the Dutch Land Registry (Kadaster, Dutch government). Like any web server, PDOK sees your browser's IP address. PDOK sets no cookies."),
-            ("Video", "The video about De Glasfabriek is hosted on YouTube. It only loads when you scroll to the video (or click play), in YouTube's privacy-enhanced mode (youtube-nocookie.com), and then plays muted. From that moment Google (YouTube) processes data such as your IP address and may store data on your device, under Google's privacy policy. If you never scroll to the video, the page makes no connection to YouTube."),
+            ("Video", "The videos on this site are hosted on YouTube and load in privacy-enhanced mode (youtube-nocookie.com). The De Glasfabriek video in the residents section loads when you scroll to it (or click play) and plays muted; the videos under Videos only load when you press play. From that moment Google (YouTube) processes data such as your IP address and may store data on your device, under Google's privacy policy. If you never scroll to that video and press no play button, the page makes no connection to YouTube."),
             ("Spam protection", "The sign-up form uses Cloudflare Turnstile to keep robots out. Turnstile is only loaded once you use the form. Cloudflare processes technical data such as your IP address and browser characteristics, only to check that you are human. Turnstile sets no advertising or tracking cookies."),
             ("Signing up for updates", "When you sign up we process your email address, your answers to 'I am' and 'interested in', your language and the time of sign-up and confirmation. Legal basis: your consent. Your sign-up only becomes active after you confirm via the confirmation email (double opt-in)."),
             ("What for", "Only to send you updates about Nieuw-Mathenesse, matched to your interest. We do not sell or share your data. In conversations with partners, for example about the domain names, we mention anonymised totals at most, such as the number of subscribers."),

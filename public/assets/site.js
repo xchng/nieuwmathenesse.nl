@@ -51,6 +51,7 @@
     }
     btn.addEventListener('click', function () { userClicked = true; load(false); f && f.focus(); });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (box.getAttribute('data-auto') !== '1') return;  // gallery videos: click to play only
     if (!('IntersectionObserver' in window) || reduce) return;  // then: click to play only
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
