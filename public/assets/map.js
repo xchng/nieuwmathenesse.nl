@@ -110,10 +110,13 @@
   areaLayers.forEach(function (l) { if (l._nm.dashed) l.bringToFront(); });
 
   // ---- points
+  // points live in their own pane above the area polygons, so a highlighted
+  // (brought-to-front) area can never cover them
+  map.createPane('nm-points').style.zIndex = 450;
   var catById = {}; D.categories.forEach(function (c) { catById[c.id] = c; });
   D.points.forEach(function (p) {
     var c = catById[p.cat];
-    var m = L.circleMarker(p.ll, { radius: 8, color: '#fff', weight: 2, fillColor: c.color, fillOpacity: 1, dashArray: p.approx ? '3 3' : null });
+    var m = L.circleMarker(p.ll, { pane: 'nm-points', radius: 8, color: '#fff', weight: 2, fillColor: c.color, fillOpacity: 1, dashArray: p.approx ? '3 3' : null });
     m.bindTooltip(p[lang][0], { direction: 'top', offset: [0, -6], className: 'nm-tip' });
     m.on('click', function (e) { L.DomEvent.stopPropagation(e); showPoint(p, c); });
     m.on('keypress', function (e) { if (e.originalEvent.key === 'Enter') showPoint(p, c); });
