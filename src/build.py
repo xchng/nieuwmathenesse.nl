@@ -17,13 +17,18 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-03"  # bump when content changes
+YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203i"  # bump to bust browser cache for css/js
+ASSET_V = "20261203j"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
 
 LOGO = """<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="4" fill="#12202a"/><path d="M6 32V20l7-5v5l7-5v5l7-5v17z" fill="#7fb8a6"/><rect x="29" y="7" width="5" height="25" fill="#b9482a"/><path d="M4 33h32" stroke="#f4f0e7" stroke-width="2"/></svg>"""
+
+def _poster() -> str:
+    return SKYLINE.replace('class="skyline"', 'class="poster-sky" aria-hidden="true" focusable="false"').replace('role="img" aria-labelledby="sky-t"', '').replace('<title id="sky-t">{title}</title>', '').replace('id="g-water"', 'id="pg-water"').replace('url(#g-water)', 'url(#pg-water)').replace('id="g-glass"', 'id="pg-glass"').replace('url(#g-glass)', 'url(#pg-glass)')
+
 
 def icon(name: str) -> str:
     paths = {
@@ -255,6 +260,9 @@ CONTENT = {
         ],
         "res_eyebrow": "Voor (nieuwe) bewoners", "res_h2": "Wonen in Nieuw-Mathenesse",
         "res_lead": "Ga je hier wonen, of woon je er al naast? Dit is handig om te weten.",
+        "video": {"title": "Zo wordt ENTREE, de eerste fase van De Glasfabriek", "sub": "3D-animatie door YUCONVR",
+                  "play": "Video afspelen", "note": "Afspelen laadt de video van YouTube (privacy-modus, youtube-nocookie.com).",
+                  "credit": "3D-impressie van ENTREE in De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Bekijk op YouTube"},
         "res_cards": [
             ("home", "Woningen", "Koop en huur", "In de Glasbuurt minimaal 30% sociale huur (o.a. 137 woningen van Woonplus), verder vooral koop in het midden- en hogere segment, plus zo'n 80 seniorenwoningen. De Glasfabriek verkoopt nu KAFT. De Merwehaven krijgt woningen in alle prijsklassen."),
             ("car", "Parkeren", "Autoluw", "Sinds 1 mei 2026 is Schiedam-Nieuw-Mathenesse parkeersector F: €2,39 per uur, maandag tot en met zaterdag van 9.00 tot 23.00 uur. Nieuwe bewoners parkeren straks in buurtgarages, met laadpunten. Ook Rotterdam voert in de Merwehaven betaald parkeren in."),
@@ -377,6 +385,9 @@ CONTENT = {
         ],
         "res_eyebrow": "For (new) residents", "res_h2": "Living in Nieuw-Mathenesse",
         "res_lead": "Moving here, or already living next door? Good to know.",
+        "video": {"title": "What ENTREE, the first phase of De Glasfabriek, will look like", "sub": "3D animation by YUCONVR",
+                  "play": "Play video", "note": "Playing loads the video from YouTube (privacy-enhanced mode, youtube-nocookie.com).",
+                  "credit": "3D impression of ENTREE at De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Watch on YouTube"},
         "res_cards": [
             ("home", "Homes", "Buy and rent", "In the Glasbuurt at least 30% social rent (including 137 Woonplus homes), otherwise mostly owner-occupied homes in the middle and upper segments, plus about 80 senior homes. De Glasfabriek is currently selling KAFT. Merwehaven gets homes in all price ranges."),
             ("car", "Parking", "Low-traffic", "Since 1 May 2026 Schiedam's Nieuw-Mathenesse is parking sector F: €2.39 per hour, Monday to Saturday, 9:00 to 23:00. New residents will park in neighbourhood garages with EV charging. Rotterdam is also introducing paid parking in Merwehaven."),
@@ -636,6 +647,18 @@ def page(c: dict) -> str:
   <p class="eyebrow">{c['res_eyebrow']}</p>
   <h2 id="h-res">{c['res_h2']}</h2>
   <p class="lead">{c['res_lead']}</p>
+  <figure class="video">
+   <div class="video-frame" data-yt="{YT_ID}" data-title="{html.escape(c['video']['title'])}">
+    <button type="button" class="video-play" aria-label="{html.escape(c['video']['play'])}: {html.escape(c['video']['title'])}">
+     <span class="video-poster" aria-hidden="true">{_poster()}</span>
+     <span class="video-text"><strong>{html.escape(c['video']['title'])}</strong><span>{html.escape(c['video']['sub'])}</span></span>
+     <span class="video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+     <span class="video-note">{html.escape(c['video']['note'])}</span>
+    </button>
+    <noscript><a class="btn btn-dark" href="https://www.youtube.com/watch?v={YT_ID}">{html.escape(c['video']['yt'])}</a></noscript>
+   </div>
+   <figcaption class="small muted">{html.escape(c['video']['credit'])} <a href="https://www.youtube.com/watch?v={YT_ID}">{html.escape(c['video']['yt'])}</a></figcaption>
+  </figure>
   <div class="cards">{cards}</div>
   <div class="prices">
    <h3>{html.escape(c['price_h3'])}</h3>
@@ -741,8 +764,9 @@ PRIVACY = {
         "title": "Privacyverklaring | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is een onafhankelijk initiatief van RAW Footage (eenmanszaak), Franselaan 236c, 3028 AP Rotterdam, KvK 53329546. Wij zijn verantwoordelijk voor de verwerking van je gegevens. Vragen? Mail naar <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("Geen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart en de spambeveiliging hieronder."),
+            ("Geen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder."),
             ("Kaart", "De interactieve kaart laadt kaarttegels en luchtfoto's van PDOK, de kaartendienst van het Kadaster (Nederlandse overheid). Daarbij ziet PDOK, zoals elke webserver, het IP-adres van je browser. PDOK plaatst geen cookies."),
+            ("Video", "De video over De Glasfabriek staat op YouTube. Die wordt pas geladen als je zelf op afspelen klikt, en dan in de privacymodus (youtube-nocookie.com). Vanaf dat moment verwerkt Google (YouTube) gegevens zoals je IP-adres en kan het gegevens op je apparaat opslaan, volgens het privacybeleid van Google. Klik je niet, dan maakt de pagina geen verbinding met YouTube."),
             ("Spambeveiliging", "Het aanmeldformulier gebruikt Cloudflare Turnstile om robots tegen te houden. Turnstile wordt pas geladen als je het formulier gebruikt. Cloudflare verwerkt daarbij technische gegevens zoals je IP-adres en browserkenmerken, alleen om te controleren of je een mens bent. Turnstile plaatst geen advertentie- of trackingcookies."),
             ("Aanmelden voor updates", "Als je je aanmeldt, verwerken we je e-mailadres, je antwoord op 'ik ben' en 'interesse in', je taal en het moment van aanmelden en bevestigen. Grondslag: jouw toestemming. Je aanmelding is pas actief nadat je de bevestigingsmail hebt bevestigd (double opt-in)."),
             ("Waarvoor", "Alleen om je updates over Nieuw-Mathenesse te sturen, afgestemd op je interesse. We verkopen of delen je gegevens niet. In gesprekken met partners, bijvoorbeeld over de domeinnamen, noemen we hooguit geanonimiseerde totalen, zoals het aantal aanmeldingen."),
@@ -750,15 +774,16 @@ PRIVACY = {
             ("Hoe lang", "Zolang je aangemeld bent. Na afmelden verwijderen we je gegevens, met uitzondering van een afmeldregistratie zodat je niet opnieuw mail krijgt. Bevestig je niet, dan word je niet toegevoegd en sturen we je niets. De webserver bewaart technische logbestanden (waaronder IP-adressen) kort, voor beveiliging en het oplossen van storingen."),
             ("Jouw rechten", "Je kunt je altijd afmelden via de link onderaan elke mail. Je hebt recht op inzage, correctie, verwijdering, beperking en overdracht van je gegevens, en je kunt je toestemming intrekken. Mail daarvoor naar <a href=\"mailto:{email}\">{email}</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."),
         ],
-        "updated": "Laatst bijgewerkt: 2 december 2026.",
+        "updated": "Laatst bijgewerkt: 3 december 2026.",
         "back": "Terug naar de homepage",
     },
     "en": {
         "title": "Privacy statement | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is an independent initiative by RAW Footage (sole proprietorship), Franselaan 236c, 3028 AP Rotterdam, Netherlands, Chamber of Commerce 53329546. We are responsible for processing your data. Questions? Email <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("No cookies, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map and spam protection described below."),
+            ("No cookies, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below."),
             ("Map", "The interactive map loads map tiles and aerial photos from PDOK, the map service of the Dutch Land Registry (Kadaster, Dutch government). Like any web server, PDOK sees your browser's IP address. PDOK sets no cookies."),
+            ("Video", "The video about De Glasfabriek is hosted on YouTube. It only loads when you click play yourself, and then in privacy-enhanced mode (youtube-nocookie.com). From that moment Google (YouTube) processes data such as your IP address and may store data on your device, under Google's privacy policy. If you don't click, the page makes no connection to YouTube."),
             ("Spam protection", "The sign-up form uses Cloudflare Turnstile to keep robots out. Turnstile is only loaded once you use the form. Cloudflare processes technical data such as your IP address and browser characteristics, only to check that you are human. Turnstile sets no advertising or tracking cookies."),
             ("Signing up for updates", "When you sign up we process your email address, your answers to 'I am' and 'interested in', your language and the time of sign-up and confirmation. Legal basis: your consent. Your sign-up only becomes active after you confirm via the confirmation email (double opt-in)."),
             ("What for", "Only to send you updates about Nieuw-Mathenesse, matched to your interest. We do not sell or share your data. In conversations with partners, for example about the domain names, we mention anonymised totals at most, such as the number of subscribers."),
@@ -766,7 +791,7 @@ PRIVACY = {
             ("How long", "For as long as you are subscribed. After unsubscribing we delete your data, except for an unsubscribe record so you don't receive mail again. If you don't confirm, you are not added and we send you nothing. The web server keeps technical log files (including IP addresses) briefly, for security and troubleshooting."),
             ("Your rights", "You can unsubscribe at any time via the link at the bottom of every email. You have the right to access, correct, delete, restrict and port your data, and to withdraw your consent. Email <a href=\"mailto:{email}\">{email}</a>. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."),
         ],
-        "updated": "Last updated: 2 December 2026.",
+        "updated": "Last updated: 3 December 2026.",
         "back": "Back to the homepage",
     },
 }
