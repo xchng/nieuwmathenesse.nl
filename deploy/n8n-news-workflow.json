@@ -2,7 +2,7 @@
  "name": "nieuwmathenesse.nl weekly news -> approval -> news.json",
  "nodes": [
   {
-   "id": "87939e4e-4d31-4720-b40d-35af014a4b00",
+   "id": "c55b9049-d53c-4170-aeff-5f7e0936c690",
    "name": "Weekly (Mon 07:13)",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "id": "2d0fff6e-a545-417d-b3de-1c0fd32b4f8b",
+   "id": "6e285eaf-66f4-4ed2-802a-765d8ff6cc58",
    "name": "Window",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -40,7 +40,7 @@
    }
   },
   {
-   "id": "ed5ac78e-f2eb-4533-bb50-2c461b159406",
+   "id": "7773858c-fb21-495e-943b-ca42d569357b",
    "name": "Bekendmakingen",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -74,7 +74,7 @@
    }
   },
   {
-   "id": "b060eb2a-d73f-49a5-98a1-697470b47423",
+   "id": "34edc48b-6dac-46ea-898e-4b6f9126277d",
    "name": "Google News",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -116,7 +116,7 @@
    }
   },
   {
-   "id": "422a2964-6b75-471a-a59e-cc8c83224232",
+   "id": "bd1132d0-88b0-473b-a6ae-b64d88dadb6c",
    "name": "New items only",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -129,7 +129,7 @@
    }
   },
   {
-   "id": "264ecedc-de7c-49a2-ac56-f0ea15c814df",
+   "id": "e5f7671c-0f72-4967-9ff5-c5c28ac8feb7",
    "name": "Claude: select & summarise",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -166,7 +166,7 @@
    }
   },
   {
-   "id": "7527a53f-4060-4273-ad23-28aeb55908dc",
+   "id": "181d6267-5309-45f1-8bd9-8677b428f3ca",
    "name": "Pick items",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -179,7 +179,7 @@
    }
   },
   {
-   "id": "3516f7c4-8850-4f13-8247-e6204962f8a9",
+   "id": "85c97119-7636-491e-98d6-e3533613e978",
    "name": "Approve by email",
    "type": "n8n-nodes-base.emailSend",
    "typeVersion": 2.1,
@@ -189,7 +189,7 @@
    ],
    "parameters": {
     "operation": "sendAndWait",
-    "fromEmail": "CHANGE-ME@roffanova.nl",
+    "fromEmail": "nieuwmathenesse.nl <automation@roffanova.nl>",
     "toEmail": "matthijs@rawfootage.nl",
     "subject": "={{ 'nieuwmathenesse.nl: ' + $json.count + ' nieuwsbericht(en) ter goedkeuring' }}",
     "message": "={{ $json.html }}",
@@ -218,7 +218,7 @@
    }
   },
   {
-   "id": "f9b66f96-eb7b-4f93-aa6d-8d609641ebc1",
+   "id": "1e49e1fc-1c9b-428f-a440-fa9c63044896",
    "name": "Approved?",
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
@@ -236,7 +236,7 @@
      },
      "conditions": [
       {
-       "id": "f6946616-bc0f-4ff5-8879-053c23e42b54",
+       "id": "c7dc9314-d1d3-44d3-87a2-86253321b999",
        "leftValue": "={{ $json.data && $json.data.approved }}",
        "rightValue": true,
        "operator": {
@@ -252,7 +252,7 @@
    }
   },
   {
-   "id": "2b478f40-32ec-48a4-ae73-855c4cc25572",
+   "id": "5390da43-9187-4ca2-9aac-55a353a5b87f",
    "name": "GitHub: get news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -277,7 +277,7 @@
    }
   },
   {
-   "id": "88470758-a8fc-449c-bc3f-d0af63113440",
+   "id": "61863ffe-b504-4aaa-a344-e28ae03e29ce",
    "name": "Merge into news.json",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -290,7 +290,7 @@
    }
   },
   {
-   "id": "2158442e-cddc-4943-9f13-17d1fbe03a3f",
+   "id": "b0ba250e-9f9a-4fc1-acb0-f38b80f3d779",
    "name": "GitHub: commit news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
