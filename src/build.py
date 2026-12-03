@@ -35,6 +35,9 @@ GALLERY = [
 
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
+# Umami website id (stats.nieuwmathenesse.nl > Settings > Websites). Empty = no analytics tag
+# and the privacy page keeps saying "no analytics".
+UMAMI_ID = ""
 ASSET_V = "20261203q"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
@@ -574,6 +577,8 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
                        "containedInPlace": [{"@type": "City", "name": "Schiedam"}, {"@type": "City", "name": "Rotterdam"}]}},
         ],
     }
+    umami = (f'<script defer src="/u.js" data-website-id="{UMAMI_ID}" data-domains="nieuwmathenesse.nl" data-do-not-track="true"></script>\n'
+             if UMAMI_ID and not noindex else "")
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
     return f"""<!doctype html>
 <html lang="{c['lang']}">
@@ -616,7 +621,7 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <meta name="twitter:image:alt" content="{og_alt}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
-{extra}</head>
+{umami}{extra}</head>
 <body>
 """
 
@@ -899,7 +904,9 @@ PRIVACY = {
         "title": "Privacyverklaring | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is een onafhankelijk initiatief van RAW Footage (eenmanszaak), Franselaan 236c, 3028 AP Rotterdam, KvK 53329546. Wij zijn verantwoordelijk voor de verwerking van je gegevens. Vragen? Mail naar <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("Geen eigen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder."),
+            (("Geen cookies, alleen anonieme tellingen", "Deze site plaatst geen cookies en gebruikt geen advertentiepixels of social media-plugins. We tellen bezoeken met Umami, open-source statistieksoftware die op onze eigen server draait. Umami gebruikt geen cookies, bewaart geen IP-adressen en maakt geen profielen: we zien alleen totalen, zoals het aantal bezoeken, welke pagina's bekeken worden en via welke site bezoekers binnenkomen. Staat Do Not Track aan in je browser, dan tel je niet mee. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder.")
+             if UMAMI_ID else
+             ("Geen eigen cookies, geen tracking", "Deze site plaatst zelf geen cookies en gebruikt geen analytics, advertentiepixels of social media-plugins. Lettertypes en scripts komen van onze eigen server, met uitzondering van de kaart, de video en de spambeveiliging hieronder.")),
             ("Kaart", "De interactieve kaart laadt kaarttegels en luchtfoto's van PDOK, de kaartendienst van het Kadaster (Nederlandse overheid). Daarbij ziet PDOK, zoals elke webserver, het IP-adres van je browser. PDOK plaatst geen cookies."),
             ("Video", "De video's op deze site staan op YouTube en laden in de privacymodus (youtube-nocookie.com). De video over De Glasfabriek bij Wonen laadt als je ernaar scrollt (of op afspelen klikt) en speelt dan zonder geluid af; de video's onder Beelden laden pas als je op afspelen klikt. Vanaf dat moment verwerkt Google (YouTube) gegevens zoals je IP-adres en kan het gegevens op je apparaat opslaan, volgens het privacybeleid van Google. Scroll je niet tot die video en klik je nergens op afspelen, dan maakt de pagina geen verbinding met YouTube."),
             ("Spambeveiliging", "Het aanmeldformulier gebruikt Cloudflare Turnstile om robots tegen te houden. Turnstile wordt pas geladen als je het formulier gebruikt. Cloudflare verwerkt daarbij technische gegevens zoals je IP-adres en browserkenmerken, alleen om te controleren of je een mens bent. Turnstile plaatst geen advertentie- of trackingcookies."),
@@ -916,7 +923,9 @@ PRIVACY = {
         "title": "Privacy statement | Nieuw-Mathenesse",
         "intro": "nieuwmathenesse.nl is an independent initiative by RAW Footage (sole proprietorship), Franselaan 236c, 3028 AP Rotterdam, Netherlands, Chamber of Commerce 53329546. We are responsible for processing your data. Questions? Email <a href=\"mailto:{email}\">{email}</a>.",
         "sections": [
-            ("No cookies of our own, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below."),
+            (("No cookies, only anonymous counts", "This site sets no cookies and uses no ad pixels or social media plugins. We count visits with Umami, open-source analytics software running on our own server. Umami uses no cookies, stores no IP addresses and builds no profiles: we only see totals, such as the number of visits, which pages are viewed and which site visitors came from. If Do Not Track is on in your browser, you are not counted. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below.")
+             if UMAMI_ID else
+             ("No cookies of our own, no tracking", "This site sets no cookies of its own and uses no analytics, ad pixels or social media plugins. Fonts and scripts are served from our own server, except for the map, the video and spam protection described below.")),
             ("Map", "The interactive map loads map tiles and aerial photos from PDOK, the map service of the Dutch Land Registry (Kadaster, Dutch government). Like any web server, PDOK sees your browser's IP address. PDOK sets no cookies."),
             ("Video", "The videos on this site are hosted on YouTube and load in privacy-enhanced mode (youtube-nocookie.com). The De Glasfabriek video in the residents section loads when you scroll to it (or click play) and plays muted; the videos under Videos only load when you press play. From that moment Google (YouTube) processes data such as your IP address and may store data on your device, under Google's privacy policy. If you never scroll to that video and press no play button, the page makes no connection to YouTube."),
             ("Spam protection", "The sign-up form uses Cloudflare Turnstile to keep robots out. Turnstile is only loaded once you use the form. Cloudflare processes technical data such as your IP address and browser characteristics, only to check that you are human. Turnstile sets no advertising or tracking cookies."),

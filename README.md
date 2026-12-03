@@ -24,3 +24,13 @@ git -C /var/www/nieuwmathenesse.nl pull
 - One-time setup: `bash deploy/setup.sh` (waits for DNS, Let's Encrypt, nginx)
 - DNS (mijn.host panel): A `@` and `*` -> VPS on both domains, AAAA removed
 - Mail: info@ on the main domain is a free mijn.host domain forwarder to the RAW Footage inbox (MX h52.mijn.host)
+
+## Bezoekersstatistieken (Umami)
+
+Cookieless, self-hosted. Dashboard op https://stats.nieuwmathenesse.nl, tracker first-party via `/u.js` en `/api/send` (geproxied in `deploy/nginx.conf`, dus geen extra host in de CSP).
+
+1. DNS: A-record `stats.nieuwmathenesse.nl` -> 159.195.77.97.
+2. VPS: `git -C /var/www/nieuwmathenesse.nl pull && bash /var/www/nieuwmathenesse.nl/deploy/umami/setup.sh`
+3. Inloggen met admin / umami, wachtwoord direct wijzigen, website `nieuwmathenesse.nl` toevoegen.
+4. Website-id in `UMAMI_ID` in `src/build.py` zetten en builden: de tag en de privacytekst schakelen dan mee.
+5. Voor geïnteresseerde kopers: Share URL aanzetten bij de website (alleen-lezen dashboard).
