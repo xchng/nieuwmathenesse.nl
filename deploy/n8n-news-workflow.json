@@ -2,7 +2,7 @@
  "name": "nieuwmathenesse.nl weekly news -> approval -> news.json",
  "nodes": [
   {
-   "id": "c55b9049-d53c-4170-aeff-5f7e0936c690",
+   "id": "b3ec2043-81a5-4e83-a370-09488c857639",
    "name": "Weekly (Mon 07:13)",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "id": "6e285eaf-66f4-4ed2-802a-765d8ff6cc58",
+   "id": "c0aa4e3e-b744-4dc4-bb4d-002b230dec5b",
    "name": "Window",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -40,7 +40,7 @@
    }
   },
   {
-   "id": "7773858c-fb21-495e-943b-ca42d569357b",
+   "id": "cae0a971-0c49-480c-8785-ec673e1a3d17",
    "name": "Bekendmakingen",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -74,7 +74,7 @@
    }
   },
   {
-   "id": "34edc48b-6dac-46ea-898e-4b6f9126277d",
+   "id": "266f5c66-758d-4eae-b6fd-0d0c14e9a93c",
    "name": "Google News",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -116,7 +116,7 @@
    }
   },
   {
-   "id": "bd1132d0-88b0-473b-a6ae-b64d88dadb6c",
+   "id": "e0480f85-9f77-4ad8-8989-1893bbbed44e",
    "name": "New items only",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -129,7 +129,7 @@
    }
   },
   {
-   "id": "e5f7671c-0f72-4967-9ff5-c5c28ac8feb7",
+   "id": "edda9fe4-f12d-4de8-a889-bd0e48c71692",
    "name": "Claude: select & summarise",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -166,7 +166,7 @@
    }
   },
   {
-   "id": "181d6267-5309-45f1-8bd9-8677b428f3ca",
+   "id": "7edcaa24-4409-44b4-9c1e-64ef0bd89861",
    "name": "Pick items",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -179,7 +179,7 @@
    }
   },
   {
-   "id": "85c97119-7636-491e-98d6-e3533613e978",
+   "id": "b1ec7bc2-6a6b-4651-8a72-4a28971c01e6",
    "name": "Approve by email",
    "type": "n8n-nodes-base.emailSend",
    "typeVersion": 2.1,
@@ -218,7 +218,7 @@
    }
   },
   {
-   "id": "1e49e1fc-1c9b-428f-a440-fa9c63044896",
+   "id": "f8bd8146-11d7-41ae-a8d5-d44fe2867739",
    "name": "Approved?",
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
@@ -236,7 +236,7 @@
      },
      "conditions": [
       {
-       "id": "c7dc9314-d1d3-44d3-87a2-86253321b999",
+       "id": "cc33bef9-937d-4405-82ad-140ab8cac63b",
        "leftValue": "={{ $json.data && $json.data.approved }}",
        "rightValue": true,
        "operator": {
@@ -252,7 +252,7 @@
    }
   },
   {
-   "id": "5390da43-9187-4ca2-9aac-55a353a5b87f",
+   "id": "90a9d620-04e6-4dd8-add7-3a913bb67338",
    "name": "GitHub: get news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -274,10 +274,16 @@
      ]
     },
     "options": {}
+   },
+   "credentials": {
+    "githubApi": {
+     "id": "fiJQFLdldRwYW8dw",
+     "name": "GitHub nieuwmathenesse"
+    }
    }
   },
   {
-   "id": "61863ffe-b504-4aaa-a344-e28ae03e29ce",
+   "id": "1636b70e-28a6-499f-a2f3-34e8ec2d37fe",
    "name": "Merge into news.json",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -290,7 +296,7 @@
    }
   },
   {
-   "id": "b0ba250e-9f9a-4fc1-acb0-f38b80f3d779",
+   "id": "6ebfd91b-2d73-41ac-9ab3-efa01a0cfcf9",
    "name": "GitHub: commit news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -316,6 +322,12 @@
     "specifyBody": "json",
     "jsonBody": "={{ JSON.stringify($json.body) }}",
     "options": {}
+   },
+   "credentials": {
+    "githubApi": {
+     "id": "fiJQFLdldRwYW8dw",
+     "name": "GitHub nieuwmathenesse"
+    }
    }
   }
  ],
