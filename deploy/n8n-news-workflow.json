@@ -2,7 +2,7 @@
  "name": "nieuwmathenesse.nl weekly news -> approval -> news.json",
  "nodes": [
   {
-   "id": "b913f96d-861b-4256-a367-3a1c5fb5e8e7",
+   "id": "78ae9296-2fc6-4929-8675-877e6bcdca50",
    "name": "Weekly (Mon 07:13)",
    "type": "n8n-nodes-base.scheduleTrigger",
    "typeVersion": 1.2,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "id": "a385ec03-a464-4f01-b215-c16c18cbc96e",
+   "id": "ba137a83-2932-4717-a18a-b5ffe83d205f",
    "name": "Window",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -40,7 +40,7 @@
    }
   },
   {
-   "id": "37aeb6a8-6463-4d71-9460-83a94c77b0ab",
+   "id": "e1fd2eef-82c3-4c7d-a9a1-96c12ded8a71",
    "name": "Bekendmakingen",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -74,7 +74,7 @@
    }
   },
   {
-   "id": "731d5577-26a1-4326-939a-d4df67debd86",
+   "id": "d816e407-8ff2-4bd3-96a8-dba383ef6ef7",
    "name": "Google News",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -116,7 +116,7 @@
    }
   },
   {
-   "id": "1e2b4894-3091-424e-a8a6-00a1983141c3",
+   "id": "7ef8b765-0e60-4559-96db-68c1ba53d081",
    "name": "New items only",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -125,11 +125,11 @@
     0
    ],
    "parameters": {
-    "jsCode": "\n// Parse both feeds, drop items we've seen before, remember everything we saw.\nconst sd = $getWorkflowStaticData('global');\nsd.seen = sd.seen || {};\nconst dec = s => (s || '').replace(/<!\\[CDATA\\[|\\]\\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").trim();\nconst out = [];\nconst sru = String($('Bekendmakingen').first().json.data || '');\nfor (const rec of sru.split('<sru:record>').slice(1)) {\n  const g = tag => { const m = rec.match(new RegExp('<' + tag + '[^>]*>([\\\\s\\\\S]*?)</' + tag + '>')); return m ? dec(m[1]) : ''; };\n  const url = g('gzd:preferredUrl') || g('gzd:url');\n  if (!url) continue;\n  out.push({ origin: 'bekendmakingen', url, title: g('dcterms:title'), date: g('dcterms:available') || g('dcterms:modified'),\n             source: (g('dcterms:creator') ? 'Gemeenteblad ' + g('dcterms:creator') : 'Officiële bekendmakingen'),\n             type: g('dcterms:type'), abstract: g('dcterms:abstract').slice(0, 600) });\n}\nconst rss = String($('Google News').first().json.data || '');\nfor (const it of rss.split('<item>').slice(1)) {\n  const g = tag => { const m = it.match(new RegExp('<' + tag + '[^>]*>([\\\\s\\\\S]*?)</' + tag + '>')); return m ? dec(m[1]) : ''; };\n  const url = g('link'); if (!url) continue;\n  const src = g('source');\n  let title = g('title'); if (src && title.endsWith(' - ' + src)) title = title.slice(0, -(src.length + 3));\n  const d = new Date(g('pubDate'));\n  out.push({ origin: 'news', url, title, date: isNaN(d) ? '' : d.toISOString().slice(0, 10), source: src || 'Nieuws', type: 'nieuws', abstract: '' });\n}\nconst fresh = out.filter(x => !sd.seen[x.url] && !sd.seen['t:' + x.title.toLowerCase()]);\nfor (const x of out) { sd.seen[x.url] = x.date || true; sd.seen['t:' + x.title.toLowerCase()] = true; }\n// keep the memory small: forget entries older than ~1 year\nconst cutoff = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);\nfor (const k of Object.keys(sd.seen)) if (typeof sd.seen[k] === 'string' && sd.seen[k] < cutoff) delete sd.seen[k];\nsd.lastRun = $('Window').first().json.runAt;\nif (!fresh.length) return [];\nreturn [{ json: { candidates: fresh.slice(0, 40) } }];\n"
+    "jsCode": "\n// Parse both feeds, drop items we've seen before, remember everything we saw.\nconst sd = $getWorkflowStaticData('global');\nsd.seen = sd.seen || {};\nconst dec = s => (s || '').replace(/<!\\[CDATA\\[|\\]\\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").trim();\nconst out = [];\nconst sruRaw = $('Bekendmakingen').first().json;\nlet sruJson = null;\ntry { sruJson = typeof sruRaw.data === 'string' ? (sruRaw.data.trim().startsWith('{') ? JSON.parse(sruRaw.data) : null) : (sruRaw.data || (sruRaw.records ? sruRaw : null)); } catch (e) { sruJson = null; }\nconst pick$ = v => (v && typeof v === 'object') ? (v['$'] ?? '') : (v ?? '');\nif (sruJson) {\n  // the SRU endpoint answers JSON when asked by n8n\n  let recs = (((sruJson.searchRetrieveResponse || sruJson).records || {}).record) || [];\n  if (!Array.isArray(recs)) recs = [recs];\n  for (const r of recs) {\n    const gzd = ((r.recordData || {}).gzd) || {};\n    const meta = ((gzd.originalData || {}).meta) || {};\n    const k = meta.owmskern || {}, m = meta.owmsmantel || {}, en = gzd.enrichedData || {};\n    const url = pick$(en.preferredUrl) || pick$(en.url) || pick$((m.hasVersion || {}).resourceIdentifier) || '';\n    if (!url) continue;\n    const creator = pick$(k.creator);\n    out.push({ origin: 'bekendmakingen', url, title: String(pick$(k.title)), date: String(pick$(m.available) || pick$(k.modified)).slice(0, 10),\n               source: creator ? (/Staten|Kamer|Minister/.test(creator) ? creator : 'Gemeenteblad ' + creator) : 'Officiële bekendmakingen',\n               type: String(pick$(k.type)), abstract: String(pick$(m.abstract) || '').slice(0, 600) });\n  }\n} else {\n  const sru = String(sruRaw.data || '');\n  for (const rec of sru.split('<sru:record>').slice(1)) {\n    const g = tag => { const m = rec.match(new RegExp('<' + tag + '[^>]*>([\\\\s\\\\S]*?)</' + tag + '>')); return m ? dec(m[1]) : ''; };\n    const url = g('gzd:preferredUrl') || g('gzd:url');\n    if (!url) continue;\n    out.push({ origin: 'bekendmakingen', url, title: g('dcterms:title'), date: g('dcterms:available') || g('dcterms:modified'),\n               source: (g('dcterms:creator') ? 'Gemeenteblad ' + g('dcterms:creator') : 'Officiële bekendmakingen'),\n               type: g('dcterms:type'), abstract: g('dcterms:abstract').slice(0, 600) });\n  }\n}\nconst rss = String($('Google News').first().json.data || '');\nfor (const it of rss.split('<item>').slice(1)) {\n  const g = tag => { const m = it.match(new RegExp('<' + tag + '[^>]*>([\\\\s\\\\S]*?)</' + tag + '>')); return m ? dec(m[1]) : ''; };\n  const url = g('link'); if (!url) continue;\n  const src = g('source');\n  let title = g('title'); if (src && title.endsWith(' - ' + src)) title = title.slice(0, -(src.length + 3));\n  const d = new Date(g('pubDate'));\n  out.push({ origin: 'news', url, title, date: isNaN(d) ? '' : d.toISOString().slice(0, 10), source: src || 'Nieuws', type: 'nieuws', abstract: '' });\n}\nconst fresh = out.filter(x => !sd.seen[x.url] && !sd.seen['t:' + x.title.toLowerCase()]);\nfor (const x of out) { sd.seen[x.url] = x.date || true; sd.seen['t:' + x.title.toLowerCase()] = true; }\n// keep the memory small: forget entries older than ~1 year\nconst cutoff = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);\nfor (const k of Object.keys(sd.seen)) if (typeof sd.seen[k] === 'string' && sd.seen[k] < cutoff) delete sd.seen[k];\nsd.lastRun = $('Window').first().json.runAt;\nif (!fresh.length) return [];\nreturn [{ json: { candidates: fresh.slice(0, 40) } }];\n"
    }
   },
   {
-   "id": "bc08a635-856a-4184-9edb-911c25609ddc",
+   "id": "a07c6ced-4942-4f95-b9f3-3b35b72dd6f5",
    "name": "Claude: select & summarise",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -166,7 +166,7 @@
    }
   },
   {
-   "id": "2a628006-3955-4e2c-a45f-42cc522ba63b",
+   "id": "e34478d3-b1ad-49a8-a3bc-16e7ce46601e",
    "name": "Pick items",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -179,7 +179,7 @@
    }
   },
   {
-   "id": "c9820cff-1d61-488b-98c2-4aabd0d8b486",
+   "id": "19f970f0-e8e1-458d-9e11-61ae0919f0ca",
    "name": "Approve by email",
    "type": "n8n-nodes-base.emailSend",
    "typeVersion": 2.1,
@@ -218,7 +218,7 @@
    }
   },
   {
-   "id": "24cafb5f-47e2-40ab-94b4-c2012dabdfbb",
+   "id": "d8092174-86c1-435c-ad18-5090e70bda55",
    "name": "Approved?",
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
@@ -236,7 +236,7 @@
      },
      "conditions": [
       {
-       "id": "4cf28358-e6fa-4a5c-a039-2b36858a9ce7",
+       "id": "d94fe515-5122-4c2f-82f5-477969c2ec53",
        "leftValue": "={{ $json.data && $json.data.approved }}",
        "rightValue": true,
        "operator": {
@@ -252,7 +252,7 @@
    }
   },
   {
-   "id": "56e16f4b-b513-48a9-994d-d52a1390b911",
+   "id": "9fdf9c58-04c6-428a-8c1c-f7d9760134c2",
    "name": "GitHub: get news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -277,7 +277,7 @@
    }
   },
   {
-   "id": "fd22181e-9362-4e36-8bf8-811f796825e6",
+   "id": "e3ec2a03-4aea-4333-8d76-b6486f1ae338",
    "name": "Merge into news.json",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -290,7 +290,7 @@
    }
   },
   {
-   "id": "1952ca8a-b3e3-4f39-9022-3d94438255ef",
+   "id": "f6283bcb-5b61-473f-ab8f-6e2cd58a8396",
    "name": "GitHub: commit news.json",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
