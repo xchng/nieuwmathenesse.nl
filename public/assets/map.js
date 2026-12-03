@@ -95,7 +95,8 @@
   function styleArea(layer, on) {
     var a = layer._nm;
     layer.setStyle({ weight: on ? 4 : 2, fillOpacity: on ? 0.38 : (a.dashed ? 0.08 : 0.22) });
-    if (on) layer.bringToFront();
+    // no bringToFront here: the stacking order stays smallest-on-top (see below),
+    // otherwise a selected large area would cover the smaller ones inside it
   }
   var areaLayers = [];
   D.areas.forEach(function (a) {
@@ -106,8 +107,11 @@
     layer.addTo(map);
     areaLayers.push(layer);
   });
-  // keep the indicative Merwehaven outline on top so it stays clickable
-  areaLayers.forEach(function (l) { if (l._nm.dashed) l.bringToFront(); });
+  // stack areas by size, smallest on top, so every area (e.g. Merwehaven inside
+  // Rotterdam-Nieuw-Mathenesse) always stays clickable
+  function approxArea(l) { var b = l.getBounds(); return (b.getNorth() - b.getSouth()) * (b.getEast() - b.getWest()); }
+  areaLayers.slice().sort(function (x, y) { return approxArea(y) - approxArea(x); })
+    .forEach(function (l) { l.bringToFront(); });
 
   // ---- points
   // points live in their own pane above the area polygons, so a highlighted
