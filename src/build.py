@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +17,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261203a"  # bump to bust browser cache for css/js
+ASSET_V = "20261203b"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -427,10 +428,13 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <link rel="alternate" hreflang="nl" href="{alt_nl}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="alternate" hreflang="x-default" href="{alt_nl}">
-<meta name="theme-color" content="#12202a">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f0e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1923" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
@@ -573,7 +577,7 @@ def page(c: dict) -> str:
   <p class="eyebrow">{c['biz_eyebrow']}</p>
   <h2 id="h-biz">{c['biz_h2']}</h2>
   <p class="lead">{c['biz_lead']}</p>
-  <div class="cards cards-tight" style="color:var(--ink)">{bcards}</div>
+  <div class="cards cards-tight">{bcards}</div>
  </div>
 </section>
 """)
@@ -800,6 +804,12 @@ def llms_txt() -> str:
 
 
 def main() -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import tokens  # needs: pip install materialyoucolor
+        tokens.write(PUBLIC / "assets" / "tokens.css")
+    except ImportError:
+        print("note: materialyoucolor not installed, keeping the existing assets/tokens.css")
     write(PUBLIC / "index.html", page(CONTENT["nl"]))
     (PUBLIC / "en").mkdir(exist_ok=True)
     write(PUBLIC / "en" / "index.html", page(CONTENT["en"]))

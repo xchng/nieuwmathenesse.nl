@@ -5,7 +5,8 @@ Independent bilingual (NL/EN) info site about the new Glasbuurt / Nieuw-Mathenes
 
 - `public/` is the webroot (static, no build step on the server)
 - `src/build.py` generates `public/index.html`, `public/en/index.html`, `404.html`, sitemap etc. All copy lives in `CONTENT` there.
-- `public/assets/site.css` is hand-written, `site.js` only toggles the mobile menu
+- Colours: `src/tokens.py` generates `public/assets/tokens.css` (Material 3 style `--md-sys-color-*` tokens, light + dark scheme) from four seed colours with Google's Material Color Utilities (`pip install materialyoucolor`). Change a seed there and rebuild.
+- `public/assets/site.css` is hand-written and only uses the tokens; `site.js` only toggles the mobile menu
 - Fonts: Archivo variable (OFL), self-hosted woff2. Images: inline SVG; `og.webp` for social previews.
 - No cookies, no trackers, no third-party requests.
 
