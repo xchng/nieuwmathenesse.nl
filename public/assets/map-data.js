@@ -1,33 +1,39 @@
 /* Map data for nieuwmathenesse.nl
-   Area outlines: CBS Wijken en Buurten 2023 (via PDOK), simplified. Merwehaven outline is indicative.
+   Area outlines: Schiedam sub-areas traced from the municipality's area map (schiedam.nl) and checked against PDOK aerial photos; Rotterdam from CBS Wijken en Buurten 2023 (via PDOK). Merwehaven outline is indicative.
    Points: OpenStreetMap (Nominatim/Overpass) and PDOK Locatieserver, checked against PDOK aerial photos; transit lines from OSM route relations, Dec 2026. Edit texts here; no build step needed. */
 window.NM_MAP = {
   center: [51.9085, 4.4215],
   zoom: 15,
   areas: [
     {
-      id: "glas", color: "#2c6e5f",
-      coords: [[51.91467,4.40414],[51.91458,4.4058],[51.91448,4.40744],[51.9143,4.40883],[51.9142,4.4104],[51.91401,4.41188],[51.91391,4.41274],[51.91374,4.41255],[51.91342,4.41245],[51.91327,4.41224],[51.91314,4.41203],[51.91208,4.40916],[51.9121,4.40879],[51.91185,4.40809],[51.91129,4.40791],[51.91083,4.40643],[51.91112,4.40624],[51.91183,4.4055],[51.91332,4.40379],[51.91368,4.403],[51.91394,4.40179],[51.91424,4.40193],[51.91431,4.40234],[51.91457,4.40313],[51.91467,4.40345],[51.9147,4.40377]],
-      nl: { name: "Glasbuurt", city: "Schiedam", status: "In aanbouw",
-        facts: ["~1.300 woningen: 738 in Glasbuurt-West, 500 tot 580 in Glasbuurt-Oost", "Minimaal 30% sociale huur, o.a. 137 woningen van Woonplus", "Circa 80 seniorenwoningen met zorg", "Zo'n 31.000 m² voor bedrijven, horeca, cultuur en diensten", "Glaspark, autoluw, parkeren in buurtgarages", "Monumentale fabrieksgebouwen en silo's blijven; hotel bij de silo's in onderzoek"],
-        next: "ENTREE in aanbouw, KAFT in verkoop, GLOED in voorbereiding. Ontwikkelaar Glasbuurt-Oost wordt in 2027 gezocht.",
-        links: [["De Glasfabriek", "https://www.deglasfabriek.com/"], ["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]] },
-      en: { name: "Glasbuurt", city: "Schiedam", status: "Under construction",
-        facts: ["~1,300 homes: 738 in Glasbuurt-West, 500 to 580 in Glasbuurt-Oost", "At least 30% social rent, including 137 Woonplus homes", "About 80 senior homes with care", "About 31,000 m² for business, food and drink, culture and services", "Glaspark, low-traffic, parking in neighbourhood garages", "Listed factory buildings and silos stay; a hotel at the silos is being studied"],
-        next: "ENTREE under construction, KAFT on sale, GLOED in preparation. A developer for Glasbuurt-Oost will be selected in 2027.",
-        links: [["De Glasfabriek", "https://www.deglasfabriek.com/"], ["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]] }
+      id: "gw", color: "#2c6e5f",
+      coords: [[51.91347,4.40122],[51.91404,4.40275],[51.9141,4.40866],[51.91174,4.40866],[51.91166,4.40802],[51.91203,4.40789],[51.91183,4.40606],[51.91269,4.40496],[51.9126,4.40431]],
+      nl: {"name": "Glasbuurt-West", "city": "Schiedam", "status": "In aanbouw", "facts": ["738 woningen, waarvan 84 in ENTREE (appartementen, herenhuizen en gezinswoningen)", "Minimaal 30% sociale huur, o.a. 137 woningen van Woonplus", "Circa 23.000 m² voor bedrijven en horeca", "Monumentale gebouwen van de glasfabriek blijven staan; hotel bij de silo's in onderzoek", "Ontwikkeld als De Glasfabriek door Blauwhoed en Dudok"], "next": "ENTREE in aanbouw, KAFT in verkoop, GLOED in voorbereiding.", "links": [["De Glasfabriek", "https://www.deglasfabriek.com/"], ["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]},
+      en: {"name": "Glasbuurt-West", "city": "Schiedam", "status": "Under construction", "facts": ["738 homes, 84 of them in ENTREE (apartments, townhouses and family homes)", "At least 30% social rent, including 137 Woonplus homes", "About 23,000 m² for business and food and drink", "The listed glass factory buildings stay; a hotel at the silos is being studied", "Developed as De Glasfabriek by Blauwhoed and Dudok"], "next": "ENTREE under construction, KAFT on sale, GLOED in preparation.", "links": [["De Glasfabriek", "https://www.deglasfabriek.com/"], ["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]}
     },
     {
-      id: "sdam", color: "#b49a74",
-      coords: [[51.91205,4.40908],[51.91041,4.40954],[51.90985,4.41],[51.91027,4.41135],[51.90855,4.41274],[51.90768,4.41345],[51.90743,4.41337],[51.90688,4.41362],[51.90649,4.41406],[51.90535,4.41535],[51.90503,4.41568],[51.90242,4.41234],[51.90076,4.41371],[51.90011,4.41084],[51.89987,4.40976],[51.90165,4.40953],[51.90523,4.40879],[51.90578,4.4087],[51.90785,4.40846],[51.90918,4.40755],[51.91083,4.40643],[51.9112,4.40769],[51.91178,4.408],[51.9121,4.40879]],
-      nl: { name: "Distilleercluster & werkgebied", city: "Schiedam", status: "Blijft werkgebied",
-        facts: ["Zeven Schiedamse distilleerderijen", "Plannen voor rondleidingen, workshops, proeverijen en evenementen", "Werkgebieden Gusto en Nieuwe Maas worden gemoderniseerd en verduurzaamd"],
-        next: "Uitwerking in het Ruimtelijk Raamwerk fase 2, samen met bedrijven en bewoners.",
-        links: [["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]] },
-      en: { name: "Distillery cluster & work area", city: "Schiedam", status: "Remains a work area",
-        facts: ["Seven Schiedam distilleries", "Plans for tours, workshops, tastings and events", "Gusto and Nieuwe Maas work areas are being modernised and made more sustainable"],
-        next: "Worked out in Spatial Framework phase 2, together with businesses and residents.",
-        links: [["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]] }
+      id: "go", color: "#7fb8a6",
+      coords: [[51.91408,4.40888],[51.91398,4.41209],[51.91309,4.41201],[51.91263,4.41067],[51.91192,4.40913],[51.91175,4.40873]],
+      nl: {"name": "Glasbuurt-Oost", "city": "Schiedam", "status": "Planfase", "facts": ["500 tot 580 woningen, vooral appartementen", "Minimaal 30% sociale huur en 80 seniorenwoningen met zorg", "14.000 m² voor gemengde bedrijvigheid en voorzieningen", "Gemeente heeft voorkeursrecht op de grond (sinds 2025)"], "next": "In 2027 zoekt de gemeente een ontwikkelaar. Daarna worden omwonenden en ondernemers bij de planvorming betrokken.", "links": [["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]},
+      en: {"name": "Glasbuurt-Oost", "city": "Schiedam", "status": "Planning stage", "facts": ["500 to 580 homes, mainly apartments", "At least 30% social rent and 80 senior homes with care", "14,000 m² for mixed business use and amenities", "The municipality holds a pre-emption right on the land (since 2025)"], "next": "In 2027 the municipality looks for a developer. Local residents and businesses are then involved in the plans.", "links": [["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]}
+    },
+    {
+      id: "dc", color: "#cbb79a",
+      coords: [[51.9126,4.40431],[51.91269,4.40496],[51.91183,4.40606],[51.91203,4.40789],[51.91166,4.40802],[51.91175,4.40873],[51.91128,4.40896],[51.91005,4.40941],[51.9086,4.4104],[51.90674,4.41193],[51.90576,4.40854],[51.90719,4.40823],[51.90878,4.40747],[51.91,4.40668],[51.91107,4.40564],[51.91207,4.4046]],
+      nl: {"name": "Distilleercluster", "city": "Schiedam", "status": "Blijft werkgebied", "facts": ["Onderdeel van het Dutch Distillers District, langs de Buitenhaven, Lange Haven en Schie", "Zeven Schiedamse distillateurs zitten hier of aan de Buitenhaven, o.a. De Kuyper", "De Distillers Academy organiseert rondleidingen, workshops en proeverijen"], "next": "De gemeente wil het cluster behouden, de arrangementen uitbreiden en ruimte geven aan passende evenementen.", "links": [["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]},
+      en: {"name": "Distillery cluster", "city": "Schiedam", "status": "Remains a work area", "facts": ["Part of the Dutch Distillers District, along the Buitenhaven, Lange Haven and Schie", "Seven Schiedam distillers are based or produce here or on the Buitenhaven, including De Kuyper", "The Distillers Academy runs tours, workshops and tastings"], "next": "The municipality wants to keep the cluster, expand what is on offer and make room for suitable events.", "links": [["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]}
+    },
+    {
+      id: "gu", color: "#8aa0b0",
+      coords: [[51.90965,4.41005],[51.91019,4.41157],[51.90784,4.41339],[51.90714,4.41321],[51.90678,4.41193],[51.90794,4.41102]],
+      nl: {"name": "Gusto", "city": "Schiedam", "status": "Blijft werkgebied", "facts": ["Bedrijventerrein aan de Gustoweg, langs de Wilhelminahaven", "Wordt een modern, duurzaam bedrijventerrein: verdichten, verduurzamen en een mooiere openbare ruimte"], "next": "Uitwerking in het Ruimtelijk Raamwerk Nieuw-Mathenesse fase 2, opgesteld met omwonenden en ondernemers.", "links": [["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]},
+      en: {"name": "Gusto", "city": "Schiedam", "status": "Remains a work area", "facts": ["Business park on the Gustoweg, along the Wilhelminahaven", "Becoming a modern, sustainable business park: denser, greener and with better public space"], "next": "Worked out in Spatial Framework Nieuw-Mathenesse phase 2, drawn up with residents and businesses.", "links": [["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]}
+    },
+    {
+      id: "nm", color: "#9bb89a",
+      coords: [[51.9057,4.40865],[51.90671,4.41193],[51.90705,4.41321],[51.9055,4.41521],[51.90371,4.41289],[51.9028,4.41155],[51.90207,4.41058],[51.90176,4.40862]],
+      nl: {"name": "Nieuwe Maas", "city": "Schiedam", "status": "Blijft werkgebied", "facts": ["Bedrijventerrein aan de rivier, ten zuiden van het distilleercluster", "Wordt een modern, duurzaam bedrijventerrein: verdichten, verduurzamen en een mooiere openbare ruimte"], "next": "Uitwerking in het Ruimtelijk Raamwerk Nieuw-Mathenesse fase 2, opgesteld met omwonenden en ondernemers.", "links": [["Gemeente Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]},
+      en: {"name": "Nieuwe Maas", "city": "Schiedam", "status": "Remains a work area", "facts": ["Business park on the river, south of the distillery cluster", "Becoming a modern, sustainable business park: denser, greener and with better public space"], "next": "Worked out in Spatial Framework Nieuw-Mathenesse phase 2, drawn up with residents and businesses.", "links": [["Municipality of Schiedam", "https://www.schiedam.nl/a-tot-z/nieuw-mathenesse"]]}
     },
     {
       id: "rdam", color: "#b9482a",

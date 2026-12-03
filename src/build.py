@@ -16,7 +16,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261202h"  # bump to bust browser cache for css/js
+ASSET_V = "20261203a"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -159,12 +159,14 @@ CONTENT = {
         ],
         "map_title": "Schematische kaart van Nieuw-Mathenesse en omgeving",
         "map_desc": "Glasbuurt-West en Glasbuurt-Oost liggen tussen de Buitenhaven en de gemeentegrens, ten zuiden van de Rotterdamsedijk. Oostelijk ligt de Merwehaven in Rotterdam, noordoostelijk het Marconiplein.",
-        "map_caption": "Kaart en luchtfoto: Kadaster / PDOK. Buurtgrenzen: CBS 2023. De grens van de Merwehaven en sommige punten zijn bij benadering; officiële grenzen staan op de plankaarten.",
+        "map_caption": "Kaart en luchtfoto: Kadaster / PDOK. Deelgebieden Schiedam naar de gebiedskaart van de gemeente Schiedam, Rotterdam naar CBS 2023. Grenzen en sommige punten zijn bij benadering; officiële grenzen staan op de plankaarten.",
         "map_labels": {"centrum": "centrum", "west_sub": "oude glasfabriek", "oost_sub": "Van Deventer-driehoek", "biz": "Bedrijventerrein", "biz_sub": "o.a. distilleerderijen"},
         "legend": [
             ("#2c6e5f", "Glasbuurt-West", "Het terrein van de voormalige glasfabriek en het oude VROM-terrein, tussen Buitenhavenweg en Nieuw-Mathenesserstraat. Hier bouwt De Glasfabriek (Blauwhoed en Dudok)."),
             ("#7fb8a6", "Glasbuurt-Oost", "Tussen Nieuw-Mathenesserstraat, Van Deventerstraat en de Rotterdamsedijk. 500 tot 580 woningen, waaronder 80 seniorenwoningen met zorg. De gemeente zoekt in 2027 een ontwikkelaar."),
-            ("#cbb79a", "Distilleercluster & werkgebied", "Zeven distilleerderijen, plus de werkgebieden Gusto en Nieuwe Maas die worden gemoderniseerd en verduurzaamd."),
+            ("#cbb79a", "Distilleercluster", "Zeven distilleerderijen langs de Schie en Buitenhaven, onderdeel van het Dutch Distillers District. Blijft werkgebied."),
+            ("#8aa0b0", "Gusto", "Bedrijventerrein aan de Gustoweg. Blijft werkgebied en wordt gemoderniseerd en verduurzaamd."),
+            ("#9bb89a", "Nieuwe Maas", "Bedrijventerrein aan de rivier. Blijft werkgebied en wordt gemoderniseerd en verduurzaamd."),
             ("#b9482a", "Merwehaven (Rotterdam-Nieuw-Mathenesse)", "Eerste deel van M4H dat een woonwijk wordt: zo'n 2.500 woningen in alle prijsklassen, 30.000 m² voor kleine bedrijven, een school, huisarts, park en supermarkt."),
         ],
         "plan_eyebrow": "Planning", "plan_h2": "Van glasfabriek tot stadswijk",
@@ -279,12 +281,14 @@ CONTENT = {
         ],
         "map_title": "Schematic map of Nieuw-Mathenesse and surroundings",
         "map_desc": "Glasbuurt-West and Glasbuurt-Oost lie between the Buitenhaven and the municipal border, south of the Rotterdamsedijk. To the east is Merwehaven in Rotterdam, to the north-east Marconiplein.",
-        "map_caption": "Map and aerial photo: Kadaster / PDOK. Neighbourhood boundaries: CBS 2023. The Merwehaven boundary and some points are approximate; official boundaries are on the zoning maps.",
+        "map_caption": "Map and aerial photo: Kadaster / PDOK. Schiedam sub-areas after the Municipality of Schiedam's area map, Rotterdam after CBS 2023. Boundaries and some points are approximate; official boundaries are on the zoning maps.",
         "map_labels": {"centrum": "city centre", "west_sub": "former glass factory", "oost_sub": "Van Deventer triangle", "biz": "Industrial estate", "biz_sub": "incl. distilleries"},
         "legend": [
             ("#2c6e5f", "Glasbuurt-West", "The former glass factory site and the old VROM site, between Buitenhavenweg and Nieuw-Mathenesserstraat. Developed as De Glasfabriek by Blauwhoed and Dudok."),
             ("#7fb8a6", "Glasbuurt-Oost", "Between Nieuw-Mathenesserstraat, Van Deventerstraat and the Rotterdamsedijk. 500 to 580 homes, including 80 senior homes with care. The municipality plans to find a developer in 2027."),
-            ("#cbb79a", "Distillery cluster & work area", "Seven distilleries, plus the Gusto and Nieuwe Maas work areas, which are being modernised and made more sustainable."),
+            ("#cbb79a", "Distillery cluster", "Seven distilleries along the Schie and Buitenhaven, part of the Dutch Distillers District. Remains a work area."),
+            ("#8aa0b0", "Gusto", "Business park on the Gustoweg. Remains a work area and is being modernised and made more sustainable."),
+            ("#9bb89a", "Nieuwe Maas", "Business park on the river. Remains a work area and is being modernised and made more sustainable."),
             ("#b9482a", "Merwehaven (Rotterdam-Nieuw-Mathenesse)", "The first part of M4H to become a residential area: around 2,500 homes in all price ranges, 30,000 m² for small businesses, a school, GP practice, park and supermarket."),
         ],
         "plan_eyebrow": "Timeline", "plan_h2": "From glass factory to city district",
