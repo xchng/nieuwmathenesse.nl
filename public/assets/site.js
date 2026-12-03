@@ -49,6 +49,29 @@
         }, 500);
       });
     }
+    var modal = document.querySelector('dialog.vmodal');
+    if (box.getAttribute('data-auto') !== '1' && modal && modal.showModal) {
+      // gallery videos open large in a modal; closing it removes the player (stops playback)
+      btn.addEventListener('click', function () {
+        var id = box.getAttribute('data-yt'), frame = modal.querySelector('.vmodal-frame');
+        var v = document.createElement('iframe');
+        v.src = ORIGIN + '/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+        v.title = box.getAttribute('data-title') || 'Video';
+        v.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        v.allowFullscreen = true; v.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.innerHTML = ''; frame.appendChild(v);
+        modal.querySelector('.vmodal-title').textContent = box.getAttribute('data-title') || '';
+        modal._opener = btn;
+        modal.showModal();
+        v.addEventListener('load', function () {
+          var n = 0, tm = setInterval(function () {
+            try { ['captions', 'cc'].forEach(function (m) { v.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: [m] }), ORIGIN); }); } catch (e) {}
+            if (++n > 12) clearInterval(tm);
+          }, 500);
+        });
+      });
+      return;
+    }
     btn.addEventListener('click', function () { userClicked = true; load(false); f && f.focus(); });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (box.getAttribute('data-auto') !== '1') return;  // gallery videos: click to play only
@@ -98,5 +121,17 @@
     old.forEach(function (li) { li.hidden = open; });
     b.setAttribute('aria-expanded', open ? 'false' : 'true');
     b.textContent = open ? b.getAttribute('data-more') : b.getAttribute('data-less');
+  });
+})();
+
+// Video modal: close button, click on the backdrop, Esc (native); clean up on close
+(function () {
+  var m = document.querySelector('dialog.vmodal');
+  if (!m) return;
+  m.querySelector('.vmodal-close').addEventListener('click', function () { m.close(); });
+  m.addEventListener('click', function (e) { if (e.target === m) m.close(); });
+  m.addEventListener('close', function () {
+    m.querySelector('.vmodal-frame').innerHTML = '';
+    if (m._opener) m._opener.focus();
   });
 })();

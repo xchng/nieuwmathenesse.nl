@@ -35,7 +35,7 @@ GALLERY = [
 
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203o"  # bump to bust browser cache for css/js
+ASSET_V = "20261203p"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -301,7 +301,7 @@ CONTENT = {
         "res_lead": "Ga je hier wonen, of woon je er al naast? Dit is handig om te weten.",
         "media_eyebrow": "Beelden", "media_h2": "Nieuw-Mathenesse in beeld",
         "media_lead": "Video's van de gemeente, lokale media en archieven. Ze laden pas als je op afspelen klikt.",
-        "media_play": "Afspelen", "media_archive": "archief",
+        "media_play": "Afspelen", "media_archive": "archief", "media_close": "Video sluiten",
         "video": {"title": "Zo wordt ENTREE, de eerste fase van De Glasfabriek", "sub": "3D-animatie door YUCONVR",
                   "play": "Video afspelen", "note": "Video via YouTube (privacy-modus, youtube-nocookie.com). Start zonder geluid zodra je erbij bent.",
                   "credit": "3D-impressie van ENTREE in De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Bekijk op YouTube"},
@@ -432,7 +432,7 @@ CONTENT = {
         "res_lead": "Moving here, or already living next door? Good to know.",
         "media_eyebrow": "Videos", "media_h2": "Nieuw-Mathenesse on video",
         "media_lead": "Videos from the municipality, local media and archives, mostly in Dutch. They only load when you press play.",
-        "media_play": "Play", "media_archive": "archive",
+        "media_play": "Play", "media_archive": "archive", "media_close": "Close video",
         "video": {"title": "What ENTREE, the first phase of De Glasfabriek, will look like", "sub": "3D animation by YUCONVR",
                   "play": "Play video", "note": "Video via YouTube (privacy-enhanced mode, youtube-nocookie.com). Starts muted when you scroll to it.",
                   "credit": "3D impression of ENTREE at De Glasfabriek, Schiedam. Video: YUCONVR Visual Solutions.", "yt": "Watch on YouTube"},
@@ -837,6 +837,12 @@ def page(c: dict) -> str:
  </div>
 </section>
 </main>
+<dialog class="vmodal" aria-label="Video">
+ <div class="vmodal-box">
+  <div class="vmodal-head"><p class="vmodal-title"></p><button type="button" class="vmodal-close" aria-label="{html.escape(c['media_close'])}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+  <div class="vmodal-frame"></div>
+ </div>
+</dialog>
 """)
     out.append(footer(c))
     return "".join(out)

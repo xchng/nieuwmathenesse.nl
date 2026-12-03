@@ -414,3 +414,16 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
 .news p:last-child { margin: 0; }
 .news-more { margin-top: 1.25rem; cursor: pointer; background: none; font: inherit; font-weight: 700; }
 .news p:not(.small) { font-size: .97rem; }
+
+/* video modal */
+.vmodal { padding: 0; border: 0; background: transparent; width: min(92vw, 72rem); max-width: none; max-height: none; color: var(--nm-on-dark); }
+.vmodal::backdrop { background: rgba(6, 14, 20, .82); backdrop-filter: blur(4px); }
+.vmodal-box { background: var(--nm-dark); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.vmodal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .8rem .7rem 1.2rem; }
+.vmodal-title { margin: 0; font-weight: 700; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vmodal-close { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.vmodal-close svg { width: 1.2rem !important; height: 1.2rem !important; }
+.vmodal-close:hover { background: rgba(255,255,255,.1); }
+.vmodal-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.vmodal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 560px) { .vmodal { width: 100vw; } .vmodal-box { border-radius: 0; } }
