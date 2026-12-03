@@ -387,7 +387,6 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
 .video-note { position: absolute; left: 0; right: 0; bottom: .6rem; text-align: center; font-size: .72rem; color: var(--nm-on-dark-3); padding: 0 1rem; }
 .video figcaption { margin-top: .6rem; }
 @media (max-width: 560px) { .video-note { display: none; } }
-.video { max-width: 60rem; }
 @media (max-width: 560px) {
   .video-text strong { font-size: 1rem; max-width: 16ch; }
   .video-text span { font-size: .78rem; }

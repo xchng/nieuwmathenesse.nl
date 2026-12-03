@@ -19,7 +19,7 @@ EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-03"  # bump when content changes
 YT_ID = "xnz6cH5Pn8M"  # Glasfabriek Schiedam Entree Animatie, YUCONVR Visual Solutions
 OG_V = "20261203c"  # bump when the og images change, so share caches refetch
-ASSET_V = "20261203j"  # bump to bust browser cache for css/js
+ASSET_V = "20261203k"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
