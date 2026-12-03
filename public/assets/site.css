@@ -362,3 +362,10 @@ html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(-
   .nav .lang a { font-size: inherit; padding: .22rem .5rem; border-bottom: 0; border-radius: 0; }
 }
 @media (max-width: 480px) { .nav .lang a { padding: .2rem .42rem; } }
+
+/* header controls share one height: language switch, theme toggle, menu */
+:root { --hdr-ctl: 2.2rem; }
+.lang { height: var(--hdr-ctl); align-items: stretch; box-sizing: border-box; }
+.lang a, .lang span, .nav .lang a { display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+.theme-btn, .menu-btn { width: var(--hdr-ctl); height: var(--hdr-ctl); box-sizing: border-box; }
+@media (max-width: 480px) { :root { --hdr-ctl: 2.1rem; } }
