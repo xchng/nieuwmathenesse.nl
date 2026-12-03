@@ -10,14 +10,14 @@
 <link rel="alternate" hreflang="nl" href="https://nieuwmathenesse.nl/">
 <link rel="alternate" hreflang="en" href="https://nieuwmathenesse.nl/en/">
 <link rel="alternate" hreflang="x-default" href="https://nieuwmathenesse.nl/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f0e7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1923" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f0e7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css?v=20261203c">
-<link rel="stylesheet" href="/assets/site.css?v=20261203c">
+<script src="/assets/theme.js?v=20261203d"></script>
+<link rel="stylesheet" href="/assets/tokens.css?v=20261203d">
+<link rel="stylesheet" href="/assets/site.css?v=20261203d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nieuw-Mathenesse">
 <meta property="og:locale" content="en_GB">
@@ -30,12 +30,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nieuwmathenesse.nl/#website","url":"https://nieuwmathenesse.nl/","name":"Nieuw-Mathenesse","inLanguage":["nl","en"],"publisher":{"@id":"https://nieuwmathenesse.nl/#org"}},{"@type":"Organization","@id":"https://nieuwmathenesse.nl/#org","name":"RAW Footage","url":"https://rawfootage.nl","email":"info@nieuwmathenesse.nl","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}},{"@type":"WebPage","url":"https://nieuwmathenesse.nl/en/","name":"Nieuw-Mathenesse | Glasbuurt & Merwehaven: living, working and plans","description":"Independent information about the new neighbourhood in Nieuw-Mathenesse (Glasbuurt, Schiedam) and neighbouring Merwehaven (M4H, Rotterdam): housing, timeline, parking, municipality and business.","inLanguage":"en","dateModified":"2026-12-02","isPartOf":{"@id":"https://nieuwmathenesse.nl/#website"},"about":{"@type":"Place","name":"Nieuw-Mathenesse","geo":{"@type":"GeoCoordinates","latitude":51.9135,"longitude":4.4115},"containedInPlace":[{"@type":"City","name":"Schiedam"},{"@type":"City","name":"Rotterdam"}]}}]}</script>
-<script src="/assets/site.js?v=20261203c" defer></script>
-<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v=20261203c">
-<script src="/assets/leaflet/leaflet.js?v=20261203c" defer></script>
-<script src="/assets/map-data.js?v=20261203c" defer></script>
-<script src="/assets/map.js?v=20261203c" defer></script>
-<script src="/assets/signup.js?v=20261203c" defer></script>
+<script src="/assets/site.js?v=20261203d" defer></script>
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css?v=20261203d">
+<script src="/assets/leaflet/leaflet.js?v=20261203d" defer></script>
+<script src="/assets/map-data.js?v=20261203d" defer></script>
+<script src="/assets/map.js?v=20261203d" defer></script>
+<script src="/assets/signup.js?v=20261203d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
   <nav class="nav" aria-label="Main menu">
    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
    <ul id="menu"><li><a href="#area">The area</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#residents">Residents</a></li><li><a href="#business">Business</a></li><li><a href="#municipality">Municipality</a></li><li><a href="#contact">Contact</a></li></ul>
-   <span class="lang"><span aria-current="true" lang="en">EN</span><a href="/" hreflang="nl" lang="nl">NL</a></span>
+   <span class="lang"><span aria-current="true" lang="en">EN</span><a href="/" hreflang="nl" lang="nl">NL</a></span><button class="theme-btn" type="button" hidden aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </nav>
  </div>
 </header>
@@ -101,7 +101,7 @@
  <span class="hero-note">Illustration, not the actual site</span>
 </section>
 <div class="stats"><div class="wrap"><ul><li><strong>~3,800</strong><span>new homes across Nieuw-Mathenesse</span></li><li><strong>~1,300</strong><span>in the Glasbuurt, Schiedam</span></li><li><strong>~2,500</strong><span>in Merwehaven, Rotterdam</span></li><li><strong>7</strong><span>Schiedam distilleries in the area</span></li><li><strong>2035</strong><span>target vision for the Glasbuurt</span></li></ul></div></div>
-<section id="area" aria-labelledby="h-area">
+<section id="area" class="tone-l1" aria-labelledby="h-area">
  <div class="wrap">
   <div class="grid-2">
    <div>
@@ -168,7 +168,7 @@
   </figure>
  </div>
 </section>
-<section id="timeline" class="section-alt" aria-labelledby="h-plan">
+<section id="timeline" class="tone-l2" aria-labelledby="h-plan">
  <div class="wrap">
   <p class="eyebrow">Timeline</p>
   <h2 id="h-plan">From glass factory to city district</h2>
@@ -176,7 +176,7 @@
   <ol class="timeline"><li class=""><time>2017</time><p>The glass factory closes after more than a hundred years, freeing up a large site in the middle of the city.</p></li><li class=""><time>2021</time><p>Schiedam and the Province of South Holland sign a live-work agreement: at least 1,000 homes, 30% social housing and 40% mid-market. In September the council adopts the Spatial Framework Nieuw-Mathenesse phase 1.</p></li><li class=""><time>January 2022</time><p>Blauwhoed and Dudok Real Estate sign the agreement for De Glasfabriek with the municipality.</p></li><li class=""><time>June 2024</time><p>Sales start for ENTREE, the first phase of De Glasfabriek (84 homes). Now sold out.</p></li><li class=""><time>June 2024</time><p>Zoning plan Glasbuurt-West adopted: 738 homes, about 23,000 m² for mixed business use, a hotel and amenities.</p></li><li class=""><time>November 2024</time><p>Rotterdam adopts the Merwe-Vierhavens zoning plan, allowing up to roughly 2,760 homes in Merwehaven.</p></li><li class=""><time>December 2024</time><p>Zoning plan Glasbuurt-Oost adopted. Corrective decision for Glasbuurt-West.</p></li><li class=""><time>2025</time><p>Municipal pre-emption right on Glasbuurt-Oost, so the municipality keeps control over the redevelopment.</p></li><li class=""><time>January 2026</time><p>Housing association Woonplus signs for 137 social rental homes in De Glasfabriek.</p></li><li class=""><time>April 2026</time><p>Businesses can apply for the sector F visitor scheme.</p></li><li class=""><time>May 2026</time><p>Paid parking in Nieuw-Mathenesse (sector F). Construction of the Scheepsloods starts. Decision on underground waste containers in the Glasbuurt.</p></li><li class=""><time>2026</time><p>ENTREE is under construction, KAFT (including the Loodshuizen) is on sale and the next phase, GLOED, is being prepared.</p></li><li class="future"><time>2027</time><p>Schiedam selects a developer for Glasbuurt-Oost. According to sales information, the first ENTREE homes are completed in summer.</p></li><li class="future"><time>2035</time><p>The vision in the framework: an enterprising, urban district connected to its history, with the Glasbuurt largely complete.</p></li></ol>
  </div>
 </section>
-<section id="residents" aria-labelledby="h-res">
+<section id="residents" class="tone-l1" aria-labelledby="h-res">
  <div class="wrap">
   <p class="eyebrow">For (new) residents</p>
   <h2 id="h-res">Living in Nieuw-Mathenesse</h2>
@@ -194,7 +194,7 @@
   </div>
  </div>
 </section>
-<section id="business" class="section-dark" aria-labelledby="h-biz">
+<section id="business" class="tone-d2" aria-labelledby="h-biz">
  <div class="wrap">
   <p class="eyebrow">For businesses</p>
   <h2 id="h-biz">Working in Nieuw-Mathenesse</h2>
@@ -202,7 +202,7 @@
   <div class="cards cards-tight"><article class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M9 20v-6h6v6"/></svg><h3>Ground-floor space</h3><p>About 31,000 m² in the Glasbuurt is set aside for business, food and drink, culture and services, and about 30,000 m² in Merwehaven for small businesses. De Glasfabriek is looking for makers and creatives for workshops and pop-ups.</p></article><article class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 16v-3l2-5h14l2 5v3zM5 13h14"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><h3>Business parking</h3><p>Companies registered at a Nieuw-Mathenesse address get permits based on headcount. Their visitors park through the free visitor scheme at €1.14 per hour.</p></article><article class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20V10l5 3V10l5 3V10l5 3V4h3v16z"/></svg><h3>Makers District</h3><p>On the Rotterdam side, M4H is growing into a hub for manufacturing and innovation. Relevant for suppliers and creative businesses.</p></article><article class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/></svg><h3>Advertise or partner?</h3><p>Running a business in or near the Glasbuurt and want to reach new residents? Get in touch.</p></article></div>
  </div>
 </section>
-<section id="municipality" class="section-alt" aria-labelledby="h-gov">
+<section id="municipality" class="tone-l2" aria-labelledby="h-gov">
  <div class="wrap">
   <p class="eyebrow">Municipality & sources</p>
   <h2 id="h-gov">Official information</h2>
@@ -226,7 +226,7 @@
   </div>
  </div>
 </section>
-<section id="updates" class="signup section-alt" aria-labelledby="h-signup">
+<section id="updates" class="signup tone-d1" aria-labelledby="h-signup">
  <div class="wrap grid-2">
   <div>
    <p class="eyebrow">Stay informed</p>
@@ -250,7 +250,7 @@
   </form>
  </div>
 </section>
-<section id="contact" aria-labelledby="h-contact">
+<section id="contact" class="tone-l1" aria-labelledby="h-contact">
  <div class="wrap">
   <p class="eyebrow">Contact</p>
   <h2 id="h-contact">Get in touch</h2>

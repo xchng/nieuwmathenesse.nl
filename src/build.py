@@ -17,7 +17,7 @@ PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
 UPDATED_ISO = "2026-12-02"  # bump when content changes
-ASSET_V = "20261203c"  # bump to bust browser cache for css/js
+ASSET_V = "20261203d"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -428,12 +428,12 @@ def head(c: dict, canonical: str, alt_nl: str, alt_en: str, title: str | None = 
 <link rel="alternate" hreflang="nl" href="{alt_nl}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="alternate" hreflang="x-default" href="{alt_nl}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f0e7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1923" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f0e7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js?v={ASSET_V}"></script>
 <link rel="stylesheet" href="/assets/tokens.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <meta property="og:type" content="website">
@@ -465,7 +465,7 @@ def header(c: dict, lang_href_this: str, lang_href_other: str) -> str:
   <nav class="nav" aria-label="{c['nav_label']}">
    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{c['menu']}</button>
    <ul id="menu">{nav}</ul>
-   <span class="lang"><span aria-current="true" lang="{c['lang']}">{c['this_label']}</span><a href="{lang_href_other}" hreflang="{other_lang}" lang="{other_lang}">{c['other_label']}</a></span>
+   <span class="lang"><span aria-current="true" lang="{c['lang']}">{c['this_label']}</span><a href="{lang_href_other}" hreflang="{other_lang}" lang="{other_lang}">{c['other_label']}</a></span><button class="theme-btn" type="button" hidden aria-pressed="false" aria-label="{'Donkere modus' if c['lang']=='nl' else 'Dark mode'}" title="{'Donkere modus' if c['lang']=='nl' else 'Dark mode'}"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </nav>
  </div>
 </header>
@@ -520,7 +520,7 @@ def page(c: dict) -> str:
                      for col, n, t in c["legend"])
     ml = {k: html.escape(v) for k, v in c["map_labels"].items()}
     area_p = "".join(f"<p>{p}</p>" for p in c["area_p"])
-    out.append(f"""<section id="{ids['area']}" aria-labelledby="h-area">
+    out.append(f"""<section id="{ids['area']}" class="tone-l1" aria-labelledby="h-area">
  <div class="wrap">
   <div class="grid-2">
    <div>
@@ -539,7 +539,7 @@ def page(c: dict) -> str:
 """)
 
     tl = "".join(f'<li class="{"future" if fut else ""}"><time>{html.escape(d)}</time><p>{html.escape(t)}</p></li>' for d, t, fut in c["timeline"])
-    out.append(f"""<section id="{ids['plan']}" class="section-alt" aria-labelledby="h-plan">
+    out.append(f"""<section id="{ids['plan']}" class="tone-l2" aria-labelledby="h-plan">
  <div class="wrap">
   <p class="eyebrow">{c['plan_eyebrow']}</p>
   <h2 id="h-plan">{c['plan_h2']}</h2>
@@ -551,7 +551,7 @@ def page(c: dict) -> str:
 
     cards = "".join(f'<article class="card">{icon(i)}<span class="tag">{html.escape(tag)}</span><h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></article>'
                     for i, h, tag, p in c["res_cards"])
-    out.append(f"""<section id="{ids['res']}" aria-labelledby="h-res">
+    out.append(f"""<section id="{ids['res']}" class="tone-l1" aria-labelledby="h-res">
  <div class="wrap">
   <p class="eyebrow">{c['res_eyebrow']}</p>
   <h2 id="h-res">{c['res_h2']}</h2>
@@ -572,7 +572,7 @@ def page(c: dict) -> str:
 """)
 
     bcards = "".join(f'<article class="card">{icon(i)}<h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></article>' for i, h, p in c["biz_cards"])
-    out.append(f"""<section id="{ids['biz']}" class="section-dark" aria-labelledby="h-biz">
+    out.append(f"""<section id="{ids['biz']}" class="tone-d2" aria-labelledby="h-biz">
  <div class="wrap">
   <p class="eyebrow">{c['biz_eyebrow']}</p>
   <h2 id="h-biz">{c['biz_h2']}</h2>
@@ -583,7 +583,7 @@ def page(c: dict) -> str:
 """)
 
     links = "".join(f'<li><a href="{u}" rel="noopener"><span>{html.escape(t)}<small>{html.escape(s)}</small></span></a></li>' for u, t, s in c["gov_links"])
-    out.append(f"""<section id="{ids['gov']}" class="section-alt" aria-labelledby="h-gov">
+    out.append(f"""<section id="{ids['gov']}" class="tone-l2" aria-labelledby="h-gov">
  <div class="wrap">
   <p class="eyebrow">{c['gov_eyebrow']}</p>
   <h2 id="h-gov">{c['gov_h2']}</h2>
@@ -614,7 +614,7 @@ def page(c: dict) -> str:
 
     roles = "".join(f'<label class="chip"><input type="radio" name="role" value="{v}" required{" checked" if i == 0 else ""}><span>{html.escape(l)}</span></label>' for i, (v, l) in enumerate(c["su_roles"]))
     areas = "".join(f'<option value="{v}">{html.escape(l)}</option>' for v, l in c["su_areas"])
-    out.append(f"""<section id="{ids['signup']}" class="signup section-alt" aria-labelledby="h-signup">
+    out.append(f"""<section id="{ids['signup']}" class="signup tone-d1" aria-labelledby="h-signup">
  <div class="wrap grid-2">
   <div>
    <p class="eyebrow">{c['su_eyebrow']}</p>
@@ -642,7 +642,7 @@ def page(c: dict) -> str:
 
     ccards = "".join(f'<article class="card">{icon(i)}<h3>{html.escape(h)}</h3><p>{html.escape(p)}</p><a class="btn btn-dark" href="{mailto(subj)}">{html.escape(btn)}</a></article>'
                      for i, h, p, subj, btn in c["contact_cards"])
-    out.append(f"""<section id="{ids['contact']}" aria-labelledby="h-contact">
+    out.append(f"""<section id="{ids['contact']}" class="tone-l1" aria-labelledby="h-contact">
  <div class="wrap">
   <p class="eyebrow">{c['contact_eyebrow']}</p>
   <h2 id="h-contact">{c['contact_h2']}</h2>

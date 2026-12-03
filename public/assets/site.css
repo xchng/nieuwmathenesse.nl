@@ -292,10 +292,49 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
   .nm-panel { border-top: 0; }
 }
 
-/* dark mode details */
-@media (prefers-color-scheme: dark) {
-  .brand svg rect:first-child { fill: var(--md-sys-color-surface-container-highest); }
-  .nm-map:not(.is-photo) .leaflet-tile-pane { filter: brightness(.82) contrast(1.05); }
-  .chip span, .nm-bar button { color: var(--ink); }
-  .section-dark .card .icon { color: var(--bottle-2); }
+
+/* ===== section tones: two light (l1, l2) and two dark (d1, d2), each with matching cards.
+   Values come from tokens.css (--sec-*), so they follow the light/dark scheme. ===== */
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) { background: var(--sec-bg); color: var(--sec-fg); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .muted { color: var(--sec-muted); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .eyebrow { color: var(--sec-eyebrow); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) a:not(.btn) { color: var(--sec-link); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) :is(.card, .links a, .su-form, .table-wrap) { background: var(--sec-card); color: var(--sec-card-fg); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .links a:hover { background: color-mix(in srgb, var(--sec-card) 80%, var(--sec-card-link)); color: var(--sec-card-fg); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) :is(.card .muted, .links small, .su-form .muted) { color: var(--sec-card-muted); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) :is(.card .icon, .links a::after) { color: var(--sec-card-accent); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) :is(.card .tag, .card a:not(.btn), .su-form a) { color: var(--sec-card-link); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .ticks li::before { border-color: var(--sec-link); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .timeline time { color: var(--sec-link); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .timeline li.future time { color: var(--sec-eyebrow); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .timeline li::before { background: var(--sec-bg); border-color: var(--sec-link); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .timeline li.future::before { border-color: var(--sec-eyebrow); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) :is(.timeline::before, .timeline li) { border-color: var(--sec-line); }
+.tone-l1 .timeline::before, .tone-l2 .timeline::before { background: var(--sec-line); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .prices :is(th, td) { border-color: color-mix(in srgb, var(--sec-card-fg) 12%, transparent); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .prices thead th { background: color-mix(in srgb, var(--sec-card-fg) 6%, var(--sec-card)); color: var(--sec-card-muted); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .prices tbody th { color: var(--sec-card-link); }
+:is(.tone-l1, .tone-l2, .tone-d1, .tone-d2) .su-form :is(input[type="email"], select, .chip span) { background: var(--input); color: var(--ink); }
+:is(.tone-d1, .tone-d2) .btn-ghost:hover { color: var(--sec-link); }
+
+/* theme toggle */
+.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; margin-left: .4rem; border: 1.5px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; padding: 0; }
+.theme-btn svg { width: 1.05rem; height: 1.05rem; }
+.theme-btn .i-sun { display: none; }
+html[data-theme="dark"] .theme-btn .i-sun { display: block; }
+html[data-theme="dark"] .theme-btn .i-moon { display: none; }
+html[data-theme="dark"] .brand svg rect:first-child { fill: var(--md-sys-color-surface-container-highest); }
+html[data-theme="dark"] .nm-map:not(.is-photo) .leaflet-tile-pane { filter: brightness(.82) contrast(1.05); }
+html[data-theme="dark"] .nm-bar button:not([aria-pressed="true"]) { color: var(--ink); }
+.theme-btn[hidden] { display: none; }
+.brand svg { flex: none; }
+@media (max-width: 480px) {
+  .site-header .wrap { gap: .5rem; }
+  .brand { font-size: .92rem; gap: .4rem; }
+  .brand svg { width: 1.5rem; height: 1.5rem; }
+  .menu-btn { padding: .35rem .6rem; font-size: .9rem; }
+  .lang { margin-left: .3rem; }
+  .lang a, .lang span { padding: .3rem .5rem; }
+  .theme-btn { margin-left: .3rem; width: 1.95rem; height: 1.95rem; }
 }
+@media (max-width: 370px) { .brand span { display: none; } }

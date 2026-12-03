@@ -41,7 +41,8 @@ P = {
     "t": _pal(SEEDS["tertiary"]),
     "n": _pal(SEEDS["neutral"], NEUTRAL_CHROMA),
     "i": _pal(SEEDS["ink"], INK_CHROMA),
-    "s": _pal(SEEDS["ink"], 7),  # softer ink, for text and cards on dark sections
+    "s": _pal(SEEDS["ink"], 7),
+    "g": _pal(SEEDS["primary"], 8),  # soft green tint for the second light/dark section tone  # softer ink, for text and cards on dark sections
     "e": _pal("#b3261e"),  # M3 baseline error
 }
 
@@ -101,6 +102,31 @@ ALIASES = """  --ink: var(--md-sys-color-on-surface);
   --input: var(--md-sys-color-surface-container-lowest);"""
 
 
+# Section tones: two light and two dark section styles, each with matching cards.
+# key -> (palette, tone). Light scheme first, then the dark (toggle) scheme.
+SEC_KEYS = ["bg", "fg", "muted", "eyebrow", "link", "line", "card", "card-fg", "card-muted", "card-accent", "card-link"]
+SECTIONS_LIGHT = {
+    "l1": [("n", 95), ("i", 11), ("i", 40), ("t", 45), ("p", 42), ("n", 85), ("n", 91), ("i", 11), ("i", 40), ("t", 45), ("p", 40)],
+    "l2": [("g", 93), ("i", 11), ("i", 38), ("t", 45), ("p", 38), ("g", 84), ("g", 98), ("i", 11), ("i", 40), ("t", 45), ("p", 40)],
+    "d1": [("i", 11), ("n", 95), ("s", 74), ("t", 70), ("p", 76), ("i", 24), ("s", 87), ("i", 11), ("i", 38), ("t", 45), ("p", 38)],
+    "d2": [("p", 20), ("n", 95), ("g", 78), ("t", 74), ("p", 82), ("p", 30), ("g", 88), ("p", 10), ("g", 36), ("t", 45), ("p", 36)],
+}
+SECTIONS_DARK = {
+    "l1": [("i", 9), ("n", 92), ("i", 76), ("t", 72), ("p", 78), ("i", 20), ("i", 16), ("n", 92), ("i", 76), ("t", 72), ("p", 78)],
+    "l2": [("i", 13), ("n", 92), ("i", 76), ("t", 72), ("p", 78), ("i", 24), ("i", 20), ("n", 92), ("i", 76), ("t", 72), ("p", 78)],
+    "d1": [("i", 4), ("n", 95), ("s", 72), ("t", 70), ("p", 76), ("i", 16), ("i", 13), ("n", 92), ("s", 74), ("t", 72), ("p", 78)],
+    "d2": [("p", 10), ("n", 95), ("g", 76), ("t", 72), ("p", 80), ("p", 20), ("p", 17), ("n", 92), ("g", 78), ("t", 72), ("p", 82)],
+}
+
+
+def _sections(spec: dict, scope: str) -> str:
+    out = []
+    for name, vals in spec.items():
+        decl = " ".join(f"--sec-{k}: {tone(p, t)};" for k, (p, t) in zip(SEC_KEYS, vals))
+        out.append(f"{scope}.tone-{name} {{ {decl} }}")
+    return "\n".join(out) + "\n"
+
+
 def css() -> str:
     light, dark = [], []
     for role, (pal, lt, dt) in ROLES.items():
@@ -118,9 +144,11 @@ def css() -> str:
             + ", ".join(f"{k} {v}" for k, v in SEEDS.items())
             + ". Do not edit by hand. */\n")
     return (head
-            + ":root {\n  color-scheme: light dark;\n" + "\n".join(light) + "\n" + ALIASES + "\n}\n"
-            + "@media (prefers-color-scheme: dark) {\n  :root {\n"
-            + "\n".join("  " + l for l in dark) + "\n  }\n}\n")
+            + ":root {\n  color-scheme: light;\n" + "\n".join(light) + "\n" + ALIASES + "\n}\n"
+            + _sections(SECTIONS_LIGHT, "")
+            + "/* dark scheme: set by the header toggle (assets/theme.js) */\n"
+            + 'html[data-theme="dark"] {\n  color-scheme: dark;\n' + "\n".join(dark) + "\n}\n"
+            + _sections(SECTIONS_DARK, 'html[data-theme="dark"] '))
 
 
 def write(path: Path) -> None:
