@@ -47,7 +47,8 @@ echo "== 2. fail2ban"
 command -v fail2ban-client >/dev/null || sudo apt-get install -y fail2ban
 sudo tee /etc/fail2ban/filter.d/nginx-probe.conf >/dev/null <<'F2B'
 [Definition]
-failregex = ^<HOST> \S+ \S+ \[[^\]]+\] "(?:GET|POST|HEAD|PUT) /(?:[^" ]*/)?(?:\.env|\.git|\.svn|\.aws|\.npmrc|\.netrc|\.pypirc|\.docker|\.composer|\.config/gh|\.ssh|wp-config\.php[^" ]*|phpinfo(?:\.php)?|info\.php|_profiler/phpinfo|actuator/(?:env|configprops|threaddump|sessions)|\.DS_Store)[^" ]* HTTP/[\d.]+"
+# fail2ban cuts the timestamp out before matching, leaving "[]", hence [^\]]* (zero or more)
+failregex = ^<HOST> \S+ \S+ \[[^\]]*\] "(?:GET|POST|HEAD|PUT) /(?:[^" ]*/)?(?:\.env|\.git|\.svn|\.aws|\.npmrc|\.netrc|\.pypirc|\.docker|\.composer|\.config/gh|\.ssh|wp-config\.php[^" ]*|phpinfo(?:\.php)?|info\.php|_profiler/phpinfo|actuator/(?:env|configprops|threaddump|sessions)|\.DS_Store)[^" ]* HTTP/[\d.]+"
 ignoreregex =
 F2B
 sudo tee /etc/fail2ban/jail.d/nginx-probe.local >/dev/null <<'JAIL'
