@@ -9,7 +9,7 @@ APPLY=${APPLY:-0}
 
 echo "== theme options that hold a Google code or the copyright text"
 WP eval '$o=get_option("INOVADO_options"); foreach((array)$o as $k=>$v){ if(is_string($v) && (preg_match("/UA-49|GT-5N|gtag|google-analytics/i",$v) || $k==="textarea_copyright")) echo "$k: ".substr(preg_replace("/\s+/"," ",$v),0,160)."\n"; }'
-echo "== copyright template"; grep -rnE "Copyright.*Fire Resistant BV|Fire Resistant BV.*Copyright" wp-content/themes/inovado_child wp-content/themes/inovado 2>/dev/null | head -3; ls -l $(grep -rlE "Copyright.*Fire Resistant BV" wp-content/themes/inovado_child wp-content/themes/inovado 2>/dev/null | head -1) 2>/dev/null || true
+echo "== copyright line"; grep -n "bloginfo('name'); ?>" wp-content/themes/inovado_child/footer.php || true; ls -l wp-content/themes/inovado_child/footer.php
 echo "== existing privacy page"; WP post list --post_type=page --name=privacy --fields=ID,post_status --format=csv || true
 [ "$APPLY" = 1 ] || { echo; echo "Dry run. Rerun with APPLY=1 to make the changes."; exit 0; }
 
@@ -17,12 +17,12 @@ b=~/backups/fire-resistant-$(date +%Y%m%d-%H%M).sql; mkdir -p ~/backups; WP db e
 WP plugin deactivate google-site-kit && echo "Site Kit deactivated"
 WP eval '$o=get_option("INOVADO_options"); if(!empty($o["textarea_trackingcode"])){ $o["textarea_trackingcode"]=""; update_option("INOVADO_options",$o); echo "cleared textarea_trackingcode\n"; }'
 # The live footer text comes from the child theme template, not from textarea_copyright.
-tpl=$(grep -rlE "Copyright.*Fire Resistant BV|Fire Resistant BV.*Copyright" wp-content/themes/inovado_child wp-content/themes/inovado 2>/dev/null | head -1 || true)
-if [ -z "$tpl" ]; then echo "CHECK: copyright template not found, footer link not added"
-elif grep -q '/privacy/' "$tpl"; then echo "footer link already in $tpl"
-elif [ -w "$tpl" ]; then cp "$tpl" ~/backups/$(basename "$tpl").bak-$(date +%Y%m%d)
-  perl -0pi -e 's{(Copyright.*?Fire Resistant BV)}{$1 | <a href="/privacy/">Privacy</a>}s' "$tpl" && echo "footer link added in $tpl"
-else echo "CHECK: $tpl not writable for $(whoami); run: sudo -u www-data perl -0pi -e 's{(Copyright.*?Fire Resistant BV)}{\$1 | <a href=\"/privacy/\">Privacy</a>}s' $tpl"; fi
+tpl=wp-content/themes/inovado_child/footer.php
+pat='s{(bloginfo\(.name.\); \?>)}{$1 | <a href="/privacy/">Privacy</a>}'
+if grep -q '/privacy/' "$tpl"; then echo "footer link already in $tpl"
+elif [ "$(grep -c "bloginfo('name'); ?>" "$tpl")" != 1 ]; then echo "CHECK: copyright line not found exactly once in $tpl, footer link not added"
+elif [ -w "$tpl" ]; then cp "$tpl" ~/backups/footer.php.bak-$(date +%Y%m%d%H%M); perl -pi -e "$pat" "$tpl" && echo "footer link added in $tpl"
+else echo "CHECK: $tpl not writable for $(whoami); run: sudo -u www-data perl -pi -e '$pat' $(pwd)/$tpl"; fi
 
 read -r -d '' BODY <<'HTML' || true
 <p><em>Laatst bijgewerkt: 4 december 2026</em></p>
