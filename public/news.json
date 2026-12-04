@@ -1,6 +1,32 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "items": [
+    {
+      "date": "2026-12-04",
+      "source": "De Glasfabriek",
+      "url": "https://www.wonenopdeglasfabriek.nl/home",
+      "nl": {
+        "title": "GLOED gaat eind 2026 in verkoop",
+        "summary": "De voorbereidingen voor fase 3 van De Glasfabriek lopen. GLOED bestaat uit twee gebouwen aan de Buitenhaven: Het Havenhuis met 28 en Het Atelier met 43 appartementen. ENTREE is uitverkocht en in aanbouw, KAFT is in verkoop."
+      },
+      "en": {
+        "title": "GLOED goes on sale in late 2026",
+        "summary": "Preparations for phase 3 of De Glasfabriek are under way. GLOED consists of two buildings on the Buitenhaven: Het Havenhuis with 28 and Het Atelier with 43 apartments. ENTREE is sold out and under construction, KAFT is on sale."
+      }
+    },
+    {
+      "date": "2026-07-15",
+      "source": "Rodi Media",
+      "url": "https://www.rodi.nl/schiedam/nieuws/117390/op-avontuur-in-m4h-ik-ben-lee-towers-hier-een-keer-tegengekomen",
+      "nl": {
+        "title": "Rondgang door M4H: Citrusveiling heropent in 2027",
+        "summary": "Een wandeling langs de plekken in M4H, van Eaux Posse en de Keilewerf tot Roodkapje. Het monumentale Citrusveilinggebouw gaat naar verwachting in 2027 weer open als Citrusclub voor ondernemers en makers. Ferro Offices is genomineerd voor de Architectuurprijs Rotterdam 2026."
+      },
+      "en": {
+        "title": "A walk through M4H: Citrusveiling reopens in 2027",
+        "summary": "A tour of places in M4H, from Eaux Posse and the Keilewerf to Roodkapje. The listed Citrusveiling building is expected to reopen in 2027 as the Citrusclub for entrepreneurs and makers. Ferro Offices is nominated for the Rotterdam Architecture Prize 2026."
+      }
+    },
     {
       "date": "2026-06-11",
       "source": "Gemeenteblad Rotterdam",
@@ -77,6 +103,19 @@
       "en": {
         "title": "Ferro Dome roof partly collapses, building evacuated",
         "summary": "After heavy snowfall the roof of the Ferro Dome in M4H partly gave way. The Port of Rotterdam evacuated the building and cordoned off the area."
+      }
+    },
+    {
+      "date": "2025-11-28",
+      "source": "Woonbron",
+      "url": "https://www.woonbron.nl/nieuws/klaar-voor-start-bouw-300-sociale-huurwoningen-merwehaven",
+      "nl": {
+        "title": "Klaar voor de bouw van 300 sociale huurwoningen in de Merwehaven",
+        "summary": "Havensteder, Woonstad Rotterdam en Woonbron tekenden de bouwovereenkomst voor drie woontorens, de Accenttorens. De toren van Havensteder komt als eerste, zodra een lopende procedure bij de Raad van State gunstig afloopt."
+      },
+      "en": {
+        "title": "Ready to build 300 social rental homes in Merwehaven",
+        "summary": "Havensteder, Woonstad Rotterdam and Woonbron signed the building agreement for three residential towers, the Accenttorens. Havensteder's tower comes first, once a pending case at the Council of State is decided in its favour."
       }
     }
   ]

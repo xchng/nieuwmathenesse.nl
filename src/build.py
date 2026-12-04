@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 DOMAIN = "https://nieuwmathenesse.nl"
 EMAIL = "info@nieuwmathenesse.nl"
-UPDATED_ISO = "2026-12-03"  # bump when content changes
+UPDATED_ISO = "2026-12-04"  # bump when content changes
 # Videos for the "Beelden" section: (YouTube id, NL title, EN title, channel, duration, year, NL note, EN note)
 GALLERY = [
     ("DObR6KAZHb8", "Maak kennis met: Merwehaven in M4H", "Meet Merwehaven in M4H", "Wonen in Rotterdam (gemeente Rotterdam)", "2:13", "2023",
@@ -38,7 +38,7 @@ OG_V = "20261203c"  # bump when the og images change, so share caches refetch
 # Umami website id (stats.nieuwmathenesse.nl > Settings > Websites). Empty = no analytics tag
 # and the privacy page keeps saying "no analytics".
 UMAMI_ID = "4046e0d2-3294-4a53-8753-105303c2102f"
-ASSET_V = "20261203r"  # bump to bust browser cache for css/js
+ASSET_V = "20261204a"  # bump to bust browser cache for css/js
 SIGNUP_URL = "https://ai.roffanova.nl/webhook/nieuwmathenesse-signup"
 
 # --------------------------------------------------------------------------- SVG
@@ -293,11 +293,15 @@ CONTENT = {
             ("November 2024", "Rotterdam stelt het bestemmingsplan Merwe-Vierhavens vast, met in de Merwehaven ruimte voor maximaal zo'n 2.760 woningen.", False),
             ("December 2024", "Bestemmingsplan Glasbuurt-Oost vastgesteld. Herstelbesluit voor Glasbuurt-West.", False),
             ("2025", "Gemeentelijk voorkeursrecht op Glasbuurt-Oost, zodat de gemeente regie houdt op de herontwikkeling.", False),
+            ("November 2025", "Bouwovereenkomst voor de Accenttorens in de Merwehaven: drie woontorens met samen 300 sociale huurwoningen van Havensteder, Woonstad Rotterdam en Woonbron.", False),
+            ("December 2025", "Start bouw van ENTREE, de eerste fase van De Glasfabriek.", False),
             ("Januari 2026", "Woonplus tekent voor 137 sociale huurwoningen in De Glasfabriek.", False),
             ("April 2026", "Ondernemers kunnen de bezoekersregeling voor sector F aanvragen.", False),
             ("Mei 2026", "Betaald parkeren in Nieuw-Mathenesse (sector F). Start bouw van de Scheepsloods. Besluit over ondergrondse afvalcontainers in de Glasbuurt.", False),
-            ("2026", "Bouw van ENTREE loopt, KAFT (met de Loodshuizen) is in verkoop en de volgende fase GLOED wordt voorbereid.", False),
-            ("2027", "De gemeente Schiedam zoekt een ontwikkelaar voor Glasbuurt-Oost. De eerste woningen van ENTREE moeten in september 2027 klaar zijn.", True),
+            ("Juni 2026", "Rotterdam past het bestemmingsplan Merwe-Vierhavens op onderdelen aan met een herstelbesluit.", False),
+            ("2026", "Bouw van ENTREE loopt. KAFT (178 woningen, waarvan 42 koop, met de Loodshuizen) is in verkoop, met start bouw gepland in 2026. Rotterdam zoekt via een tender een ontwikkelaar voor Havenhart in de Merwehaven: ongeveer 150 woningen, een kleine supermarkt en werkruimte.", False),
+            ("Eind 2026", "Start verkoop van GLOED, fase 3 van De Glasfabriek: Het Havenhuis (28 appartementen) en Het Atelier (43 appartementen) aan de Buitenhaven.", True),
+            ("2027", "Bouw van GLOED gepland. De gemeente Schiedam zoekt een ontwikkelaar voor Glasbuurt-Oost. De eerste woningen van ENTREE moeten in september 2027 klaar zijn. In M4H heropent de monumentale Citrusveiling naar verwachting als Citrusclub, een plek voor ondernemers en makers.", True),
             ("2035", "Het streefbeeld uit het raamwerk: een ondernemend, stedelijk stadsdeel dat verbonden is met zijn geschiedenis. De Glasbuurt moet dan grotendeels af zijn.", True),
         ],
         "res_eyebrow": "Voor (nieuwe) bewoners", "res_h2": "Wonen in Nieuw-Mathenesse",
@@ -374,7 +378,7 @@ CONTENT = {
         "footer_about": "Een onafhankelijk informatieplatform over Nieuw-Mathenesse. Niet verbonden aan de gemeente Schiedam, de gemeente Rotterdam of een ontwikkelaar.",
         "footer_nav_h": "Navigatie",
         "footer_contact_h": "Contact",
-        "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 3 december 2026. Deze site zelf plaatst geen cookies en volgt je niet.",
+        "footer_legal": "Informatie samengesteld uit openbare bronnen (bestemmingsplannen, gemeenteblad, verkoopinformatie). Aan deze site kunnen geen rechten worden ontleend. Laatst bijgewerkt: 4 december 2026. Deze site zelf plaatst geen cookies en volgt je niet.",
         "footer_by": "Een initiatief van <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
         "su_eyebrow": "Blijf op de hoogte", "su_h2": "Nieuws over jouw nieuwe buurt",
         "su_lead": "Ontvang een korte update als er iets verandert: verkoopstarts, besluiten van de gemeente, nieuwe voorzieningen en bouwnieuws uit de Glasbuurt en de Merwehaven.",
@@ -438,11 +442,15 @@ CONTENT = {
             ("November 2024", "Rotterdam adopts the Merwe-Vierhavens zoning plan, allowing up to roughly 2,760 homes in Merwehaven.", False),
             ("December 2024", "Zoning plan Glasbuurt-Oost adopted. Corrective decision for Glasbuurt-West.", False),
             ("2025", "Municipal pre-emption right on Glasbuurt-Oost, so the municipality keeps control over the redevelopment.", False),
+            ("November 2025", "Building agreement for the Accenttorens in Merwehaven: three residential towers with 300 social rental homes for Havensteder, Woonstad Rotterdam and Woonbron.", False),
+            ("December 2025", "Construction starts on ENTREE, the first phase of De Glasfabriek.", False),
             ("January 2026", "Housing association Woonplus signs for 137 social rental homes in De Glasfabriek.", False),
             ("April 2026", "Businesses can apply for the sector F visitor scheme.", False),
             ("May 2026", "Paid parking in Nieuw-Mathenesse (sector F). Construction of the Scheepsloods starts. Decision on underground waste containers in the Glasbuurt.", False),
-            ("2026", "ENTREE is under construction, KAFT (including the Loodshuizen) is on sale and the next phase, GLOED, is being prepared.", False),
-            ("2027", "Schiedam selects a developer for Glasbuurt-Oost. The first ENTREE homes are due to be ready in September 2027.", True),
+            ("June 2026", "Rotterdam amends parts of the Merwe-Vierhavens zoning plan with a corrective decision.", False),
+            ("2026", "ENTREE is under construction. KAFT (178 homes, 42 of them for sale, including the Loodshuizen) is on sale, with construction planned to start in 2026. Rotterdam is tendering Havenhart in Merwehaven: about 150 homes, a small supermarket and workspace.", False),
+            ("Late 2026", "Sales start for GLOED, phase 3 of De Glasfabriek: Het Havenhuis (28 apartments) and Het Atelier (43 apartments) on the Buitenhaven.", True),
+            ("2027", "Construction of GLOED planned. Schiedam selects a developer for Glasbuurt-Oost. The first ENTREE homes are due to be ready in September 2027. In M4H, the listed Citrusveiling building is expected to reopen as the Citrusclub, a place for entrepreneurs and makers.", True),
             ("2035", "The vision in the framework: an enterprising, urban district connected to its history, with the Glasbuurt largely complete.", True),
         ],
         "res_eyebrow": "For (new) residents", "res_h2": "Living in Nieuw-Mathenesse",
@@ -519,7 +527,7 @@ CONTENT = {
         "footer_about": "An independent information platform about Nieuw-Mathenesse. Not affiliated with the Municipality of Schiedam, the Municipality of Rotterdam or any developer.",
         "footer_nav_h": "Navigation",
         "footer_contact_h": "Contact",
-        "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 3 December 2026. This site itself sets no cookies and does not track you.",
+        "footer_legal": "Compiled from public sources (zoning plans, municipal gazette, sales information). No rights can be derived from this site. Last updated: 4 December 2026. This site itself sets no cookies and does not track you.",
         "footer_by": "An initiative by <a href=\"https://rawfootage.nl\">RAW Footage</a>, Rotterdam.",
         "su_eyebrow": "Stay informed", "su_h2": "News about your new neighbourhood",
         "su_lead": "Get a short update when something changes: sales launches, council decisions, new amenities and construction news from the Glasbuurt and Merwehaven.",
@@ -916,7 +924,7 @@ PRIVACY = {
             ("Hoe lang", "Zolang je aangemeld bent. Na afmelden verwijderen we je gegevens, met uitzondering van een afmeldregistratie zodat je niet opnieuw mail krijgt. Bevestig je niet, dan word je niet toegevoegd en sturen we je niets. De webserver bewaart technische logbestanden (waaronder IP-adressen) kort, voor beveiliging en het oplossen van storingen."),
             ("Jouw rechten", "Je kunt je altijd afmelden via de link onderaan elke mail. Je hebt recht op inzage, correctie, verwijdering, beperking en overdracht van je gegevens, en je kunt je toestemming intrekken. Mail daarvoor naar <a href=\"mailto:{email}\">{email}</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."),
         ],
-        "updated": "Laatst bijgewerkt: 3 december 2026.",
+        "updated": "Laatst bijgewerkt: 4 december 2026.",
         "back": "Terug naar de homepage",
     },
     "en": {
@@ -935,7 +943,7 @@ PRIVACY = {
             ("How long", "For as long as you are subscribed. After unsubscribing we delete your data, except for an unsubscribe record so you don't receive mail again. If you don't confirm, you are not added and we send you nothing. The web server keeps technical log files (including IP addresses) briefly, for security and troubleshooting."),
             ("Your rights", "You can unsubscribe at any time via the link at the bottom of every email. You have the right to access, correct, delete, restrict and port your data, and to withdraw your consent. Email <a href=\"mailto:{email}\">{email}</a>. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."),
         ],
-        "updated": "Last updated: 3 December 2026.",
+        "updated": "Last updated: 4 December 2026.",
         "back": "Back to the homepage",
     },
 }

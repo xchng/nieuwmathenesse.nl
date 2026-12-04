@@ -2,7 +2,7 @@
 
 > Nieuw-Mathenesse lies in two cities. In Schiedam the Glasbuurt is rising on the old glass factory site; in Rotterdam the Merwehaven is turning from fruit harbour into a city district. Together, around 3,800 new homes. Here you'll find what is being built, when, and what it means for residents and businesses.
 
-Independent, non-commercial information site about the new neighbourhood in Nieuw-Mathenesse: the Glasbuurt in Schiedam and Merwehaven (M4H) in Rotterdam. Available in Dutch (default) and English. Last updated 2026-12-03. Official plans and decisions are published by the municipalities; this site summarises them and links to the sources.
+Independent, non-commercial information site about the new neighbourhood in Nieuw-Mathenesse: the Glasbuurt in Schiedam and Merwehaven (M4H) in Rotterdam. Available in Dutch (default) and English. Last updated 2026-12-04. Official plans and decisions are published by the municipalities; this site summarises them and links to the sources.
 
 ## Key facts
 
@@ -34,11 +34,15 @@ In Rotterdam Nieuw-Mathenesse is a neighbourhood in Delfshaven, better known as 
 - November 2024: Rotterdam adopts the Merwe-Vierhavens zoning plan, allowing up to roughly 2,760 homes in Merwehaven.
 - December 2024: Zoning plan Glasbuurt-Oost adopted. Corrective decision for Glasbuurt-West.
 - 2025: Municipal pre-emption right on Glasbuurt-Oost, so the municipality keeps control over the redevelopment.
+- November 2025: Building agreement for the Accenttorens in Merwehaven: three residential towers with 300 social rental homes for Havensteder, Woonstad Rotterdam and Woonbron.
+- December 2025: Construction starts on ENTREE, the first phase of De Glasfabriek.
 - January 2026: Housing association Woonplus signs for 137 social rental homes in De Glasfabriek.
 - April 2026: Businesses can apply for the sector F visitor scheme.
 - May 2026: Paid parking in Nieuw-Mathenesse (sector F). Construction of the Scheepsloods starts. Decision on underground waste containers in the Glasbuurt.
-- 2026: ENTREE is under construction, KAFT (including the Loodshuizen) is on sale and the next phase, GLOED, is being prepared.
-- 2027: Schiedam selects a developer for Glasbuurt-Oost. The first ENTREE homes are due to be ready in September 2027.
+- June 2026: Rotterdam amends parts of the Merwe-Vierhavens zoning plan with a corrective decision.
+- 2026: ENTREE is under construction. KAFT (178 homes, 42 of them for sale, including the Loodshuizen) is on sale, with construction planned to start in 2026. Rotterdam is tendering Havenhart in Merwehaven: about 150 homes, a small supermarket and workspace.
+- Late 2026: Sales start for GLOED, phase 3 of De Glasfabriek: Het Havenhuis (28 apartments) and Het Atelier (43 apartments) on the Buitenhaven.
+- 2027: Construction of GLOED planned. Schiedam selects a developer for Glasbuurt-Oost. The first ENTREE homes are due to be ready in September 2027. In M4H, the listed Citrusveiling building is expected to reopen as the Citrusclub, a place for entrepreneurs and makers.
 - 2035: The vision in the framework: an enterprising, urban district connected to its history, with the Glasbuurt largely complete.
 
 ## For residents
