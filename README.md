@@ -34,3 +34,11 @@ Cookieless, self-hosted. Dashboard op https://stats.nieuwmathenesse.nl, tracker 
 3. Inloggen met admin / umami, wachtwoord direct wijzigen, website `nieuwmathenesse.nl` toevoegen.
 4. Website-id in `UMAMI_ID` in `src/build.py` zetten en builden: de tag en de privacytekst schakelen dan mee.
 5. Voor geïnteresseerde kopers: Share URL aanzetten bij de website (alleen-lezen dashboard).
+
+### Alle gehoste sites (stats.rawfootage.nl)
+
+Dezelfde Umami telt ook de andere sites op de VPS, onder `stats.rawfootage.nl`. `deploy/umami/all-sites.sh`
+maakt per domein uit `deploy/umami/sites.txt` een website in het team "RAW Footage hosting", een view-only
+gebruiker `office` met API-key voor office.rawfootage.nl, en laat nginx de tracker in elke pagina zetten
+(`sub_filter` op `</head>`, hostnaam → tag via `conf.d/umami-sites.conf`). Opnieuw draaien na een nieuwe site in
+`sites.txt` is veilig.

@@ -1,0 +1,18 @@
+# One domain per line: every site we host that should be counted in Umami.
+# The tracker is injected by nginx on this VPS; sites hosted elsewhere only get an Umami website.
+# nieuwmathenesse.nl has its own first-party tag and is only moved into the team, not injected.
+rawfootage.nl
+roffanova.nl
+roffa.tv
+xch.ng
+tjilp.in
+merelvantellingen.nl
+floramay.nl
+pleur.nl
+ohmboys.nl
+getzapp.app
+beraad.ai
+jufferstraat.nl
+zeistuitvaartzorg.nl
+fire-resistant.nl
+lagravelle.eu
