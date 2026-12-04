@@ -77,8 +77,8 @@ echo "== 5. check"
 sleep 2
 while read -r d; do
   case "$d" in ''|'#'*) continue;; esac
-  html=$(curl -s -m 10 -A 'Mozilla/5.0 umami-check' "https://$d/" || true)
-  csp=$(curl -sI -m 10 "https://$d/" | tr -d '\r' | grep -i '^content-security-policy' || true)
+  html=$(curl -sL -m 10 -A 'Mozilla/5.0 umami-check' "https://$d/" || true)
+  csp=$(curl -sIL -m 10 "https://$d/" | tr -d '\r' | grep -i '^content-security-policy' | grep -iE 'script-src|default-src' || true)
   if grep -q 'stats.rawfootage.nl/script.js' <<<"$html"; then s="tracker ok"; else s="NO tracker (hosted elsewhere or compressed upstream)"; fi
   if [ -n "$csp" ] && ! grep -q 'stats.rawfootage.nl' <<<"$csp"; then s="$s, CSP blocks it"; fi
   printf '   %-24s %s\n' "$d" "$s"
